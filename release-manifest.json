@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "0.1.0-beta.1",
+  "releaseId": "0.1.0-beta.1+source.925c73d08d2cb560cc3688157357607d5a7bfbf5928d4e98cd8b5f3d4b1abf79",
+  "entries": [
+    {
+      "path": "OPERATING_MODEL.md",
+      "role": "operating-model",
+      "sha256": "e246ad33bb750d85c5e305f9b2a088fa52e0b6be33082c1a799b102123ba51b4",
+      "byteLength": 65132
+    },
+    {
+      "path": "templates/architecture.md",
+      "role": "starter-template",
+      "sha256": "7cc0681b18e779fd97ab7d61b40eea4c62619c658ac94bc6edd78ad64cd521ec",
+      "byteLength": 20408
+    },
+    {
+      "path": "workflows/architecture-rebuild.md",
+      "role": "core",
+      "sha256": "b8c1f76472fa0713b8f214adc3700976c746bddc493911f59c34395afe80c302",
+      "byteLength": 21011
+    },
+    {
+      "path": "workflows/authoritative-document-update.md",
+      "role": "core",
+      "sha256": "590fb54d059559bd51b24260842a7780550d6b851a0864adf6f036f30d0a0797",
+      "byteLength": 12324
+    },
+    {
+      "path": "workflows/decision-research.md",
+      "role": "core",
+      "sha256": "9ebfb2e8ff8ff7932148078197bf433211e8a999ada4fff13ff8ec6439f5beff",
+      "byteLength": 4142
+    },
+    {
+      "path": "workflows/document-inspection.md",
+      "role": "core",
+      "sha256": "f8dfc8b8d8494943f8b4ccbe83ba213feb5e0f31cd8a8b2dd904b4538f06913d",
+      "byteLength": 14456
+    },
+    {
+      "path": "workflows/full-architecture-teardown-01-precheck.md",
+      "role": "core",
+      "sha256": "6a1d52d5266e1741bdb71b413dc83ac1136d87ac30d1dc728cfd9f0e8f29d5f2",
+      "byteLength": 13417
+    },
+    {
+      "path": "workflows/full-architecture-teardown-02-deep.md",
+      "role": "core",
+      "sha256": "22e4b43ae060fd8046802006f8cf93c120cc2ca875d7df61ccbdb07524880b8f",
+      "byteLength": 17958
+    },
+    {
+      "path": "workflows/full-architecture-teardown-03-final-audit.md",
+      "role": "core",
+      "sha256": "e93186c9670a106c410c5c829f95eb5926d92b51be4e48128e5df888c8bd8211",
+      "byteLength": 15897
+    },
+    {
+      "path": "workflows/handoff.md",
+      "role": "core",
+      "sha256": "3a472c7f3c6d121e6f41954f65706775abfd59458664e048d0a5b8dc345f912d",
+      "byteLength": 37570
+    },
+    {
+      "path": "workflows/mid-project-audit.md",
+      "role": "core",
+      "sha256": "73e5bd6b8c78529dcaa43a0de0cdddf6f660425c4c8979b713261aa1db244b0b",
+      "byteLength": 26817
+    },
+    {
+      "path": "workflows/next-task.md",
+      "role": "core",
+      "sha256": "e1fc5eba7939ffb53b48f0ff1a5d5400607d12b560ca82fb0ed8bfdaa5f3bbfc",
+      "byteLength": 29694
+    },
+    {
+      "path": "workflows/pre-test-code-inspection.md",
+      "role": "core",
+      "sha256": "2085301038ca13c3cf73e56ceb976b52a35df85de5f11b844e38b936d4416687",
+      "byteLength": 21392
+    },
+    {
+      "path": "workflows/project-restart.md",
+      "role": "core",
+      "sha256": "0e941933301104037d0f49a3e9581f18afd3bf540b329e270972b02fcc51760e",
+      "byteLength": 21904
+    },
+    {
+      "path": "workflows/project-start/01-pre-architecture-research.md",
+      "role": "core",
+      "sha256": "c3653179f4203cb4af2082f75ceb91707ce64c19936423514f0a01b54b3ef344",
+      "byteLength": 35473
+    },
+    {
+      "path": "workflows/project-start/02-architecture-authoring-review.md",
+      "role": "core",
+      "sha256": "8981cf08761bb3164cd721cb69183c07c3af9d1705542b677219b34a5f45d208",
+      "byteLength": 48300
+    },
+    {
+      "path": "workflows/project-start/03-ai-development-environment-configuration.md",
+      "role": "core",
+      "sha256": "cc7d86c14a51c67b5ee424c2eb7aa629e95f90ef0eca5b1b10af2fcdd938139e",
+      "byteLength": 7869
+    },
+    {
+      "path": "workflows/project-start/04-project-instructions.md",
+      "role": "core",
+      "sha256": "4f03ee889aaf40d0dc1def56276035f260288f9bb7cd2fc048c35d060adb3f0c",
+      "byteLength": 12625
+    },
+    {
+      "path": "workflows/project-start/05-first-execution.md",
+      "role": "core",
+      "sha256": "c8a18fa0bf72db821eaa619096e0d8441ab4b4f5010203da4ff1a31938fc7e89",
+      "byteLength": 16349
+    },
+    {
+      "path": "workflows/re-entry.md",
+      "role": "core",
+      "sha256": "5b400ffb48687e6934da2556a3392d4f7360c788b1393a7b8725959aa484da42",
+      "byteLength": 12863
+    },
+    {
+      "path": "workflows/session-start.md",
+      "role": "core",
+      "sha256": "2c7f54e22fbd19e2644be0d3892b15215f2318246c5da2250ea8fc7568223b29",
+      "byteLength": 31506
+    }
+  ]
+}

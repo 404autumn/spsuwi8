@@ -1,0 +1,26 @@
+{
+  "name": "spsuwi8",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "spsuwi8": "dist/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "pack:preview": "npm run build && npm pack ./dist --pack-destination ./dist --ignore-scripts --silent",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/build-source-bundle.mjs --release-manifest",
+    "test": "node --test",
+    "validate": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "typescript": "5.8.3",
+    "zod": "4.6.7"
+  },
+  "license": "MIT"
+}
