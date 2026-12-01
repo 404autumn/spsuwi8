@@ -12,7 +12,7 @@ With no Core caller, standalone execution stops after post-sync verification unl
 
 An authorized Cloud agent MAY prepare or edit a scoped **work-branch candidate**, inspect it and submit a PR for Architecture or other authoritative documents. Its work and transfer do **not** grant authoritative-branch write, merge, reviewer approval or contract acceptance. An actually authorized maintainer or verified Core/Host integration must inspect the final candidate, complete applicable validation and materialize/merge it through the owning project's permitted route, then verify the authoritative source after synchronization.
 
-When this GPT session has target write permission and task authority, use its direct path. Otherwise use an authorized execution subject for the candidate and the project/provider-authorized integration path for final adoption. Local file or Cloud agent access by itself is not permission to change the authoritative baseline; do not invent an additional user approval where existing authority already covers the exact effect.
+When the current executor has target write permission and task authority, use its direct path. Otherwise use an authorized execution subject for the candidate and the project/provider-authorized integration path for final adoption. Local file or Cloud agent access by itself is not permission to change the authoritative baseline; do not invent an additional user approval where existing authority already covers the exact effect.
 
 When one update request covers several targets/changes, establish their order in Precheck; complete each target's update **and its actual diff review** before moving to the next. Do not perform independent authoritative updates in parallel.
 
@@ -65,11 +65,11 @@ Review actual diff against the baseline bound in Precheck. For ordinary folders,
 - Contradictions with other active Architecture sections.
 - Ambiguous applicability, exceptions or stop boundary.
 - Unnecessary execution steps, states, branches or exceptions.
-- Explanatory text, formatting or repetition that does not improve GPT execution.
+- Explanatory text, formatting or repetition that does not improve execution by the model.
 - Duplicate rule/responsibility spread across sections.
 - Repeated approval/check/validation/stop gates preventing normal progress without independent justification.
 - Whether simpler resolution was considered in this order: **delete → consolidate → modify existing contract/owner → reuse → minimum necessary addition**.
-- Whether actual GPT execution contract, procedure, scope, evidence, acceptance and stop meaning are clearer than decorative prose.
+- Whether the actual execution contract, procedure, scope, evidence, acceptance and stop meaning are clearer than decorative prose.
 
 Do not mechanically convert every semantic judgment into a deterministic rule. Keep necessary judgment but remove ambiguity that materially affects execution.
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.1.0-beta.1",
-  "releaseId": "0.1.0-beta.1+source.925c73d08d2cb560cc3688157357607d5a7bfbf5928d4e98cd8b5f3d4b1abf79",
+  "packageVersion": "0.1.0-beta.2",
+  "releaseId": "0.1.0-beta.2+source.11f0304537dc2c42a211dbe2a33204483d8178a410a19a68f401c27c3d89ee0d",
   "entries": [
     {
       "path": "OPERATING_MODEL.md",
       "role": "operating-model",
-      "sha256": "e246ad33bb750d85c5e305f9b2a088fa52e0b6be33082c1a799b102123ba51b4",
-      "byteLength": 65132
+      "sha256": "877b5e871e2ae25feb2f3a47dce68982a52f0e70e12189f31f0466de734c5ea2",
+      "byteLength": 60824
     },
     {
       "path": "templates/architecture.md",
@@ -24,8 +24,8 @@
     {
       "path": "workflows/authoritative-document-update.md",
       "role": "core",
-      "sha256": "590fb54d059559bd51b24260842a7780550d6b851a0864adf6f036f30d0a0797",
-      "byteLength": 12324
+      "sha256": "7b3d1411a24048c5e1b9d52ccbfb627d6565daeb15d5f8de49a23535bb9223d5",
+      "byteLength": 12337
     },
     {
       "path": "workflows/decision-research.md",
@@ -36,8 +36,8 @@
     {
       "path": "workflows/document-inspection.md",
       "role": "core",
-      "sha256": "f8dfc8b8d8494943f8b4ccbe83ba213feb5e0f31cd8a8b2dd904b4538f06913d",
-      "byteLength": 14456
+      "sha256": "dd11b63427f4ebf65f20dd3696c1db4e6c15547ba5116e6aade87936a73c7aff",
+      "byteLength": 14490
     },
     {
       "path": "workflows/full-architecture-teardown-01-precheck.md",
@@ -60,8 +60,8 @@
     {
       "path": "workflows/handoff.md",
       "role": "core",
-      "sha256": "3a472c7f3c6d121e6f41954f65706775abfd59458664e048d0a5b8dc345f912d",
-      "byteLength": 37570
+      "sha256": "f01687449bbab7f6442889292654d521d2aad6fb1e7a3ce1931fb7ebfe0984e1",
+      "byteLength": 35636
     },
     {
       "path": "workflows/mid-project-audit.md",
@@ -72,8 +72,8 @@
     {
       "path": "workflows/next-task.md",
       "role": "core",
-      "sha256": "e1fc5eba7939ffb53b48f0ff1a5d5400607d12b560ca82fb0ed8bfdaa5f3bbfc",
-      "byteLength": 29694
+      "sha256": "46f5a6e11ec764582f17f4f2d9444f2701cfba85639b62930f99f9044be50427",
+      "byteLength": 26665
     },
     {
       "path": "workflows/pre-test-code-inspection.md",
@@ -84,8 +84,8 @@
     {
       "path": "workflows/project-restart.md",
       "role": "core",
-      "sha256": "0e941933301104037d0f49a3e9581f18afd3bf540b329e270972b02fcc51760e",
-      "byteLength": 21904
+      "sha256": "c72cdc0dc94f3b8fedd48dd2f642932c3ecc76e2e4116762ddccc9ab5cff92cb",
+      "byteLength": 21906
     },
     {
       "path": "workflows/project-start/01-pre-architecture-research.md",
@@ -96,8 +96,8 @@
     {
       "path": "workflows/project-start/02-architecture-authoring-review.md",
       "role": "core",
-      "sha256": "8981cf08761bb3164cd721cb69183c07c3af9d1705542b677219b34a5f45d208",
-      "byteLength": 48300
+      "sha256": "bfb97ad3f29065b73fd20e95c1fb316698a7e7a1d3b4d155808c62b1f8c78e5c",
+      "byteLength": 46944
     },
     {
       "path": "workflows/project-start/03-ai-development-environment-configuration.md",
@@ -108,14 +108,14 @@
     {
       "path": "workflows/project-start/04-project-instructions.md",
       "role": "core",
-      "sha256": "4f03ee889aaf40d0dc1def56276035f260288f9bb7cd2fc048c35d060adb3f0c",
-      "byteLength": 12625
+      "sha256": "78fe852949b27de60afd28d3f83f540278f06398969364e8f57d3e836aa635e1",
+      "byteLength": 12759
     },
     {
       "path": "workflows/project-start/05-first-execution.md",
       "role": "core",
-      "sha256": "c8a18fa0bf72db821eaa619096e0d8441ab4b4f5010203da4ff1a31938fc7e89",
-      "byteLength": 16349
+      "sha256": "e5ef955f75244c8d1c6d30db90811b14be60323d82700c6aeebe240ba505e016",
+      "byteLength": 16050
     },
     {
       "path": "workflows/re-entry.md",
@@ -126,8 +126,8 @@
     {
       "path": "workflows/session-start.md",
       "role": "core",
-      "sha256": "2c7f54e22fbd19e2644be0d3892b15215f2318246c5da2250ea8fc7568223b29",
-      "byteLength": 31506
+      "sha256": "bcb15a38ad5b1f30034a4026e735cdafab60f71d46b8fd9d9ef6d77f61c561f6",
+      "byteLength": 29069
     }
   ]
 }

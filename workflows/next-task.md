@@ -4,7 +4,7 @@ Choose the next necessary work, determine the appropriate execution subject/rout
 
 Before selecting/executing, directly read current applicable project-level instructions (e.g. ChatGPT Project Instructions) and the project-designated local instruction/rule source. Determine active path/version from current project state, not hardcoded universal paths. These instructions do not supersede project-local technical Architecture; historical Handoff, chat, summary or copies do not replace current required source reading.
 
-Select and handle **one minimum required dependency** of the still-applicable final Mission per cycle.
+Before selecting the next dependency under §2, apply Operating Model §§1, 2.1 and 7 to the current user intent, scope and decisions.
 
 ## Core invocation
 
@@ -24,31 +24,19 @@ Without a Core caller, follow the original **standalone continuous execution** a
 
 Execution subject is not fixed for a Mission or entire task: after any segment/agent return, check same-dependency remaining acceptance and actual current tools, authority, runtime and validation need.
 
-### GPT DIRECT
+### DIRECT
 
-Use when the current GPT session has the actual tools, target access/file capability, task authority and permissions for the current segment. Do not outsource GPT-capable repository mutation or review merely because later build/test/validation needs a different runtime.
-
-Possible authorized direct segments include:
-
-- Evidence and source search/read.
-- Project file state, applicable repository/branch/HEAD, diff, test and current-state inspection.
-- Identifying Architecture/document changes required.
-- Preparing user-facing documents/files.
-- GitHub repository configuration where permitted.
-- Creating branches, commits and PRs.
-- Revising existing PRs and incorporating review.
-- Merging and post-merge verification.
-- Any other actually executable and authorized bounded segment.
+Apply Operating Model §9: execute the current segment with the current executor's actual authorized tools. Do not delegate direct-capable work merely because another segment needs a different runtime.
 
 For project text creation/update and implementation quality, apply current `OPERATING_MODEL.md` §10. For an ordinary local folder use actual selected-root and before/after file evidence and authorized native tools rather than a Git-specific mutation, branch or CI requirement. Retain project-required safeguards and validation; do not redefine the transport or create another permission owner.
 
 ### AGENT
 
-Use only for a **current segment** that GPT cannot execute directly but an authorized Codex Cloud/Claude Code or equivalent capable external agent runtime can. `AGENT` applies to that segment and expected evidence—not automatically later review, PR update, merge, or post-merge work.
+Apply Operating Model §9: select `AGENT` only for the current segment requiring a separate authorized executor. It does not decide the route for later review, publication, integration or verification.
 
-A current GPT tool/runtime limitation alone is not `BLOCKED`. First examine existing authorized project-owned local runtime, Docker/devcontainer/WSL, CI/workflow, or already designated external runtime to the extent necessary. Prefer an actually sufficient existing route; do not invent infrastructure or a workaround. If only a separate agent supplies the necessary runtime/capability and an actionable instruction can be prepared from current Verified Frontier/authority, choose AGENT.
+Examine actual available authorized local runtime, project environment, CI or designated external executor before declaring a segment blocked. If a separate executor is needed, prepare its actionable instruction from current Verified Frontier and authority.
 
-Distinguish an agent task container's repository **transport** from provider/platform **publishing** capability. A transport limitation alone proves neither availability nor unavailability of a publishing channel; check actual provider result/source evidence.
+Apply §9 of Operating Model to repository transport, publishing capability and actual result channels.
 
 Even where Core mode selects AGENT, if Core/Host can directly dispatch within user scope, project authority, provider permission and applicable cost boundary, continue Mission ownership without returning it to the user. Where provider UI requires user initiation/transfer but no new semantic choice, return the exact procedural control transfer. Distinguish new cost, credentials/TOS/admin approval, irreversible authority and genuine preference as human decision boundaries.
 
@@ -62,17 +50,17 @@ If new meaning is unsettled, report required change/evidence without editing the
 
 ### USER DECISION REQUIRED
 
-Select only when current authoritative contract requires human authorization, or choice materially changes core behavior/scope/ownership/irreversible outcome, or an actual new cost, credential, TOS, admin approval or similar genuine human authority is needed.
+Select when an unresolved material product-intent decision requires the user under Operating Model §7, or the current authoritative contract requires human authorization, including an actual new cost, credential, TOS, admin approval or irreversible-risk decision.
 
 Do not confuse routine authorized executor continuation or a provider UI's purely procedural transfer with a new user decision.
 
 ### BLOCKED
 
-Select only when currently permitted GPT DIRECT and AGENT/other authorized routes have been examined and actual missing permission, tool, external state, prerequisite contract or verifiable result channel prevents progress on the current required dependency. One current GPT limitation is insufficient.
+Apply Operating Model §9's `BLOCKED` condition to the current required dependency and actual permitted DIRECT/AGENT alternatives.
 
 ### MISSION COMPLETE
 
-Select only when **all** still-applicable final Mission contracts, outputs and validation are actually satisfied and no evidenced required dependency remains.
+Select only when the still-applicable final Mission satisfies Operating Model §10.4, including its confirmed intended outcome, and no evidenced required dependency remains.
 
 Use the original confirmed/restored Mission, **not** the preceding bounded dependency, workflow-local objective, audit slice, milestone, representative path or supporting/maintenance work. If the user's Mission itself was explicitly bounded, accept completion of that bounded scope. Otherwise re-anchor to remaining final Mission requirements.
 
@@ -92,9 +80,9 @@ If a row is stale/conflicts with present sources or cannot recover supporting ev
 
 ### Pending or unavailable external CI
 
-For **already due** CI, apply Operating Model §5.3 in this order: identify the exact pending run/candidate, check whether an authorized independent dependency can advance without CI acceptance, then consider watching the run **only if CI is the sole actionable prerequisite**. An observable queued/running run is not PASS or an automatic reason for repeated waits or `WAITING_EXTERNAL`. Preserve the pending acceptance and existing owner; never repeat implementation, dispatch another run to get the same evidence, or advance Verified Frontier beyond unverified acceptance. Future CI not yet due is not `CI PENDING`.
+Apply Operating Model §§5.2–5.3 to due or pending CI; §7 owns this workflow's mode-specific return.
 
-Reuse the existing project-local pending disposition rather than repeatedly reclassifying the same unresolved check. When a result or restoration is observed, close the actual Required Action through the project's normal validation route. §6 owns the mode-specific result/continuation return, not a second CI admission test.
+Reuse the existing project-local pending disposition.
 
 ### Confirmed contracts, minimal scope
 
@@ -110,7 +98,7 @@ Before selecting any new data, feature, identifier, schema, provider, validator,
 - What evidence justifies global/canonical/mandatory promotion?
 - Would deletion, consolidation, owner movement, reuse, narrower scope, DEFER or DROP be smaller?
 
-Do not select unproved dependency. Keep selected scope minimal even in GPT DIRECT: no nearby feature, future convenience abstraction or adjacent issue.
+Do not select an unproved dependency or extend the scope to nearby features, future convenience abstractions or adjacent issues.
 
 ## 3. Blockers and failure recovery
 
@@ -152,7 +140,7 @@ Current Architecture remains the binding normative baseline **but not immutable 
 
 Newer, more familiar, elegant or convenient design alone is not sufficient. Consider evidence-backed Architecture evolution only when it materially improves or reduces risk for the current Mission in a stable product/system contract—behavior, owner, security/privacy, quality, cost, runtime/provider responsibility, validation, etc.—and the improvement cannot be achieved by an interchangeable implementation choice within current contract.
 
-Do not invent Architecture-owned behavior/meaning/ownership through GPT changes or agent instructions.
+Do not invent Architecture-owned behavior/meaning/ownership through implementation or agent instructions.
 
 **Before** concluding a new Architecture gap/change, additional/external research, missing evidence or `USER DECISION REQUIRED` as semantic escalation, close directly applicable current existing evidence under Operating Model §7 and its project-local evidence router. Do not redefine the required evidence set or full-read contract.
 
@@ -229,17 +217,17 @@ The five-backtick form is a **copyable transport rule**, not a new acceptance/PA
 
 ## 6. Execute, verify and continue
 
-Execute a GPT DIRECT segment now, then immediately inspect its actual result/side effects. If build/test/validation acceptance of the **same dependency** requires a different runtime, do not declare the dependency complete or advance Verified Frontier; reselect the subject for the remaining segment.
+Execute a DIRECT segment now, then immediately inspect its actual result/side effects. If build/test/validation acceptance of the **same dependency** requires a different runtime, do not declare the dependency complete or advance Verified Frontier; reselect the subject for the remaining segment.
 
-Before choosing external CI or another dependency, decide whether CI is **due now** for this exact candidate. If not due, perform required affected validation and **do not create or update a PR merely to initiate CI**; preserve necessary remote publication for genuine continuity/collaboration under the project contract. If CI is already due and queued/running, check its exact identity and choose permitted independent work **before** any wait. When no independent work is available, observe the required run using an existing bounded client capability when useful; process its real PASS/FAIL, but do not issue repeated short-interval tool queries for an unchanged state. Under Operating Model §5.3, return `CONTINUE` with exact pending evidence **only** if the four independent-work conditions hold. Otherwise keep the due acceptance on the same dependency; an unfinished check at a real execution boundary returns exact pending evidence and `WAITING_EXTERNAL`, not a claim of unavailability or PASS.
+Before choosing external CI, publishing a PR or selecting another dependency, apply Operating Model §§5.2–5.3 and the return boundary in §7.
 
 When due acceptance closes, update verified state/Verified Frontier with **actual effects and evidence**. If current work materially changes relevant project-owned Implementation Traceability Checklist entries, update their affected statuses, evidence, baselines and, when authority/implementation coverage changes, add/remove/split/merge/remap **only affected rows** under Operating Model §8.1. Do not create new normative meaning in that derived checklist. A commit alone does not trigger a full checklist reconciliation.
 
 Supporting review, audit, inspection, document sync or checklist maintenance is **not automatically a new Mission or a dependency source**. After supporting work closes, re-anchor to the still-applicable Mission and select only an evidenced next Required Dependency. Do not create work because an artifact exists/changed status or additional checks are merely possible. Open further supporting work only for a new material contract gap, defect, stale/invalid evidence or real blocker. Human-only credential/OAuth/payment/TOS/admin/physical access must not be circumvented by endlessly substituting document checks.
 
-After an external agent/provider result returns, **reselect** subject rather than inheriting AGENT; directly inspect its actual source-system result and first determine **remaining presently due acceptance scope**. Select the validation scope before deciding where it executes. Lack of checkout/dependency/toolchain in current GPT Host does **not** shrink required scope. Prefer GPT DIRECT for still-capable repository-side review; use external AGENT only for required runtime segments.
+After an external agent/provider result returns, **reselect** subject rather than inheriting AGENT; directly inspect its actual source-system result and first determine **remaining presently due acceptance scope**. Select the validation scope before deciding where it executes. Lack of checkout/dependency/toolchain in the current Host does **not** shrink required scope. Prefer DIRECT for still-capable repository-side review; use external AGENT only for required runtime segments.
 
-If the next external CI checkpoint is **not yet due**, close the present unit with its required affected local validation rather than waiting for CI or inventing `CI PENDING`. In Core mode return this unit's bounded result, Verified Frontier and outstanding evidence to Core without starting the next unit. In standalone mode continue the admitted next segment/dependency without an additional user approval pause, except at an actual stop/transfer boundary. An admitted §2 CI deferral may permit subsequent work while its original acceptance remains unresolved.
+In Core mode return this unit's bounded result, Verified Frontier and outstanding evidence to Core without starting the next unit. In standalone mode continue the admitted next segment/dependency without an additional user approval pause, except at an actual stop/transfer boundary. An admitted §2 CI deferral may permit subsequent work while its original acceptance remains unresolved.
 
 Reread actual source-system/repository evidence when it may be stale because:
 
@@ -255,7 +243,7 @@ Apply Operating Model §§5.2 and 10.2 and project-local requirements for affect
 
 Do not rerun validation, repair or research for the sake of self-review when no new failure or contract mismatch exists.
 
-Each cycle requires an evidenced outstanding dependency of the **final Mission**. Remaining acceptance within a unit is ordinarily continuation, not a new dependency; only valid §2 external-CI deferral permits choosing another bounded dependency while preserving unresolved checkpoint. In Core mode Core chooses next; in standalone this workflow chooses next. If no evidenced required dependency remains, choose `MISSION COMPLETE` without inventing more work.
+Each cycle requires an evidenced outstanding dependency of the **final Mission**. Remaining acceptance within a unit is ordinarily continuation, not a new dependency; only valid §2 external-CI deferral permits choosing another bounded dependency while preserving unresolved checkpoint. In Core mode Core chooses next; in standalone this workflow chooses next. When the `MISSION COMPLETE` condition in §1 is satisfied, return it without inventing more work.
 
 ## 7. Stop and Core-return conditions
 

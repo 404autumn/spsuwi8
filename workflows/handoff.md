@@ -2,11 +2,11 @@ Read this entire prompt before execution. Re-establish current scope/authority/t
 
 # Handoff — Transfer Verified State into a New Session
 
-The user intends to move to a **new chat/session**. Apply Operating Model §8.3: recommend Handoff when actual client-reported context usage reaches approximately 70% or a real context-pressure signal makes transfer useful, including a meaningful initial project/Architecture checkpoint. For the general-chat planning profile, recommend transfer at PS02 review completion under Operating Model §8.3; earlier transfer only when requested or materially necessary. A recommendation is not execution; obtain assent unless the user already requested Handoff. Never invent a usage percentage, force a context checkpoint, or repeat a declined recommendation without material change. This is a **terminal workflow**: after project-local materialization and post-write verification (or truthful limited transfer), end this session. Next Entry Point and Next Task Instruction are for the **next session**, not this one.
+Apply Operating Model §8.3 for the transfer recommendation and user request/assent. This **terminal workflow** transfers verified continuity into a new chat/session; after verified materialization or truthful limited transfer, end the current session. Next Entry Point and Next Task Instruction belong to the receiving session.
 
 ## Select the receiving development environment
 
-After the user requests or accepts a transfer to a coding agent, reuse any clearly selected receiving App or CLI. If undecided, help the user choose before finalizing either the Handoff or the first receiving instruction. Apps offer screen-based controls and are recommended for beginners. CLIs are operated from a terminal. Use the user's language. For Korean users, present the choices as follows:
+Once Handoff is requested or accepted under Operating Model §8.3, reuse any clearly selected receiving App or CLI. If undecided, help the user choose before finalizing either the Handoff or the first receiving instruction. Apps offer screen-based controls and are recommended for beginners. CLIs are operated from a terminal. Use the user's language. For Korean users, present the choices as follows:
 
 | App | CLI |
 | --- | --- |
@@ -19,11 +19,7 @@ Use the selected surface's verified native installation or Plugin entry for the 
 
 ## Bind the target project before reading or writing
 
-Establish the exact **current invocation target project**, location and management mode directly from present user request, confirmed Mission target/owner or explicitly provided Core caller target. Under Operating Model §2.4, verify an ordinary local folder's canonical root and applicable file/path evidence, or the actual Git-backed identity and revision. For unbound planning, bind the specific goal/project intent from the current user or authorized caller; the portable report itself cannot establish identity. Never infer a new target from current working directory or from a previous session alone.
-
-A workflow/control/Core repository being connected, or a repository recently inspected, mutated or tested, does not establish it as the target. Prior Handoff, Memory, issue logs, old chat Next Action or another repository's continuation record MUST NOT select the target.
-
-If target cannot be established, obtain only needed binding evidence; do not create Handoff in an arbitrary repository.
+Apply Operating Model §2.4 to bind this invocation's exact project, location and management mode before reading or writing. Verify the actual canonical root/file evidence or Git-backed identity/revision. For expressly unbound planning establish the specific current goal, not a target inferred from the portable report. Resolve only missing material binding evidence before proceeding; Handoff storage belongs to the actual confirmed project.
 
 If a durable project location is bound, keep it fixed through this Handoff's write/verification. A **different next-session target** may be included as continuation information, but does not rebind this Handoff's storage project. A bound ordinary folder can own durable Handoff, Memory and issue records without Git; apply native file evidence and confinement. A local-only record does not establish access from another machine/client. If the intended receiving environment cannot access the actual project and continuity-critical files, report the exact limitation; do not create a remote, invent history or copy files to another project without authorization.
 
@@ -55,9 +51,9 @@ Handoff is **state transfer evidence**, not an ordinary conversation summary or 
 
 If PS01 research or PS02 review is underway or complete **before a durable project location is bound**, do not invent a project root, Git repository, first commit, active Architecture, issue/Memory owner or Handoff archive merely to finish this workflow. Give the user a copyable **LIMITED HANDOFF — NO BOUND PROJECT** containing the specific project intent and Mission, available PS01 research and PS02 reviewed-draft content or accessible exact references/identities, actual verification levels, original applicable workflow/release identity where known, outstanding Required Actions and decision/evidence pointers, and the exact next project-selection, verification or bootstrap dependency. Include necessary material content when an old-session-only reference would be inaccessible to the receiving client. Identify missing originals and any trust/acceptance proof that cannot cross the client boundary.
 
-For the normal planning transfer after PS02 review, deliver the actual complete materials specified by Operating Model §8.3: PS01 research, reviewed Architecture candidate, PS02 review report and limited Handoff. Suggested portable filenames are `PS01-research.md`, `ARCHITECTURE.md` (reviewed candidate, not active authority), `PS02-review.md`, and `HANDOFF.md`; adapt to the user's project or existing names. Include an optional derived Blueprint only where already required/requested. Earlier transfer carries only the actually available completed/partial material and exact outstanding stages. Keep the complete originals accessible to the receiver; where native file generation is available, actually produce the files and verify their accessible output where supported, otherwise supply complete copyable Markdown. Do not imply that filenames or links alone establish accessibility, that files have been saved in the user's project, or that a review or report exists when it does not. The report's pointers may reference these accompanying portable files without copying their entire contents into Handoff.
+For the normal planning transfer after PS02 review, deliver the actual complete materials: PS01 research, reviewed Architecture candidate, PS02 review report and limited Handoff. Suggested portable filenames are `PS01-research.md`, `ARCHITECTURE.md` (reviewed candidate, not active authority), `PS02-review.md`, and `HANDOFF.md`; adapt to the user's project or existing names. Include an optional derived Blueprint only where already required/requested. Earlier transfer carries only the actually available completed/partial material and exact outstanding stages. Keep the complete originals accessible to the receiver; where native file generation is available, actually produce the files and verify their accessible output where supported, otherwise supply complete copyable Markdown. Do not imply that filenames or links alone establish accessibility, that files have been saved in the user's project, or that a review or report exists when it does not. The report's pointers may reference these accompanying portable files without copying their entire contents into Handoff.
 
-This user-carried report is **not** durable project-local Handoff completion, an authenticated PS01 exit/PS02 parent admission, an authoritative Architecture or Host permission. On transfer, the receiving session must verify the available underlying evidence and released workflow independently; do not turn the report's positive status claims into Core acceptance, and never silently drop obligations. Do not store it in the product/control repository, invent global storage or force premature repository creation. Sections below that require an actual project-local owner are inapplicable until one exists. Provide a copyable first instruction for the receiving client under §6, including the specific project intent, accessible portable files, their reviewed-not-active status and missing target binding. Instruct the receiver to verify the matching source and original evidence, bind the actual selected project, and restore/report/stop unless explicit authorized continuation is provided. Report the next authorized report-storage and Architecture-adoption dependency, not a completed effect. After showing the limited report, end the current Handoff invocation/session with that limitation explicit; do not run the Next Action in this session.
+Apply Operating Model §8.3 and the receiving Session Start contract: this portable input establishes neither durable Handoff completion, active Architecture, authenticated stage admission nor Host permission. Preserve the original evidence and open obligations for independent receiving-side verification; sections requiring project-local owners apply only after binding. Supply the §6 copyable receiving instruction with the specific goal, accessible materials, reviewed-not-active status and missing binding. Instruct the receiver to verify original evidence and matching release, bind the actual selected target and restore/report/stop unless expressly authorized to continue. Identify report storage and Architecture adoption as next dependencies, not completed effects. End the invocation/session after limited transfer.
 
 ## 1. Check authoritative and session evidence
 
@@ -237,18 +233,13 @@ From actual Verified Frontier, choose exactly the **minimum needed dependency** 
 
 If current evidence cannot establish Mission or dependency chain, do not guess implementation; set the **minimum source/identity verification** as the next entry.
 
-- Do not repeat still-accepted work.
-- Do not treat pending/unverified results as complete.
-- Do not skip prerequisite contracts or validation.
-- Do not decide Architecture-owned behavior/meaning/ownership ad hoc.
-- Do not traverse the issue owner as an automatic backlog.
-- If implementation cannot yet be chosen, make the relevant verification its next action.
+Select the next dependency under Operating Model §§2, 5, 7 and 10: preserve accepted work and pending evidence, meet its actual prerequisites and validation, and use the active Architecture rather than issue-list order or ad hoc product decisions. If evidence is insufficient, name its minimum verification dependency.
 
 If an already-approved canonical decision remains `authoritative sync pending` and is prerequisite to further work, select that exact document materialization route **before** dependent implementation; do not require a new decision.
 
 Where an established Architecture change, human authorization or external blocker must precede current work, do not create a speculative alternate implementation/recovery task to bypass it.
 
-If executable work is available, identify `GPT DIRECT` or `AGENT` (Codex Cloud/Claude Code or actually supported equivalent) from real permission/runtime/capability and prepare an instruction usable as-is next session. If prerequisite prevents work, record exact prerequisite and restart point.
+If executable work is available, identify `DIRECT` or `AGENT` under Operating Model §9 and prepare an instruction usable as-is next session. If prerequisite prevents work, record exact prerequisite and restart point.
 
 If next required dependency will switch to **another target project/repository**, it may appear as `next target` **for the next session**. It does not authorize current Handoff to rebind target/storage; new session must independently establish new target from user/Mission/Core caller or authorized transition.
 
@@ -260,20 +251,11 @@ The recorded next-task instruction MUST clearly state each detail needed for exe
 
 Before writing Handoff, confirm:
 
-1. Current target bound by present user/Mission/Core caller, not inferred history.
-2. Current / Final Mission actually established, not newly invented/enlarged.
-3. Current bounded unit/next dependency correctly related to that Mission; if unclear, next entry is verification rather than guessed work.
-4. For a bound project, write destination is **the same current target folder/repository**; for unbound planning, no project-local write is attempted.
-5. Cross-project next target did not rebind this Handoff.
-6. Verified facts, user reports and unknowns have distinct labels/evidence.
-7. Stale sources were not promoted to authority.
-8. Pending state beyond Verified Frontier not presented as complete.
-9. Selected Next Action is actually the minimum required Mission dependency.
-10. Every material new/existing issue record has an owner and `CREATE / UPDATE / KEEP_EXISTING / SKIP` disposition, and write/pending status is evidence-backed.
-11. Resolved incident/important direction changes did not become "No Memory change" without `STORE / MERGE / SKIP` consideration.
-12. No unverified issue/Memory write is reported complete.
-13. Confirmed canonical decisions were actually materialized or explicitly carried as `authoritative sync pending` with owner/next route.
-14. Material baseline transitions were recorded in order.
+1. **Target and write:** target binding above and §6 — the present authorized target, same-project archive for bound work or portable output without a project-local write for unbound planning; a different receiving target is continuity information only.
+2. **Mission and next entry:** §§2, 5 — one established final Mission and its minimum required dependency; use verification rather than guessed work when necessary.
+3. **Evidence:** §§1–2 — distinguish verified facts, user reports, unknowns and stale sources; keep pending acceptance beyond Verified Frontier open.
+4. **Durable records:** §§3–4 — all material issue candidates/changed records have responsible owners and CREATE/UPDATE/KEEP_EXISTING/SKIP dispositions; Memory candidates from resolved incidents/material direction changes receive STORE/MERGE/SKIP assessment. Verify actual writes or record precise pending scope.
+5. **Authority:** §2 — confirmed canonical decisions are materialized or explicitly carried as authoritative sync pending with owner/next route; material baseline transitions appear in occurrence order.
 
 Correct simple Handoff content/format errors, then repeat affected self-check. For target/authority/write/route mismatch or a user correction showing execution error, do not immediately counteract with another mutation; use Operating Model root-cause/effect verification and only apply the smallest permitted repair.
 

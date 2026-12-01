@@ -2,7 +2,7 @@ Read this entire prompt before execution. Establish current authority, scope, ev
 
 # Document Inspection — Execution-Contract Quality Review
 
-Inspect the **document's own quality and GPT executability** for an authoritative document, workflow prompt, project rule, Architecture or equivalent baseline.
+Inspect the **document's own quality and model executability** for an authoritative document, workflow prompt, project rule, Architecture or equivalent baseline.
 
 The purpose is not to generate findings or make documents longer. Keep a clear existing document unchanged; identify only issues that materially cause execution errors, duplication, or unnecessary complexity.
 
@@ -69,7 +69,7 @@ Inspect **all seven axes** on each target.
 
 - Could language be interpreted in materially different ways?
 - Are entry conditions, exceptions or stop boundaries unclear?
-- Could GPT execute the same rule inconsistently?
+- Could executing models interpret the same rule inconsistently?
 - Do conditional/judgment phrases such as "when needed", "appropriately", "sufficiently" or "depending on circumstances" lack criteria needed for actual execution?
 
 Do **not** convert every semantic judgment into a machine rule. Keep necessary judgment, flag only material execution ambiguity.
@@ -114,9 +114,9 @@ Before proposing a new rule or structure, test resolution in this order:
 
 Where an existing owner/text change suffices, do not create a new state, schema, validator, workflow or abstraction.
 
-### G. GPT execution priority
+### G. Model execution priority
 
-Prioritize a contract GPT can execute consistently over decorative human-facing explanation. Verify clarity of at least:
+Prioritize a contract the executing model can follow consistently over decorative human-facing explanation. Verify clarity of at least:
 
 - What to read first.
 - Which source is authoritative.

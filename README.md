@@ -1,14 +1,48 @@
 # spsuwi8
 
-Plan a software project in ChatGPT, Claude Chat or Gemini Chat, then carry your research and reviewed design into a coding agent. You can also start directly in a coding agent. spsuwi8 uses the selected client's tools and permissions to work in the project you choose.
+![spsuwi8](assets/icon.png)
 
-**0.1.0-beta.1** is a free public-beta candidate under the [MIT license](LICENSE). Participation requires no spsuwi8 registration or enrollment. AI providers set their own account requirements, charges and usage limits. Bundled third-party components retain their [licenses and notices](THIRD_PARTY_NOTICES.md).
+**Turn a software idea into a reviewed design, then build and verify it in your chosen project with your AI coding agent.**
 
-- [Getting started](docs/getting-started.md) walks through planning, choosing an App or CLI, and transferring the matching Handoff.
-- [Installation and client support](docs/installation.md) identifies the four Plugin directories, eight execution surfaces, and observed limitations.
-- [User guide](docs/user-guide.md) describes the eight actions you can request.
-- [Troubleshooting and feedback](docs/troubleshooting.md) covers integrity checks, recovery and voluntary reports.
+spsuwi8 is a free, MIT-licensed AI development system for people starting their first software project and for developers who want a consistent way to plan, implement, inspect, test and resume work. It is not a new AI model, a hosted development service or a replacement for your coding agent. It uses the selected client's tools, account and native permissions.
 
-The [release manifest](release-manifest.json) records the version, length and SHA-256 of each of the 21 original planning and workflow files. The standalone planning kit contains these originals and guides. The full source snapshot also contains the runtime, four Skills, build and package tests. In the full snapshot, run `npm ci`, `npm run validate` and `npm run pack:preview` with Node.js 22 or later. The resulting local archive is `dist/spsuwi8-0.1.0-beta.1.tgz`.
+## What you can do
 
-This candidate is undergoing qualification. Before authorizing beta writes, choose a project you can recover, review the selected target and check the result directly. Feedback is voluntary via GitHub Issues once available or 404autumn.dev@gmail.com. Keep credentials, sensitive information and private project materials out of public Issues.
+- Plan a project in ChatGPT, Claude Chat or Gemini Chat: research the problem, confirm the intended experience, review the Architecture and transfer the actual planning files when ready.
+- Start directly in a supported coding agent if you already know what to build, or open an existing project to inspect and continue it.
+- Develop against your selected project's design, verify real changes and preserve project-owned continuity across sessions. Eight natural-language actions cover project start, continued development, Handoff, session restoration, mid-project audit, pre-test inspection, redesign and testing.
+
+You choose the project, environment and material decisions. Native client approval and actual evidence matter: a successful diagnostic or AI assertion is not proof of a completed project.
+
+## Choose your starting point
+
+| I want to… | Use | Start here |
+| --- | --- | --- |
+| Research and design an idea | ChatGPT, Claude Chat or Gemini Chat | [Getting started](docs/getting-started.md#start-with-planning-recommended) |
+| Build or continue an actual project | Codex, Claude Code, Cursor or Google Antigravity (App or CLI) | [Installation and client support](docs/installation.md) |
+| Learn what to ask after starting | Natural-language Missions | [User guide](docs/user-guide.md) |
+| Fix an installation or execution problem | The selected client and matching release | [Troubleshooting](docs/troubleshooting.md) |
+
+## Official downloads
+
+Open [GitHub Releases](https://github.com/404autumn/spsuwi8/releases). Choose the published prerelease that matches the version you intend to use (GitHub's latest stable release shortcut may omit prereleases).
+
+- Planning only: download the versioned `spsuwi8-*-planning-materials.zip`. No native installation is required.
+- Coding agent: download the versioned `spsuwi8-*.tgz`, and `SHA256SUMS.txt` from the **same release**. Verify the archive before extraction and follow the client-specific installation guide.
+- Source builders: the matching tag contains the public source and tests. Normal users should use the published archives, not rebuild from source.
+
+If you prefer AI-guided setup, give your assistant this repository URL and ask it to read the official README, matching Release and guides, explain the product in your language, identify your environment and help you install or start planning. The assistant must establish actual access before claiming it read the sources. If access is limited, download and attach the matching planning files or relevant guides; a URL alone is not proof of access.
+
+## Compatibility, cost and beta limits
+
+The public beta requires no spsuwi8 account, enrollment or central telemetry. AI providers set their own subscription, usage and account requirements. The installed coding-agent runtime requires Node.js 22 or later; Git is needed for Local Git operations. See [installation](docs/installation.md) for client and hook compatibility, registration, and the distinction between earlier observations and current release qualification. App and CLI acceptance are separate. General chat is planning-only, not installed Core execution.
+
+Use a recoverable project, check the target and review permissions before authorizing beta changes. The release page states the exact published artifact, verification scope and known limitations.
+
+The [release manifest](release-manifest.json) identifies the version, length and SHA-256 of the 21 original planning and workflow files. The matching planning kit includes these originals and guides. The full public source includes the runtime, four Skills, build and package tests; to build from that source, use Node.js 22+ and run `npm ci`, `npm run validate` and `npm run pack:preview`. The built archive is in `dist/`. A local build is not the published artifact unless its bytes are independently matched.
+
+## License and feedback
+
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [GitHub Issues](https://github.com/404autumn/spsuwi8/issues) · [Private security reports](https://github.com/404autumn/spsuwi8/security/advisories/new) · 404autumn.dev@gmail.com
+
+Feedback is voluntary. Do not include credentials, sensitive information or private project materials in public reports.

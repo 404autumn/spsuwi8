@@ -10,13 +10,7 @@ Apply Operating Model §4.1. A plain new-session start, resume-menu selection or
 
 ## Bind target project first
 
-**Before reading project-local restoration material**, establish the exact target for **this invocation**:
-
-- Use direct present target evidence: current user request, established still-applicable Mission target/owner or an explicit Core caller target.
-- If the runtime is explicitly bound to exactly **one** project/workspace root, its exact identity and management mode can be verified from current client/file or repository metadata, and there is no competing candidate, that binding may establish target. Working directory, recently opened files and old session clues alone are not enough.
-- A workflow/control repository, product authoring repository, Core or recently inspected/changed repository does **not** thereby become this Mission's target.
-- Handoff, Long-term Memory, issues, prior chat, summaries and another repository's Next Action **MUST NOT** select the current target.
-- If target is unresolved, do not read arbitrary repositories' Handoff/Memory/issues to invent a restoration. Resolve only the minimum target identity first.
+Apply Operating Model §2.4 before reading project-local restoration material. Establish the exact target from current authorized binding, not historical continuity evidence. A runtime explicitly bound to exactly **one** project/workspace may establish the target when its actual identity and management mode are verifiable and no competing candidate exists. Mere working directory, opened files or prior session clues are insufficient. Resolve any remaining material target ambiguity before consulting the project's records.
 
 Keep the confirmed current target fixed throughout restoration. An ordinary local folder is a real bound project: verify its canonical root, current management mode and relevant file/path evidence under Operating Model §2.4 and Architecture §9. Do not require Git, infer shared history/remote, or silently widen to a parent, nested repository or alias. If the intended root differs from the selected client workspace, give the actual supported opening/selection instruction and re-observe it rather than reading the wrong project's records or overriding the Host selection. Only when no durable project location has been bound is the current user/caller's specific goal a **provisional planning target**; a user-carried report alone cannot establish target or mutation authority. Do not require a fabricated repository/HEAD for preliminary PS01/PS02 planning. If a Handoff mentions a different next project, that is **cross-project continuation information**, not automatic rebinding. Only a current user/Mission/caller target or explicit authorized orchestration transition can select that different project as the new target.
 
@@ -67,14 +61,14 @@ With no Core caller, apply the standalone intent and stop boundary above; Re-ent
 
 If a durable target project exists, locate the previous Handoff **only in that project's verified folder or repository**. Also inspect any additional current restoration evidence supplied with this invocation.
 
-A user-supplied **LIMITED HANDOFF — NO BOUND PROJECT** (including legacy **LIMITED HANDOFF — NO REPOSITORY**) from planning is only provisional continuity input, not a durable project Handoff or trusted Core receipt, even if the receiving session has now selected a real project. A bound ordinary folder is itself a durable target; a portable input does not change that. Directly inspect the complete supplied portable Handoff, PS01 research, reviewed PS02 Architecture candidate and PS02 report where available, their original evidence and actual release/source identity, and still-applicable decisions/actions. Treat the portable `ARCHITECTURE.md` as a reviewed candidate, not active authority in the receiving project; a filename or claimed saved path is insufficient. For an earlier transfer, retain the actual incomplete stages. Reuse valid evidence and identify only the missing or invalidated prerequisite; do not treat a carried `ACCEPTED`/`ROUTE_ADMITTED`/`RETURN_VERIFIED` claim as authenticated proof. Independently verify accessible protected admission/parent/Required Action provenance with the trusted current client/Core integration where applicable and authorized, or report the exact verification gap; do not activate a new Core Mission solely to reconstruct a receipt in restoration-only mode. Preserve accessible research/design work without blindly redoing it. Do not create/read a Handoff, Memory or issue file in another project as a fallback.
+A supplied **LIMITED HANDOFF — NO BOUND PROJECT** (including legacy **LIMITED HANDOFF — NO REPOSITORY**) is provisional continuity input under Operating Model §8.3 even after a real target is selected. A bound ordinary folder remains a durable target. Directly inspect the complete supplied portable Handoff, PS01 research, reviewed PS02 Architecture candidate and PS02 report where available, their original evidence, actual release/source identity, decisions and open actions. Treat the portable Architecture as reviewed, not active; a filename or claimed saved path is insufficient. Preserve incomplete stages and reuse valid evidence. Verify protected admission/parent/Required Action provenance independently with the trusted current client/Core integration where applicable and authorized; a carried `ACCEPTED`/`ROUTE_ADMITTED`/`RETURN_VERIFIED` claim is not authenticated proof. Report exact missing or invalidated evidence; restoration-only never activates a new Core Mission solely to reconstruct a receipt.
 
 For bound projects, directly read existing active authoritative sources and the complete applicable project-owned Handoff before resuming. At first receipt of a portable planning transfer, inspect its full supplied material separately from any actual project archive; absence of a durable Handoff in a new target does not invalidate accessible planning work. Reuse saved PS01–05 reports and exact reviewed drafts where relevant, including before the first active Architecture; verify their actual selected-project paths and evidence. Source-system state supersedes a transferred report. Prioritize each document's actual role over presentation order.
 
 ## 1. Restoration order
 
 1. After target and applicable project-level/local instruction rules are confirmed and read where available, **read the entire current active Architecture or equivalent project-authoritative technical baseline**, from beginning to end **if one exists**; reuse a complete current reading already established in this live context without drift. Before active Architecture exists, inspect the actual saved PS01/PS02 evidence and reviewed draft (or accessible provisional input), without representing either as active materialized authority. Directly read other applicable integrated/baseline instructions. A quote or summary in Handoff, chat, attachments or Project Sources does not substitute for required current source.
-2. If a durable target exists, inspect and **fully read the latest applicable Handoff of that target** under §2 if present; directly read additional current attachments where supplied. If none exists, reconstruct only what current project evidence supports and report the absence without inventing or creating a Handoff. Without a durable target, inspect expressly provided limited continuity material and accessible underlying evidence, preserving unverified provenance. For a planning transfer with a verified actual receiving target, reconcile its original evidence and current file/revision baseline. Identify the next required report-storage and reviewed-Architecture adoption dependency under Operating Model §8.3. After explicit continuation, use PS01/PS02's existing report owners to preserve imported evidence under the selected project's conventions, including the limited Handoff as original continuity input (not a verified project-local Handoff). Use existing applicable workflow admission/review and document adoption with original evidence where required, never a fabricated previous Core receipt. In restoration-only mode do not create a new project, import files, materialize Architecture or start PS03–05; if target selection, bootstrap, storage or adoption is still needed, report that prerequisite for separately authorized continuation.
+2. If a durable target exists, inspect and **fully read the latest applicable Handoff of that target** under §2 if present; directly read additional current attachments. If absent, reconstruct only supported current evidence and report the absence. For supplied limited continuity material, apply the receiving rules above and reconcile with the actual receiving file/revision baseline when bound. Identify the report-storage and reviewed-Architecture adoption dependency under Operating Model §8.3. With explicit continuation, use PS01/PS02's existing report owners to preserve imported evidence, including the limited Handoff as original input, and the existing admission/review and Authoritative Document Update routes. Restoration-only reports any outstanding target selection, bootstrap, storage or adoption prerequisite; it does not create/import/materialize files or start PS03–05.
    - If active Architecture or Handoff designates documents as **directly required** to decide/execute/accept current Mission, Verified Frontier, unresolved blocker or Next Action—including execution contracts, plans and evidence—**directly read each entire current version**. Follow recursively designated prerequisite contracts when genuinely required.
    - Scope direct reading to actual contributions to the current intent: in restoration-only mode, read sources needed to establish the Mission, current position, outstanding evidence and recommendation; defer execution-only contracts and prerequisites until continuation is authorized. Incidental links, unrelated past archives or finished work do not make full reading obligatory. If the same current identity was already fully read in this live context and no drift occurred, do not repeat it. Full-reading does not rerun completed tests, CI or effects; a remaining execution-only check is reported as such, not performed merely to report readiness.
 3. Check whether the target has an existing project-local Long-term Memory owner:
@@ -147,7 +141,7 @@ Use evidence-level categories:
 - `CONFIRMED` — may be used as Next Action premise.
 - `UNVERIFIED` — do not assume factual before evidence.
 - `NOT_EXECUTED` — not performed.
-- `BLOCKED` — no authorized feasible GPT DIRECT/AGENT or equivalent route for the current required dependency.
+- `BLOCKED` — no authorized feasible DIRECT/AGENT or equivalent route for the current required dependency.
 
 Use Verified Frontier as the resume baseline. Do not rerun accepted scope without new material invalidation.
 
@@ -191,29 +185,13 @@ If a discrepancy does not affect the immediate required dependency, isolate only
 
 ## 6. Restoration result and next entry
 
-Do not summarize the entire Handoff again. Briefly show only the evidence needed to establish whether continuity was restored, using plain language under Operating Model §4.1.
+Report concisely under Operating Model §4.1. Retain the full applicable evidence from §§1–5 for continuation and Core return; do not repeat the Handoff or internal source checklist.
 
-### Current position
+- **Current position:** project/location, management mode, applicable file/revision baseline, active authority (or verified absence and stage), final Mission and Verified Frontier/current dependency.
+- **Restoration and readiness:** summarize material source checks and continuity status; distinguish restoration completion from next-work readiness (ready to proceed / prerequisite check required / blocked). Identify material evidence gaps/conflicts, exact outstanding prerequisites or blockers, and whether project state changed.
+- **Next work:** nearest required dependency and reason, execution subject/environment, applicable result-return or executor transition under Operating Model §9. Offer only meaningful alternatives and their consequences.
 
-- Current / Final Mission:
-- Current bounded Work Unit and its relationship to the Mission's required dependency:
-
-Explain current Verified Frontier and immediate continuation point in one or two lines.
-
-### Sources checked
-
-- Current project identity, actual location/management mode and applicable file/revision baseline.
-- Active authoritative source, or its verified absence and relevant stage evidence.
-- Project Handoff and additional material.
-- Directly relevant documents: entire current source read / not applicable / unverified (identify the exact gap).
-- Long-term Memory: checked / not applicable / unverified.
-- Project-local issue owner: checked / not applicable / unverified.
-- Stale, conflicting or unverified facts.
-
-### Continuation verdict
-
-- Ready to proceed / prerequisite check required / blocked.
-- Recommended next work and why it is the nearest required dependency; show only other genuinely viable user choices (including optional work if useful), not an artificial menu. Explain any material consequence and actual blocker. State whether restoration alone changed any project state.
+Group related facts; expand source-by-source evidence only on request or to explain a material gap or decision. Preserve required checks, evidence qualifications and outstanding obligations.
 
 In **Core mode**, after the necessary checks/report, return restoration evidence and Verified Frontier to Core. For Re-entry, include restored Next Action/execution subject/route as continuity evidence and the Re-entry workflow entry. Otherwise return the next entry point and selected subject/route. Do not execute the next workflow inside Session Start.
 
@@ -245,7 +223,7 @@ With **Re-entry intent**, these usual Next Action/subject/route preservation rul
 
 If Handoff contains a complete actionable next-work instruction and current Architecture, supplemental material, actual repository facts, capability/authority/runtime and project-local rules do not invalidate it, **reuse that instruction and its designated execution subject/route** rather than rewriting it for style.
 
-When Handoff's next target names a different repository, retain it only as cross-project continuation information unless current user/Mission/Core caller or authorized orchestration transition established that repository as the new target. Do not switch or read the other repository's Handoff under the already bound target.
+Apply the target-binding boundary above to any different next-session target.
 
 Retain the previously designated execution subject/route while its present capability, authority, required runtime and project-local constraints remain valid; re-evaluate the **affected segment only** if those conditions changed. Do not change routes merely because another feels preferable.
 
@@ -255,18 +233,10 @@ For an external agent continuation, use the actual downstream execution workflow
 
 **Immediately before actual work**, self-check:
 
-1. Is the existing folder/repository directly bound and verified with applicable file or revision evidence, or is the current specific unbound planning intent established without pretending it is a real writable target?
-2. Is exactly one still-applicable Current / Final Mission established from current user request, confirmed Mission, active authority and Handoff continuity evidence?
-3. Is active bounded work / next entry point an applicable required dependency of that Mission?
-4. Where a durable project exists, are Handoff and other project-local sources from this exact project? Otherwise, is the limited report kept provisional rather than treated as project authority?
-5. Where a durable project exists, has a newer applicable Handoff been overlooked in favor of an older one?
-6. Was a cross-project Handoff next target improperly treated as target rebinding?
-7. Did the executing model fully read the **existing** active Architecture/equivalent, entire applicable project Handoff **where available**, and all directly required accessible source evidence, without fabricating missing pre-repository sources or promoting a limited report to authority?
-8. Were applicable project-level and project-local instructions read directly and applied?
-9. Are the original evidence levels and qualifications retained for restored facts?
-10. Did additional attachments/current repository facts invalidate the stored next instruction or entry point?
-11. Is work before Verified Frontier being repeated without a new material reason?
-12. Is a restored execution subject/route being arbitrarily changed?
-13. Are issue/Memory administration tasks displacing the actual current required dependency?
+1. **Target and scope:** Bind target project first — exact current bound folder/repository and file/revision evidence, or specific unbound planning intent; no implicit cross-project rebinding or project authority from a limited report.
+2. **Mission and route:** one still-applicable final Mission; the bounded unit/next entry is its required dependency; reuse a valid instruction/execution subject and re-evaluate only affected scope if new evidence invalidates it.
+3. **Restoration evidence:** §§1–3 — same-target latest applicable Handoff (including newer records), complete existing active Architecture and all directly required accessible sources and applicable project-level/local instructions, preserving gaps and provisional evidence.
+4. **Acceptance:** §4 — original evidence qualifications retained; additional attachments/current facts reconciled; no repeat of accepted frontier without material grounds.
+5. **Ownership and continuation:** §§6–7 — authorized continuation only, actual Mission dependency rather than issue/Memory administration; preserve applicable prerequisites and validation.
 
 If any check reveals an issue, correct/re-evaluate **only affected state**, then continue where admitted.

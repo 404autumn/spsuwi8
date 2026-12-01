@@ -84,6 +84,13 @@ async function copyLegalFiles(destination) {
   }
 }
 
+// A single approved brand asset is copied unchanged to the public exports and native packages.
+const brandAsset = 'assets/icon.png';
+async function copyBrandAsset(destination) {
+  await mkdir(join(destination, 'assets'), { recursive: true });
+  await copyFile(join(root, brandAsset), join(destination, brandAsset));
+}
+
 // Generated bundle is a fixed build snapshot; never regenerate during installed execution.
 await rm(bundleRoot, { recursive: true, force: true });
 for (const file of sourceFiles) {
@@ -318,15 +325,39 @@ await writeFile(join(distRoot, 'package.json'), JSON.stringify({
   bin: { spsuwi8: './cli.mjs' },
   // One private release package owns all derived client-native adapters.
   files: [
-    ...legalFiles,
+    ...legalFiles, 'README.md', brandAsset,
     'cli.mjs', 'installed-*.mjs', 'source-bundle', 'src',
-    '.claude-plugin', 'claude-code-plugin', 'codex-plugin',
+    '.claude-plugin', '.agents/plugins/marketplace.json', 'claude-code-plugin', 'codex-plugin',
     'cursor-plugin', 'antigravity-plugin',
   ],
 }, null, 2) + '\n');
 
 await copyLegalFiles(distRoot);
+await copyBrandAsset(distRoot);
 
+// The archive's entry is release metadata, not a second copy of the manuals.
+const releasePage = `https://github.com/404autumn/spsuwi8/releases/tag/v${packageVersion}`;
+const releaseDocs = `https://github.com/404autumn/spsuwi8/blob/v${packageVersion}/docs`;
+await writeFile(join(distRoot, 'README.md'), [
+  `# spsuwi8 ${packageVersion}`,
+  '',
+  '![spsuwi8](assets/icon.png)',
+  '',
+  'Start from the [matching release](' + releasePage + ') and its SHA256SUMS.txt. A local candidate is not a published release.',
+  'With Node.js 22 or later, run `node cli.mjs --version` and `node cli.mjs doctor` from this package directory.',
+  'The offline doctor checks 21 original sources, not client registration or permissions.',
+  'Keep this extracted folder while a client or marketplace references it. Select only one intended Plugin and verify its actual loaded version and source identity.',
+  '',
+  '- Claude Code: register this directory as a local marketplace, then install spsuwi8@spsuwi8-dev-local. The guarded command hook requires Claude Code 2.1.295 or later.',
+  '- Codex: register this directory as a local marketplace and install spsuwi8@spsuwi8-local.',
+  '- Cursor: use the cursor-plugin directory through the supported native registration.',
+  '- Antigravity: use the antigravity-plugin directory through the supported native workspace or CLI route.',
+  '',
+  `Read the exact release guides: [installation](${releaseDocs}/installation.md), [getting started](${releaseDocs}/getting-started.md), [user guide](${releaseDocs}/user-guide.md), [troubleshooting](${releaseDocs}/troubleshooting.md).`,
+  'Open your intended project, not this installation directory. Native client permissions still apply.',
+  'See LICENSE and THIRD_PARTY_NOTICES.md.',
+  '',
+].join('\n'));
 
 // The native Claude Code Plugin owns only launch/transport and a thin Skill.
 // Its MCP diagnostics use the identical pinned runtime snapshot and existing
@@ -342,7 +373,7 @@ await mkdir(claudeRuntime, { recursive: true });
 await mkdir(claudeSkill, { recursive: true });
 await writeFile(join(claudePluginRoot, '.claude-plugin', 'plugin.json'), JSON.stringify({
   name: 'spsuwi8',
-  displayName: 'spsuwi8 (Development Preview)',
+  displayName: 'spsuwi8',
   version: packageVersion,
   description: 'Version-pinned source Skill, Core diagnostic MCP and a PreToolUse hook that admits one exact native Local Git checkpoint before the Claude Code permission decision; no grant or write tool is added.',
   author: { name: 'spsuwi8 maintainers' },
@@ -428,6 +459,9 @@ await writeFile(join(codexPluginRoot, 'plugin.json'), JSON.stringify({
   version: packageVersion,
   description: 'Pinned spsuwi8 Skill, Core workflow routing and local MCP; no protected Git checkpoint admission.',
   author: { name: 'spsuwi8 maintainers' },
+  extensions: { 'com.openai': { interface: {
+    displayName: 'spsuwi8', logo: './assets/icon.png', composerIcon: './assets/icon.png',
+  } } },
 }, null, 2) + '\n');
 await writeFile(join(codexPluginRoot, 'mcp.json'), JSON.stringify({
   $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
@@ -458,9 +492,10 @@ await mkdir(join(antigravityPluginRoot, 'skills', 'spsuwi8'), { recursive: true 
 await writeFile(join(antigravityPluginRoot, 'plugin.json'), JSON.stringify({
   $schema: 'https://antigravity.google/schemas/v1/plugin.json',
   name: 'spsuwi8',
-  displayName: 'spsuwi8 (Development Preview)',
+  displayName: 'spsuwi8',
   version: packageVersion,
   description: 'Pinned workflows, installed Core and read-only MCP diagnostics. No protected Git write path.',
+  logo: brandAsset,
 }, null, 2) + '\n');
 await writeFile(join(antigravityPluginRoot, 'mcp_config.json'), JSON.stringify({
   mcpServers: {
@@ -489,6 +524,7 @@ await writeFile(join(cursorPluginRoot, '.cursor-plugin', 'plugin.json'), JSON.st
   name: 'spsuwi8',
   version: packageVersion,
   description: 'Pinned Skill/Core and one exact native Local Git admission hook.',
+  logo: brandAsset,
   author: { name: 'spsuwi8 maintainers' },
 }, null, 2) + '\n');
 const cursorMcpFile = join(cursorPluginRoot, 'mcp.json');
@@ -528,6 +564,7 @@ const claudeMarketplaceDir = join(distRoot, '.claude-plugin');
 for (const directory of [claudePluginRoot, codexPluginRoot, cursorPluginRoot, antigravityPluginRoot]) {
   await copyLegalFiles(directory);
   await copyLegalFiles(join(directory, 'runtime'));
+  await copyBrandAsset(directory);
 }
 await mkdir(claudeMarketplaceDir, { recursive: true });
 await writeFile(join(claudeMarketplaceDir, 'marketplace.json'), JSON.stringify({
@@ -538,6 +575,21 @@ await writeFile(join(claudeMarketplaceDir, 'marketplace.json'), JSON.stringify({
     name: 'spsuwi8',
     source: './claude-code-plugin',
     description: 'Pinned spsuwi8 Skill, diagnostic MCP and native Local Git checkpoint admission hook; no grant or write tool.',
+  }],
+}, null, 2) + '\n');
+
+// The native Codex catalog points at the already assembled portable Plugin.
+// It adds metadata only: no extra runtime, installer, or authorization.
+const codexMarketplaceDir = join(distRoot, '.agents', 'plugins');
+await mkdir(codexMarketplaceDir, { recursive: true });
+await writeFile(join(codexMarketplaceDir, 'marketplace.json'), JSON.stringify({
+  name: 'spsuwi8-local',
+  interface: { displayName: 'spsuwi8' },
+  plugins: [{
+    name: 'spsuwi8',
+    source: { source: 'local', path: './codex-plugin' },
+    policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' },
+    category: 'Productivity',
   }],
 }, null, 2) + '\n');
 
@@ -565,6 +617,9 @@ if (process.argv[2] === '--export-candidate') {
     await mkdir(dirname(join(snapshot, path)), { recursive: true });
     await copyFile(join(root, path), join(snapshot, path));
   }
+  // Preserve the Plugin README's relative image link in the standalone source export.
+  // Use the same canonical asset as the installed Plugin; no second authored logo.
+  await copyBrandAsset(join(snapshot, 'packaging/claude-code'));
   const attributes = await readFile(join(snapshot, '.gitattributes'), 'utf8');
   await writeFile(join(snapshot, '.gitattributes'), attributes.trimEnd() + '\nLICENSE text eol=lf\n');
   const lock = JSON.parse(await readFile(join(root, 'package-lock.json'), 'utf8'));
@@ -576,6 +631,7 @@ if (process.argv[2] === '--export-candidate') {
 
   for (const directory of [snapshot, planning]) {
     await copyLegalFiles(directory);
+    await copyBrandAsset(directory);
     await copyFile(join(root, 'packaging/public/README.md'), join(directory, 'README.md'));
     await copyFile(join(bundleRoot, 'manifest.json'), join(directory, 'release-manifest.json'));
     for (const { path } of entries) {

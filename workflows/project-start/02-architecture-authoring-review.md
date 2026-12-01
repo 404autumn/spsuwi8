@@ -522,43 +522,14 @@ This output is not a competing persistent Architecture authority or evidence dat
 
 Before final delivery, inspect the **Architecture and any actually produced/required derived Blueprint together**, including:
 
-- Can the user follow their representative journey through the design, with any material difference from PS01 resolved?
-- Was the non-authoritative starter template used for a new Architecture, without ceremonial irrelevant sections?
-- Are reference claims bounded by their actual evidence, and did each selected BASE meet Stage 3 `CROSS_SYSTEM_SYNTHESIS_READY: YES`?
-- For BASE, is exact source identity, material code reuse and SOURCE_CODE_REUSE_BOUNDARY included alongside reconstructed Architecture?
-- Are BASE product/teardown/upstream repositories prevented from becoming second authoritative owners?
-- Is unnecessary BASE structure/code excluded with KEEP/REMOVE/REPLACE/ADD grounded in present needs?
-- Was REFERENCE prevented from becoming an unapproved codebase foundation?
-- Is the user goal and confirmed PS01 product direction unchanged or expressly reconciled with the user? Are material changes confirmed rather than silently introduced?
-- Are major evidence and decisions accurately connected?
-- Where §1.1 applies, are all PS01/preservation items disposed as Architecture contracts or explicit deferred/excluded items, with none silently lost?
-- Are source-specific owner/authority/chain/failure/human-decision meanings preserved beyond broad PS01 summaries/component labels?
-- Are evidence details not pointlessly copied into Architecture and old implementation not auto-kept?
-- Are primary/supporting surfaces and actual execution runtime separately selected according to user context/evidence?
-- Is provider/runtime selection ownership and credential/data/capability/fallback difference clear where needed?
-- Are authentication/entitlement/provider dependencies actually connected to selected product runtime?
-- Does the user cost contract identify charged operations, payer, free/included baseline or its absence, post-quota behavior, optional paid expansion/fallback?
-- Are volatile prices/plans not unnecessarily frozen as architectural invariants?
-- Are user requirements, surface, runtime, concrete frameworks/libraries and providers not conflated?
-- Are fact, inference, proposal and unknown separated?
-- Are responsibility and data ownership unambiguous?
-- Are contracts free from contradictions, duplicates and circular dependencies?
-- Did simple logic avoid gratuitous complexity?
-- Are user-facing and internal mechanisms distinct?
-- Are safeguards limited so normal execution can proceed?
-- Did one-off compensating rules avoid accumulation?
-- Were deletions/consolidation considered before new rules?
-- Are all contracts required for implementation/verification present?
-- Where common Operating Model applies, do stable contract/current evidence/unresolved work/Handoff/Memory remain separate owners?
-- Are Handoff/Session Start details not duplicated in Architecture and live Verified Frontier/Blocker/Next Action not given new parallel state owners?
-- Does the opening Architecture contract preserve required behavior, authority, security and acceptance without freezing old plans, technical demonstrations or implementation choices, or mandating unnecessary standalone phases?
-- For executable software, is early repeatable validation and applicable CI clear at the top, with actual triggers, candidate identity, checks and acceptance owned in the validation section (or a justified reason for CI absence)?
-- If a separate Blueprint exists, is it derived from final Architecture with accurate path/version/provenance and no new contract?
-- Are needed product navigation maps available from Architecture or its existing derived view without requiring redundant documents?
-- Were unnecessary docs/rules/future design removed?
-- After authoritative materialization/post-sync, can next stage select first implementation dependency from active Architecture?
-- Was internal-only data/identifier/provenance prevented from becoming baseless canonical/mandatory/user-facing contract?
-- Did new fields, schema, component, abstraction and policy require actual need/shared meaning rather than speculative convenience?
+- **User outcome and scope:** the representative journey delivers the confirmed PS01 product direction and user goal; material changes are reconciled with the user. Connect major decisions to their actual evidence; distinguish facts, inference, proposals and unknowns.
+- **Inputs and foundation:** apply Inputs, Review inputs and Build Foundation — the new-Architecture starter is used without irrelevant sections; REFERENCE claims remain evidence-bounded, not an unapproved code foundation; each BASE has required Stage 3 `CROSS_SYSTEM_SYNTHESIS_READY: YES`, exact reusable source identity and `SOURCE_CODE_REUSE_BOUNDARY`. Ground KEEP/REMOVE/REPLACE/ADD in present needs; upstream products and repositories remain evidence rather than competing authority.
+- **Upstream coverage:** where §1.1 applies, every material item has its applicable Architecture owner or explicit disposition; required source evidence was read and material owner, authority, dependency/chain, failure/recovery and human-decision meaning is retained. Keep supporting detail with its evidence owner rather than auto-retaining old implementation.
+- **Delivery and cost:** apply Product delivery, execution and cost model — distinct primary/supporting surface, execution runtime, provider/selection owner, actual credential/data/authentication/entitlement/capability/failure boundaries and dependencies. Identify charged operations, payer, free baseline or absence, post-quota behavior and applicable paid extension/fallback. Separate stable contract from replaceable frameworks/libraries/providers and volatile pricing/plan values.
+- **Design quality:** apply Minimum sufficient design through Minimize document content — unambiguous responsibility/data ownership, necessary implementation/verification contracts, no contradictions/duplicates/circular dependencies; separate user-facing and internal meaning. Justify safeguards and each new/promoted concept by real need, not speculative convenience; prefer deletion/consolidation/reuse over compensating rules, unnecessary documents or gratuitous complexity.
+- **Continuity and authority:** where the common Operating Model applies, preserve the separate stable contract, actual evidence, issue, Handoff and Memory owners. Keep their procedural details in existing workflows, without parallel live-state owners. The opening contract preserves behavior, authority, security and acceptance while allowing better implementations without compulsory unnecessary phases.
+- **Validation and sequence:** for executable software, the opening contract identifies early repeatable validation and applicable CI; the owning validation section states actual triggers, candidate identity, checks and acceptance, or justified CI absence. After verified authoritative adoption, the active Architecture supports selection of the first required implementation dependency.
+- **Navigation and output:** required product maps are available from Architecture or an existing derived view; a separate Blueprint, if produced, matches final Architecture path/version/provenance and introduces no new contract. No redundant document is required.
 
 If review finds a problem, correct the **owning Architecture contract**, reinspect affected contracts/shared invariants and resynchronize only any required/existing affected derived view.
 
@@ -566,7 +537,7 @@ If review finds a problem, correct the **owning Architecture contract**, reinspe
 
 Final inspection passing means the **Architecture and applicable derived view contents were reviewed**, **not** that repository write or authoritative adoption occurred.
 
-For the Architecture §2.2 general-chat planning profile, recommend Handoff to a coding agent at this point under Operating Model §8.3. Explain the next development step. After a request or assent, use Handoff's receiving-environment selection before finalizing the portable materials and first instruction. Do not force transfer, fabricate a target, or invoke Core or an authoritative update from the planning profile. On explicit request or assent, the caller invokes the existing Handoff workflow for the complete portable PS01 research, reviewed Architecture candidate, PS02 report and limited Handoff with actual source identity and receiving instruction. Without assent, return the reviewed planning result and stop at the transfer recommendation; keep the work available and respect the user's planning intent. The target-selection/materialization clauses below govern the actual receiving or bound execution route, not the general-chat planning result. In the direct bound coding-agent path, continue the applicable existing materialization contract without a mandatory preliminary Handoff.
+For the Architecture §2.2 general-chat planning profile, follow Operating Model §8.3: recommend transfer after review and explain the next development step. On request or assent, the caller uses Handoff's existing receiving-environment selection and complete portable-output contract. Without assent, return the reviewed planning result and stop at the recommendation. This profile does not fabricate a target, invoke Core or perform authoritative update; the following target/materialization clauses govern receiving or already bound execution. Direct bound coding-agent start continues under those clauses without preliminary Handoff.
 
 Reuse the actual project selected before persistent PS01 under Operating Model §2.4; do not ask for a new location or management choice merely because PS02 completed. In Restart, preserve its staging/authority verdict. Before authoritative materialization verify the actual selected root, relevant file state and permission; for Git-backed targets verify the required real revision/branch baseline. If the confirmed target differs from the current client workspace, guide the user to open/select the intended project through the supported client control and re-observe it; do not fabricate Host evidence, override environment selection or substitute a standalone effect for Core acceptance. Previously unbound planning may return the exact target-selection prerequisite (`SELECT_REPOSITORY` is the existing Core identifier for selecting a durable project target, including an ordinary folder); retain review, original Mission identity and established Required Actions. `INITIALIZE_REPOSITORY` applies only to a selected Git-backed target needing actual initialization, not a non-Git folder. Do not silently change management mode. If a target/transition cannot be observed/admitted, return the precise limitation rather than force progress.
 

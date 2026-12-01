@@ -163,7 +163,7 @@ Whichever repository is chosen, assign final owner to:
 
 Do not bulk-copy historical Handoffs or old implementation history into the new active baseline for "continuity."
 
-Deleting a repository or ordinary project folder is a **user action**, not autonomous GPT work.
+Deleting a repository or ordinary project folder is a **user action**, not autonomous agent work.
 
 With KEEP and a separate temporary repository, ensure no necessary evidence lives only there before optional cleanup.
 

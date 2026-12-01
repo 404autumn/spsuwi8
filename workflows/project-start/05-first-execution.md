@@ -142,9 +142,9 @@ If selecting `AGENT`, write a directly actionable first-work instruction with ex
 
 Partition the overall work into meaningful units, select the first due unit within current scope, and determine its execution subject/route **only if no preceding Architecture change/materialization is required**.
 
-Under the common Operating Model, use current `OPERATING_MODEL.md` §9 Execution Subject, subject to project-local rules specifying an executor. Use `GPT DIRECT` for actual present tools, repository write permission and authority; use `AGENT` only for a bounded implementation/build/test/reproduction or other segment genuinely requiring a separate capable executor. Do not delegate solely because agents exist.
+Select the execution subject under current `OPERATING_MODEL.md` §9, respecting project-local executor requirements.
 
-If `GPT DIRECT`, perform that unit in the current session. If `AGENT`, prepare the minimally sufficient immediately transferable first-work instruction.
+If `DIRECT`, perform that unit in the current session. If `AGENT`, prepare the minimally sufficient immediately transferable first-work instruction.
 
 If Architecture change is necessary, do not implement around the old contract. Return the needed meaning/evidence or specify Authoritative Document Update as next contract, then stop. Do not perform Architecture repository sync and first implementation together under this prompt.
 

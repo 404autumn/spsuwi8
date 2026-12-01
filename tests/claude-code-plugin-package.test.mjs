@@ -147,11 +147,38 @@ test('one private dist release owns all native client packages', async () => {
   assert.equal(packageInfo.license, 'MIT');
   assert.equal(packageInfo.version, sourceInfo.version);
   assert.deepEqual(packageInfo.files, [
-    'LICENSE', 'THIRD_PARTY_NOTICES.md',
+    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'assets/icon.png',
     'cli.mjs', 'installed-*.mjs', 'source-bundle', 'src',
-    '.claude-plugin', 'claude-code-plugin', 'codex-plugin',
+    '.claude-plugin', '.agents/plugins/marketplace.json', 'claude-code-plugin', 'codex-plugin',
     'cursor-plugin', 'antigravity-plugin',
   ]);
+  const readme = await readFile(join(release, 'README.md'), 'utf8');
+  assert.ok(readme.includes(`releases/tag/v${packageInfo.version}`));
+  for (const guide of ['installation', 'getting-started', 'user-guide', 'troubleshooting']) {
+    assert.ok(readme.includes(`/blob/v${packageInfo.version}/docs/${guide}.md`));
+  }
+  assert.match(readme, /offline doctor checks 21 original sources/i);
+  const codexMarketplace = JSON.parse(await readFile(
+    join(release, '.agents/plugins/marketplace.json'), 'utf8'));
+  const codexManifest = JSON.parse(await readFile(join(release, 'codex-plugin/plugin.json'), 'utf8'));
+  assert.equal(codexMarketplace.name, 'spsuwi8-local');
+  assert.deepEqual(codexMarketplace.plugins.map(({ name, source }) => ({ name, source })), [
+    { name: codexManifest.name, source: { source: 'local', path: './codex-plugin' } },
+  ]);
+  const icon = await readFile(join(project, 'assets/icon.png'));
+  assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(icon.readUInt32BE(16), 256);
+  assert.equal(icon.readUInt32BE(20), 256);
+  assert.deepEqual(await readFile(join(release, 'assets/icon.png')), icon);
+  assert.match(readme, /!\[spsuwi8\]\(assets\/icon\.png\)/);
+  assert.deepEqual(codexManifest.extensions['com.openai'].interface, {
+    displayName: 'spsuwi8', logo: './assets/icon.png', composerIcon: './assets/icon.png',
+  });
+  const cursorManifest = JSON.parse(await readFile(join(release, 'cursor-plugin/.cursor-plugin/plugin.json'), 'utf8'));
+  const agyManifest = JSON.parse(await readFile(join(release, 'antigravity-plugin/plugin.json'), 'utf8'));
+  assert.equal(cursorManifest.logo, 'assets/icon.png');
+  assert.equal(agyManifest.logo, 'assets/icon.png');
+  assert.match(await readFile(join(assembled, 'README.md'), 'utf8'), /!\[spsuwi8\]\(assets\/icon\.png\)/);
   const originalSources = await readFile(
     join(release, 'source-bundle/manifest.json'), 'utf8');
   for (const client of [
@@ -160,5 +187,6 @@ test('one private dist release owns all native client packages', async () => {
     const installedSources = await readFile(
       join(release, client, 'runtime/source-bundle/manifest.json'), 'utf8');
     assert.equal(installedSources, originalSources, client);
+    assert.deepEqual(await readFile(join(release, client, 'assets/icon.png')), icon, client);
   }
 });

@@ -1,6 +1,6 @@
 # User guide — eight spsuwi8 actions
 
-Use the matching beta planning materials in general chat, or the installed spsuwi8 Skill in your selected coding client. Confirm the project and permissions before requesting any change.
+Use the matching beta planning materials in general chat, or the installed spsuwi8 Skill in your selected coding client. For first use, follow [Getting started](getting-started.md); for an installed client first confirm [installation and live source identity](installation.md#4-confirm-actual-readiness-and-first-use). Confirm the project and permissions before requesting any change.
 
 spsuwi8 is driven by **natural-language Missions**. A client that supports action cards can show the eight main intentions; another supported client can use an equivalent text request. Selecting a card is navigation, **not** consent to mutate a repository or proof of execution.
 
@@ -18,3 +18,14 @@ spsuwi8 is driven by **natural-language Missions**. A client that supports actio
 | **8. Test — check that it actually works** | "Check whether adding and completing a task works." | Current selected workflow and project-owned tests; exact checked revision, bounded result and missing acceptance |
 
 The authored English Operating Model owns shared execution meaning; each executable workflow owns its own steps and stop boundaries. The 19 executable workflows are Core-registered; external CI continuity and restoration use the shared Operating Model and project-owned validation contracts. This manual does not substitute for any applicable workflow's complete released text.
+
+
+## Example: from idea to ongoing development
+
+A user starts with “Help me build a personal expense tracker.” In general chat the assistant confirms intended users and flows, researches the idea (PS01), reviews a proposed Architecture (PS02) and recommends Handoff with actual reports and the original files. Alternatively, start directly in a coding agent and select the real project location before persistent work. No general-chat planning response installs or writes the project.
+
+After receiving the files in the chosen installed agent, ask it to restore the position and report what remains; restoration alone stops without mutation. When ready, explicitly request continuation of the agreed work. The agent identifies the next necessary bounded step, obtains applicable native permission, implements and checks it. For example, ask it to implement the reviewed expense entry flow, then check the actual changed files and test results. If the agreed product meaning changes (such as offline operation), explicitly request Re-entry rather than silently changing Architecture.
+
+When ending work, request Handoff to preserve actual project-owned state; a later session can restore it. Use audit/inspection/test at their applicable boundaries, not as mandatory repeated rituals. A displayed menu, offline doctor or isolated successful file operation is not proof of full Mission completion.
+
+General-chat planning is limited to research/design and portable Handoff. Development, persistent effects and actual native permissions belong to the installed coding-agent route and selected project. Provider support varies; request the next bounded action, not blanket approval.
