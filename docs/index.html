@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan with your AI chat, then develop in your chosen coding agent. Free MIT-licensed spsuwi8.">
+  <title>spsuwi8 — Plan. Build. Verify.</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <style>
+    :root{color-scheme:light;--ink:#183344;--muted:#49616f;--teal:#087a78;--line:#d9e5e9;--cloud:#f3f8fa;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cloud)}
+    main,nav,footer{max-width:1120px;margin:auto;padding:0 24px}a{color:#086865;text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #087a78;outline-offset:4px}
+    header{background:var(--white);border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.2rem;color:var(--ink);text-decoration:none}.brand img{width:44px;height:44px}
+    .navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}.hero{padding:66px 0 36px;max-width:800px}.eyebrow{color:var(--teal);font-size:.85rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:20px}h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.02em}h3{font-size:1.1rem;line-height:1.3;margin-bottom:8px}
+    .lead{font-size:1.12rem;color:var(--muted);max-width:690px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .panel,.choice,details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.panel{display:flex;flex-direction:column;align-items:flex-start}.panel p{color:var(--muted)}.panel .action{margin-top:auto}
+    .action{display:inline-block;background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:8px;padding:11px 18px;font-weight:650;text-decoration:none}.action.secondary{color:var(--teal);background:transparent}
+    section{padding-block:32px}.steps{padding-left:22px}.steps li{padding-bottom:10px}.note{font-size:.9rem;color:var(--muted)}.small{font-size:.85rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    details{padding:16px 18px}details[open]{border-color:#9bbfbe}summary{cursor:pointer;font-weight:700;line-height:1.4}.meta{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:3px}details p{margin-top:12px;margin-bottom:10px}
+    .codebox{margin:12px 0;min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f6;border:1px solid var(--line);border-radius:8px;margin:0;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;user-select:text}button{font:inherit;font-size:.85rem;color:var(--teal);border:1px solid #9bbfbe;background:white;border-radius:6px;padding:6px 10px;cursor:pointer;margin:6px 0 0}
+    button[hidden]{display:none}footer{border-top:1px solid var(--line);padding-block:25px 40px;color:var(--muted);font-size:.85rem}footer a{margin-right:12px}
+    @media(max-width:700px){main,nav,footer{padding-inline:16px}.hero{padding-top:40px}.grid,.cards{grid-template-columns:1fr}.panel{padding:20px}section{padding-block:24px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="#top"><img src="assets/icon.png" alt="">spsuwi8</a><div class="navlinks"><a href="#planning">Planning</a><a href="#building">Building</a><a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.3">Release</a><a href="https://github.com/404autumn/spsuwi8">GitHub</a></div></nav></header>
+<main id="top">
+  <div class="hero"><p class="eyebrow">Free · MIT · Version 0.1.0-beta.3</p><h1>Plan. Build. Verify.</h1><p class="lead">Turn a software idea into a reviewed design, then develop it with your AI coding agent. You choose the project, the AI client and the important decisions.</p><p class="note">spsuwi8 is free. Your AI provider may require an account, subscription or usage charges. The <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.3">matching release page</a> identifies available downloads, beta status and verified capabilities. A local preview is not a published release.</p></div>
+  <div class="grid" role="group" aria-label="Choose your starting point">
+    <article class="panel"><h2>Start planning</h2><p>For ideas you want to research and design in ChatGPT, Claude Chat or Gemini Chat. No coding-agent installation or GitHub access in chat is required.</p><a class="action" href="#planning">Plan my project</a></article>
+    <article class="panel"><h2>Start building</h2><p>For a new or existing project in Codex, Claude Code, Cursor or Antigravity. Choose your own App or terminal environment.</p><a class="action secondary" href="#building">Choose my coding agent</a></article>
+  </div>
+  <p class="note"><strong>Prefer downloading from GitHub?</strong> Open the <a href="https://github.com/404autumn/spsuwi8">public repository</a>, choose Releases, open the <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.3">matching release</a> and expand Assets. For planning, download the versioned TXT (or planning-materials ZIP); for development, download the versioned TGZ and SHA256SUMS.txt from the same release. Then follow <a href="#planning">Start planning</a> or <a href="#building">Start building</a> below. The buttons on this page download the same official files. Do not use GitHub's automatically generated Source code ZIP or tar.gz for installation.</p>
+  <section id="planning">
+    <h2>Start planning</h2><p>Download the matching planning TXT. Attach it to your chosen general chat and copy the request below, replacing the idea with yours.</p>
+    <p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.3/spsuwi8-0.1.0-beta.3-planning.txt">Download planning TXT</a></p>
+    <div class="codebox"><pre id="planning-request">Use the attached spsuwi8 planning materials to help me plan [my idea]. Follow the matching Getting started planning entry, Operating Model and complete applicable workflows. Confirm the release and source access, research and review the design with me, then recommend development transfer. If a required source is inaccessible, name it. Plan in this chat only; do not claim project writes or Core execution.</pre><button hidden data-copy="planning-request">Copy planning request</button></div>
+    <ol class="steps"><li>Describe your idea and confirm who will use it and how.</li><li>Review the proposed Architecture. Correct important decisions before building.</li><li>When ready, transfer the actual planning files to your chosen coding agent.</li></ol>
+    <p class="note">If the TXT is unavailable on the release page or the AI cannot read a complete required section, use the matching <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.3/spsuwi8-0.1.0-beta.3-planning-materials.zip">original-file ZIP</a> and attach the needed complete originals. A file upload does not prove full source reading. Verify the download with the matching <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.3/SHA256SUMS.txt">SHA256SUMS</a>. See <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/getting-started.md">Getting started</a>.</p>
+  </section>
+  <section id="building">
+    <h2>Start building</h2>
+    <div class="panel">
+      <h3>1. Prepare the common package once</h3>
+      <p>Install your chosen coding agent, sign in if required and ensure Node.js 22+ is available. Git is needed only for Git operations. The current Codex App and Claude Desktop Code registration also uses their CLI in a terminal. If that command is missing, follow the linked provider setup in the selected instructions.</p>
+      <p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.3/spsuwi8-0.1.0-beta.3.tgz">Download development package</a> · <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.3/SHA256SUMS.txt">SHA256SUMS</a></p>
+      <p>Verify the downloaded archive before extracting. Compare the whole hash with the matching filename. Stop on a mismatch. In the download folder, use your actual shell:</p>
+      <div class="grid"><div class="codebox"><h4>Windows PowerShell</h4><pre id="win-hash">$archive = 'spsuwi8-0.1.0-beta.3.tgz'
+Get-FileHash -Algorithm SHA256 -LiteralPath $archive</pre><button hidden data-copy="win-hash">Copy</button></div><div class="codebox"><h4>macOS / Linux shell</h4><pre id="unix-hash">archive='spsuwi8-0.1.0-beta.3.tgz'
+if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then
+  sha256sum &quot;$archive&quot;
+else
+  shasum -a 256 &quot;$archive&quot;
+fi</pre><button hidden data-copy="unix-hash">Copy</button></div></div>
+      <p>Only after the hash matches, extract from the download folder into a new version-specific folder. Stop if it already exists; do not overwrite an installation. Choose your shell and use an available tar implementation:</p>
+      <div class="grid"><div class="codebox"><h4>Windows PowerShell</h4><pre id="win-extract">&amp; {
+    $archive = 'spsuwi8-0.1.0-beta.3.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.3'
+    Get-Command tar -ErrorAction Stop | Out-Null
+    New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
+    tar -xzf $archive -C $dest
+    if ($LASTEXITCODE -ne 0) { throw 'Archive extraction failed' }
+    Set-Location -LiteralPath $dest
+}</pre><button hidden data-copy="win-extract">Copy extraction</button></div><div class="codebox"><h4>macOS / Linux shell</h4><pre id="unix-extract">archive='spsuwi8-0.1.0-beta.3.tgz'
+dest=&quot;$HOME/spsuwi8-0.1.0-beta.3&quot;
+mkdir &quot;$dest&quot; &amp;&amp; tar -xzf &quot;$archive&quot; -C &quot;$dest&quot; &amp;&amp; cd &quot;$dest&quot;</pre><button hidden data-copy="unix-extract">Copy extraction</button></div></div>
+      <p>After successful extraction, run these checks in the new folder (the parent of <code>package/</code>). The last command prints the actual absolute package path to use in registration:</p>
+      <div class="codebox"><pre id="doctor">node package/cli.mjs --version
+node package/cli.mjs doctor
+node -p &quot;require('node:path').resolve('package')&quot;</pre><button hidden data-copy="doctor">Copy</button></div>
+      <p class="note">This offline check verifies the package, not live client registration or project permission. Keep the extracted folder while a client references it. See the <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#2-verify-and-extract-once">full preparation guide</a>.</p>
+    </div>
+    <h3 style="margin-top:28px">2. Choose one of the eight environments</h3>
+    <p>Desktop Apps are recommended for beginners after initial setup. All choices use the same release. The current Codex App and Claude Desktop Code registration requires terminal commands before using the App. OS labels describe provider availability, not a verified spsuwi8 combination; consult the <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#6-verification-status">actual release support limits</a>. Replace the example absolute paths in commands with your extracted package path, and use only the selected client.</p>
+    <div class="cards">
+      <details><summary>Codex App <span class="meta">Desktop · Recommended after setup · Windows / macOS / Linux; check provider</span></summary><p>In a terminal, use the existing Codex CLI or follow its <a href="https://github.com/openai/codex">provider setup</a> if the command is missing. Register the extracted package, then open App Plugins and install/enable the local spsuwi8 entry. Restart/reconnect if required.</p><div class="codebox"><pre id="codex-app">codex --version
+codex plugin marketplace add &quot;/absolute/path/to/package&quot;
+codex plugin marketplace list</pre><button hidden data-copy="codex-app">Copy registration</button></div><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#codex--app-and-cli">Exact instructions and profile checks</a></details>
+      <details><summary>Claude Desktop Code <span class="meta">Desktop · Recommended after setup · Windows / macOS; Linux beta where available</span></summary><p>In a terminal, use the existing Claude Code CLI or follow its <a href="https://code.claude.com/docs/en/setup">provider setup</a> if the command is missing. Use the native marketplace and the same authorized Code-tab profile where supported. Confirm the Plugin in Code; do not use conversational Claude Chat for development.</p><div class="codebox"><pre id="claude-app">claude --version
+claude plugin marketplace add &quot;/absolute/path/to/package&quot;
+claude plugin install spsuwi8@spsuwi8-dev-local --scope user
+claude plugin list</pre><button hidden data-copy="claude-app">Copy registration</button></div><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#claude-code--desktop-code-tab-and-cli">Exact instructions and hook requirements</a></details>
+      <details><summary>Cursor App <span class="meta">Desktop · Windows / macOS / Linux</span></summary><p>Use the native marketplace where supported. An earlier local-directory test route remains unqualified, and current Cursor-specific reference documentation could not be confirmed. Follow the full guide before making changes.</p><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#cursor--app-and-cli">Native registration and local-directory instructions</a></details>
+      <details><summary>Antigravity App <span class="meta">Desktop · Windows / macOS / Linux</span></summary><p>Use the workspace Plugin route: after selecting and authorizing the actual project, copy the complete <code>antigravity-plugin/</code> into its <code>.agents/plugins/spsuwi8/</code> directory. Reload and confirm the effective Plugin. Do not copy into an unselected project.</p><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#google-antigravity--app-and-agy-cli">Workspace registration instructions</a></details>
+      <details><summary>Codex CLI <span class="meta">Terminal · Windows / macOS / Linux</span></summary><p>Run in your supported terminal with the installed Codex CLI. Use only commands exposed by your version.</p><div class="codebox"><pre id="codex-cli">codex --version
+codex plugin marketplace add &quot;/absolute/path/to/package&quot;
+codex plugin marketplace list
+
+codex plugin list --available --json
+codex plugin add spsuwi8@spsuwi8-local --json
+codex plugin list --json</pre><button hidden data-copy="codex-cli">Copy commands</button></div><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#codex--app-and-cli">Exact instructions</a></details>
+      <details><summary>Claude Code CLI <span class="meta">Terminal · Windows / macOS / Linux</span></summary><p>Run in the installed Claude Code CLI. The guarded hook requires version 2.1.295+.</p><div class="codebox"><pre id="claude-cli">claude --version
+claude plugin marketplace add &quot;/absolute/path/to/package&quot;
+claude plugin install spsuwi8@spsuwi8-dev-local --scope user
+claude plugin list</pre><button hidden data-copy="claude-cli">Copy commands</button></div><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#claude-code--desktop-code-tab-and-cli">Exact instructions</a></details>
+      <details><summary>Cursor CLI <span class="meta">Terminal · Current provider OS requirements unconfirmed · qualification open</span></summary><p>Use native marketplace registration only where the installed CLI supports it. The earlier local-directory route did not expose the Plugin MCP; no verified universal CLI install command is offered. Do not add a duplicate MCP registration.</p><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#cursor--app-and-cli">Supported route and known limitation</a></details>
+      <details><summary>Antigravity CLI <span class="meta">Terminal · Windows / macOS / Linux</span></summary><p>Run in the installed <code>agy</code> CLI. Local install may affect global client configuration; choose that scope only if intended.</p><div class="codebox"><pre id="agy-cli">agy --version
+agy plugin validate &quot;/absolute/path/to/package/antigravity-plugin&quot;
+agy plugin install &quot;/absolute/path/to/package/antigravity-plugin&quot;
+agy plugin list --json</pre><button hidden data-copy="agy-cli">Copy commands</button></div><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#google-antigravity--app-and-agy-cli">Exact instructions</a></details>
+    </div>
+    <h3 style="margin-top:28px">3. Start in the intended project</h3>
+    <p>Open the intended project, not the installation folder. Invoke the actual spsuwi8 Skill using the client’s supported picker or command. Confirm the loaded version, live source identity and selected project before requesting work. Native permissions still apply.</p>
+    <p><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/getting-started.md#start-directly-in-a-coding-agent">First project and Handoff examples</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/user-guide.md">Eight actions</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/troubleshooting.md">Troubleshooting</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/docs/installation.md#5-update-and-remove">Update and remove</a></p>
+  </section>
+</main>
+<footer><a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.3">Release details</a><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/LICENSE">MIT license</a><a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.3/THIRD_PARTY_NOTICES.md">Notices</a><a href="https://github.com/404autumn/spsuwi8/issues">Feedback</a><a href="https://github.com/404autumn/spsuwi8/security/advisories/new">Private security reports</a><p>No product account or telemetry. Do not post private project materials or credentials in public reports.</p></footer>
+<script>
+  for(const button of document.querySelectorAll('[data-copy]')){
+    button.hidden=false;
+    const status=document.createElement('span');
+    status.className='note';
+    status.style.display='block';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    button.after(status);
+    button.addEventListener('click',async()=>{
+      const target=document.getElementById(button.dataset.copy);
+      try{await navigator.clipboard.writeText(target.textContent);status.textContent='Copied. Check the path and scope before running any command.';}
+      catch{const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Clipboard unavailable. Text selected; copy it manually.';}
+    });
+  }
+</script>
+</body>
+</html>

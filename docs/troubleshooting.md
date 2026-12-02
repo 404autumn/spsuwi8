@@ -4,8 +4,8 @@ Start by identifying which layer actually failed. Keep the selected project, Plu
 
 | Symptom | What to check and do |
 | --- | --- |
-| AI cannot read the repository or release | Use the matching published tag/download or attach the complete applicable files. A URL alone does not establish source access. Do not mix versions or substitute summaries for executable sources. |
-| Archive checksum does not match | Stop. Compare the complete SHA-256 with the exact filename in the same release's SHA256SUMS.txt; re-download the official file. Do not extract or execute a mismatched archive. |
+| AI cannot read an attachment or release | Name the inaccessible original section. Use the matching planning TXT; if it cannot expose that complete section, extract the matching planning ZIP and attach the needed originals, or use another actually accessible authorized exact-tag source. A URL, upload success or manifest is not proof of full reading. Do not mix versions or substitute summaries for executable sources. |
+| Download checksum does not match | Stop. Compare the complete SHA-256 with the exact filename in the same release's SHA256SUMS.txt; re-download the official file. Do not use or execute a mismatched download. An AI reading a hash is not a computed verification. |
 | Node or CLI command not found | Confirm the selected client's actual executable and runtime PATH, Node 22+ and the real OS/shell. Do not substitute a guessed binary or install an unrelated tool. |
 | Offline doctor reports missing/mismatched sources | Check the archive, selected root and all 21 source entries. Re-extract the complete matching package to a fresh stable directory; do not patch individual authored files. |
 | Skill or MCP is missing | Inspect effective Plugin scope/profile, enabled state, actual installation path and client policy. Reload/reconnect and verify a real client-launched source doctor. A successful offline doctor is not registration proof. |

@@ -4,6 +4,7 @@ import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authoredWorkflowPaths } from '../dist/src/validation/inventory.js';
+import { writePlanningText } from './write-planning-text.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distRoot = join(root, 'dist');
@@ -602,7 +603,7 @@ if (process.argv[2] === '--export-candidate') {
   await mkdir(snapshot);
   await mkdir(planning);
   const publicFiles = [
-    '.gitattributes', 'tsconfig.json', 'scripts/build-source-bundle.mjs',
+    '.gitattributes', 'tsconfig.json', 'scripts/build-source-bundle.mjs', 'scripts/write-planning-text.mjs',
     'packaging/claude-code/README.md', ...Object.values(skillPathByClient),
     'src/validation/inventory.ts',
     ...['admission-preflight.ts', 'host-dispatch.ts', 'mission-loop.ts', 'source-receipt.ts',
@@ -611,7 +612,7 @@ if (process.argv[2] === '--export-candidate') {
       'installed-mcp-server.mjs'].map(name => 'src/core/' + name),
     ...['installed-cli', 'installed-core', 'release-source-port', 'source-receipt',
       'claude-code-plugin-package', 'claude-code-plugin-mcp', 'codex-plugin-preview',
-      'cursor-plugin-preview', 'antigravity-plugin-preview'].map(name => `tests/${name}.test.mjs`),
+      'cursor-plugin-preview', 'antigravity-plugin-preview', 'planning-text-export'].map(name => `tests/${name}.test.mjs`),
   ];
   for (const path of publicFiles) {
     await mkdir(dirname(join(snapshot, path)), { recursive: true });
@@ -646,5 +647,44 @@ if (process.argv[2] === '--export-candidate') {
       await writeFile(join(directory, 'docs', name + '.md'), guide.slice(0, end).trimEnd() + '\n');
     }
   }
+  await writePlanningText(planning, join(output, `spsuwi8-${packageVersion}-planning.txt`));
+
+  // The public Pages root is the exported docs directory. Commands and the
+  // planning request are rendered from the already exported public guides.
+  const installation = await readFile(join(snapshot, 'docs/installation.md'), 'utf8');
+  const gettingStarted = await readFile(join(snapshot, 'docs/getting-started.md'), 'utf8');
+  function commandBlocks(from, to, count) {
+    const start = installation.indexOf(from);
+    const end = installation.indexOf(to, start + from.length);
+    if (start < 0 || end <= start) throw new Error('Missing public installation section: ' + from);
+    const blocks = [...installation.slice(start, end)
+      .matchAll(/^\x60{3}(?:sh|powershell)\r?\n([\s\S]*?)\r?\n\x60{3}$/gm)]
+      .map(match => match[1].replaceAll('<version>', packageVersion));
+    if (blocks.length !== count) throw new Error('Unexpected command blocks in ' + from);
+    return blocks;
+  }
+  const [windowsHash, unixHash, windowsExtract, unixExtract, doctor] = commandBlocks('## 2. Verify and extract once', '## 3. Register in your selected client', 5);
+  const [claude] = commandBlocks('### Claude Code — Desktop Code tab and CLI', '### Codex — App and CLI', 1);
+  const [codexRegister, codexCli] = commandBlocks('### Codex — App and CLI', '### Cursor — App and CLI', 2);
+  const [agy] = commandBlocks('### Google Antigravity — App and agy CLI', '## 4. Confirm actual readiness and first use', 1);
+  const prompt = /^> (Use the attached spsuwi8 planning materials[^\r\n]*)$/m.exec(gettingStarted)?.[1];
+  if (!prompt) throw new Error('Missing common public planning request');
+  const values = {
+    VERSION: packageVersion, RELEASE: releasePage, DOCS: releaseDocs,
+    DOWNLOAD: 'https://github.com/404autumn/spsuwi8/releases/download/v' + packageVersion,
+    PLAN_PROMPT: prompt, WINDOWS_HASH: windowsHash, UNIX_HASH: unixHash,
+    WINDOWS_EXTRACT: windowsExtract, UNIX_EXTRACT: unixExtract,
+    DOCTOR: doctor, CLAUDE: claude, CODEX_REGISTER: codexRegister,
+    CODEX_CLI: codexCli, AGY: agy,
+  };
+  const template = await readFile(join(root, 'packaging/public/site/index.html'), 'utf8');
+  const page = template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
+    if (!Object.hasOwn(values, key)) throw new Error('Unknown public page field: ' + key);
+    return values[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  });
+  await writeFile(join(snapshot, 'docs/index.html'), page);
+  await writeFile(join(snapshot, 'docs/.nojekyll'), '');
+  await copyBrandAsset(join(snapshot, 'docs'));
 }
 console.log(`Source bundle: ${entries.length} paths; source-set ${manifest.releaseId}`);

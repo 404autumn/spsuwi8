@@ -25,13 +25,13 @@ You choose the project, environment and material decisions. Native client approv
 
 ## Official downloads
 
-Open [GitHub Releases](https://github.com/404autumn/spsuwi8/releases). Choose the published prerelease that matches the version you intend to use (GitHub's latest stable release shortcut may omit prereleases).
+From this public GitHub repository, select [Releases](https://github.com/404autumn/spsuwi8/releases), open the exact published version you want (including prereleases), and expand **Assets** to download the files below. GitHub's latest stable release shortcut may omit prereleases. The public homepage's download buttons use the same release assets; you can download and follow the guides directly from GitHub without visiting the homepage. For installation, do not choose GitHub's automatically generated Source code ZIP or tar.gz.
 
-- Planning only: download the versioned `spsuwi8-*-planning-materials.zip`. No native installation is required.
+- Planning only: download the published versioned `spsuwi8-*-planning.txt`, attach it to ChatGPT, Claude Chat or Gemini Chat and use the common request in [Getting started](docs/getting-started.md#start-with-planning-recommended). If TXT is not available or cannot expose the complete required sections, use the matching `spsuwi8-*-planning-materials.zip` and attach the needed original files. No native installation is required.
 - Coding agent: download the versioned `spsuwi8-*.tgz`, and `SHA256SUMS.txt` from the **same release**. Verify the archive before extraction and follow the client-specific installation guide.
 - Source builders: the matching tag contains the public source and tests. Normal users should use the published archives, not rebuild from source.
 
-If you prefer AI-guided setup, give your assistant this repository URL and ask it to read the official README, matching Release and guides, explain the product in your language, identify your environment and help you install or start planning. The assistant must establish actual access before claiming it read the sources. If access is limited, download and attach the matching planning files or relevant guides; a URL alone is not proof of access.
+Choose any one of the [eight development environments](docs/installation.md#choose-your-development-environment) yourself. The guide distinguishes desktop Apps (recommended for beginners) from terminal CLIs, provider requirements and actual spsuwi8 verification. Follow only the selected native installation path; no automatic environment detection or GitHub access from general chat is required. An assistant may help with the matching files or guides it can actually read.
 
 ## Compatibility, cost and beta limits
 
@@ -39,7 +39,7 @@ The public beta requires no spsuwi8 account, enrollment or central telemetry. AI
 
 Use a recoverable project, check the target and review permissions before authorizing beta changes. The release page states the exact published artifact, verification scope and known limitations.
 
-The [release manifest](release-manifest.json) identifies the version, length and SHA-256 of the 21 original planning and workflow files. The matching planning kit includes these originals and guides. The full public source includes the runtime, four Skills, build and package tests; to build from that source, use Node.js 22+ and run `npm ci`, `npm run validate` and `npm run pack:preview`. The built archive is in `dist/`. A local build is not the published artifact unless its bytes are independently matched.
+The [release manifest](release-manifest.json) identifies the version, length and SHA-256 of the 21 original planning and workflow files. The matching planning TXT and original-file ZIP preserve these originals and applicable guidance and legal notices. The TXT is a derived presentation, not a second contract or proof that the AI has read every source. The full public source includes the runtime, four Skills, build and package tests; to build from that source, use Node.js 22+ and run `npm ci`, `npm run validate` and `npm run pack:preview`. The built archive is in `dist/`. A local build is not the published artifact unless its bytes are independently matched.
 
 ## License and feedback
 

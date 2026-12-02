@@ -1,8 +1,23 @@
 # Installation and client support
 
+## Choose your development environment
+
+Choose one App or CLI below. A screen-based App is recommended for beginners after setup; the current Codex App and Claude Desktop Code registration instructions still require the provider's CLI in a terminal. If that command is not available, follow the linked provider CLI setup first. These two App surfaces and their CLI counterparts are the formal-release acceptance priorities. Provider OS availability is not spsuwi8 acceptance. Check the provider requirements and the selected release's actual verification status before proceeding; earlier App/CLI observations do not transfer to another version or surface.
+
+| Environment | Provider OS availability | Installation path |
+| --- | --- | --- |
+| Codex App — desktop, recommended | Windows, macOS, Linux; check [current desktop availability](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | [Terminal registration, then App Plugins](#codex--app-and-cli) |
+| Claude Desktop Code — desktop, recommended | Windows, macOS; [Linux beta where available](https://code.claude.com/docs/en/overview) | [Terminal registration, then Code tab](#claude-code--desktop-code-tab-and-cli) |
+| Cursor App — desktop | Windows, macOS, Linux ([provider downloads](https://cursor.com/download)) | [Native marketplace; earlier local test route unqualified](#cursor--app-and-cli) |
+| Antigravity App — desktop | Windows, macOS, Linux ([provider downloads](https://antigravity.google/download)) | [Workspace Plugin](#google-antigravity--app-and-agy-cli) |
+| Codex CLI — terminal | Windows, macOS, Linux; [provider requirements](https://github.com/openai/codex) | [Native marketplace and Plugin commands](#codex--app-and-cli) |
+| Claude Code CLI — terminal | Windows, macOS, Linux; [provider requirements](https://code.claude.com/docs/en/overview) | [Native marketplace and Plugin commands](#claude-code--desktop-code-tab-and-cli) |
+| Cursor CLI — terminal | Check the installed version and [provider availability](https://cursor.com/download); current CLI OS requirements not independently confirmed | [Native marketplace if available; exact CLI qualification open](#cursor--app-and-cli) |
+| Antigravity CLI — terminal | Windows, macOS, Linux; [provider requirements](https://antigravity.google/docs/getting-started?tab=cli) | [Native agy commands](#google-antigravity--app-and-agy-cli) |
+
 ## 1. Choose the matching release
 
-Planning in ChatGPT, Claude Chat or Gemini Chat needs the matching planning kit, not the installed Plugin. See [Getting started](getting-started.md).
+Planning in ChatGPT, Claude Chat or Gemini Chat starts with the matching TXT attachment (or the complete original-file bundle if needed), not the installed Plugin. See [Getting started](getting-started.md).
 
 For a coding agent, open [GitHub Releases](https://github.com/404autumn/spsuwi8/releases) and select the exact published prerelease. Download `spsuwi8-<version>.tgz` and `SHA256SUMS.txt` from that same release. Do not substitute a GitHub-generated source archive, a different version or a locally rebuilt file. The public tag and guide must match the chosen package.
 
@@ -15,30 +30,54 @@ In the download folder, set the filename to the exact downloaded archive (replac
 Windows PowerShell:
 
 ```powershell
-$archive = 'spsuwi8-0.1.0-beta.2.tgz' # replace with the selected release filename
+$archive = 'spsuwi8-<version>.tgz'
 Get-FileHash -Algorithm SHA256 -LiteralPath $archive
 ```
 
 Linux or macOS shell:
 
 ```sh
-archive='spsuwi8-0.1.0-beta.2.tgz' # replace with the selected release filename
-# Linux
-sha256sum "$archive"
-# macOS (instead of sha256sum)
-shasum -a 256 "$archive"
+archive='spsuwi8-<version>.tgz'
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum "$archive"
+else
+  shasum -a 256 "$archive"
+fi
 ```
 
-After matching the hash, extract the archive into a new, stable version-specific directory using an available tar implementation (`tar -xzf`), or a compatible archive utility that preserves paths. Do not merge into an older install. Example from a new empty directory after moving or referencing the downloaded file: `tar -xzf <path-to-archive>`. Replace the path placeholder with a quoted real file path; do not type angle brackets.
+After matching the hash, use the following commands from the download folder with the corresponding shell. Use the actual downloaded version in place of `<version>`. They create a new stable version-specific directory in your home folder. If that destination already exists, stop and inspect it; do not merge or overwrite an existing installation. Use an available tar implementation or a compatible archive utility preserving paths.
+
+Windows PowerShell:
+
+```powershell
+& {
+    $archive = 'spsuwi8-<version>.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-<version>'
+    Get-Command tar -ErrorAction Stop | Out-Null
+    New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
+    tar -xzf $archive -C $dest
+    if ($LASTEXITCODE -ne 0) { throw 'Archive extraction failed' }
+    Set-Location -LiteralPath $dest
+}
+```
+
+macOS or Linux shell:
+
+```sh
+archive='spsuwi8-<version>.tgz'
+dest="$HOME/spsuwi8-<version>"
+mkdir "$dest" && tar -xzf "$archive" -C "$dest" && cd "$dest"
+```
 
 The extracted `package/` is the installation root. From its parent directory:
 
 ```sh
 node package/cli.mjs --version
 node package/cli.mjs doctor
+node -p "require('node:path').resolve('package')"
 ```
 
-Expect the matching version, supported Node and 21 verified sources. The offline doctor checks the package; it does not attest client registration or project authority. Keep the extracted package at its stable path while any installed Plugin or marketplace references it. Never delete or move an active source folder or replace another client's installation blindly.
+Expect the matching version, supported Node and 21 verified sources. The final command prints the absolute package folder; use it in the registration commands below. The offline doctor checks the package; it does not attest client registration or project authority. Keep the extracted package at its stable path while any installed Plugin or marketplace references it. Never delete or move an active source folder or replace another client's installation blindly.
 
 ## 3. Register in your selected client
 
@@ -48,7 +87,7 @@ Use only one matching registration per selected client/scope. Do not install all
 
 The archive contains a local Marketplace at the package root and the `claude-code-plugin/` directory. Use Claude Code v2.1.295 or later: the bundled protected Local Git command hook depends on [fail-closed hook support](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). Do not bypass a hook failure or use an older client for this protected route.
 
-Run in the installed Claude Code CLI (not conversational Claude Chat):
+The current route requires the `claude` command in a terminal even when the selected working surface is Desktop Code. Use the existing CLI if available; otherwise follow [Claude Code setup](https://code.claude.com/docs/en/setup) to make it available. The Desktop app including Claude Code does not by itself prove shell command availability or a matching registration profile. Run in the installed Claude Code CLI (not conversational Claude Chat):
 
 ```sh
 claude --version
@@ -61,24 +100,9 @@ Use the same authorized profile for the Desktop Code tab if that is your selecte
 
 ### Codex — App and CLI
 
-Use `codex-plugin/`, which contains the portable Agent Plugin manifest. The package root includes the generated native Codex marketplace catalog at `.agents/plugins/marketplace.json`. Register that root directly. For an earlier package without this catalog, the equivalent minimal example is shown below (do not replace an existing unrelated catalog):
+Use `codex-plugin/`, which contains the portable Agent Plugin manifest. The package root includes the generated native Codex marketplace catalog at `.agents/plugins/marketplace.json`. Register that root directly.
 
-```json
-{
-  "name": "spsuwi8-local",
-  "interface": { "displayName": "spsuwi8" },
-  "plugins": [
-    {
-      "name": "spsuwi8",
-      "source": { "source": "local", "path": "./codex-plugin" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
-    }
-  ]
-}
-```
-
-The catalog points to the existing packaged Plugin; exact public-candidate registration remains to be qualified. Register the package root with the actual Codex CLI:
+The catalog points to the existing packaged Plugin; exact public-candidate registration remains to be qualified. The current App route also starts in a terminal. Use the existing `codex` command if available; otherwise follow the [Codex CLI installation instructions](https://github.com/openai/codex). Register the package root with the actual Codex CLI:
 
 ```sh
 codex --version
@@ -86,13 +110,21 @@ codex plugin marketplace add "/absolute/path/to/package"
 codex plugin marketplace list
 ```
 
-In the App, restart/reconnect as needed, open Plugins, select the local marketplace and install/enable spsuwi8. In a CLI that exposes the tested Plugin commands, use `codex plugin list --available --json`, `codex plugin add spsuwi8@spsuwi8-local --json` and `codex plugin list --json` (substitute the actual marketplace name). The earlier CLI canary used 0.167.0; if the commands are absent, use the client's supported native management or report the limitation. Do not edit a provider cache or create a second runtime registration. See [Codex marketplace and portable Plugin documentation](https://developers.openai.com/plugins/build/plugins).
+In the App, restart/reconnect as needed, open Plugins, select the local marketplace and install/enable spsuwi8. In a CLI that exposes the tested Plugin commands, run the following after registering the marketplace (substitute the actual marketplace name if different):
+
+```sh
+codex plugin list --available --json
+codex plugin add spsuwi8@spsuwi8-local --json
+codex plugin list --json
+```
+
+The earlier CLI canary used 0.167.0; if the commands are absent, use the client's supported native management or report the limitation. Do not edit a provider cache or create a second runtime registration. See [Codex marketplace and portable Plugin documentation](https://developers.openai.com/plugins/build/plugins).
 
 ### Cursor — App and CLI
 
 Use the complete `cursor-plugin/` with `.cursor-plugin/plugin.json`, bundled hook and MCP configuration. Earlier App/CLI evidence used Cursor-native local marketplace registration. Use the native marketplace management of your installed version, selecting the matching Plugin root and one registration; a marketplace catalog, if needed, uses `.cursor-plugin/marketplace.json` and points to the Plugin directory.
 
-For the App, [Cursor also documents](https://cursor.com/docs/plugins#test-plugins-locally) a local-directory test/import route: copy the complete Plugin into `~/.cursor/plugins/local/spsuwi8/` (resolve the actual home path on Windows), with `.cursor-plugin/plugin.json` inside that folder; reload the App. App rendering and live operation through this alternative are not yet qualified on beta.2. In a Windows beta.2 candidate check, the local-directory route did not expose the Plugin MCP to Cursor CLI. Do not use this directory route as an established CLI installation method or assume App discovery transfers to CLI. Prefer the native marketplace route where supported; exact beta.2 CLI qualification remains open. Keep only one effective same-name registration and do not use an unverified CLI installation flag or manually register a duplicate MCP. In the actual selected surface inspect Skill/MCP availability and the effective hook; if discovery is missing, stop before Mission execution and report the client version, selected profile and registration path. See [Cursor Plugin reference](https://cursor.com/docs/reference/plugins).
+An earlier Cursor-documented App local-directory test/import route was: copy the complete Plugin into `~/.cursor/plugins/local/spsuwi8/` (resolve the actual home path on Windows), with `.cursor-plugin/plugin.json` inside that folder; reload the App. App rendering and live operation through this alternative are not yet qualified on beta.2. The former Cursor plugin/reference and CLI documentation URLs redirected to another provider's documentation when checked on 2026-12-02; a current equivalent Cursor-specific reference was not established. Treat the local-directory instructions as historical, not a currently qualified installation route. In a Windows beta.2 candidate check, the local-directory route did not expose the Plugin MCP to Cursor CLI. Do not use this directory route as an established CLI installation method or assume App discovery transfers to CLI. Prefer the native marketplace route where supported; exact beta.2 CLI qualification remains open. Keep only one effective same-name registration and do not use an unverified CLI installation flag or manually register a duplicate MCP. In the actual selected surface inspect Skill/MCP availability and the effective hook; if discovery is missing, stop before Mission execution and report the client version, selected profile and registration path. Check the actual installed client's native controls and [provider download page](https://cursor.com/download).
 
 ### Google Antigravity — App and agy CLI
 
