@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.1.0-beta.3",
-  "releaseId": "0.1.0-beta.3+source.70857a19e3ec6bcc7fc07d21deee5a13c2de7234f24f8bbd302b046387da7ba4",
+  "packageVersion": "0.1.0-beta.4",
+  "releaseId": "0.1.0-beta.4+source.bf02ca126765beb51cf715be77de25ecc0a0d27671d851376479a9d1d858be94",
   "entries": [
     {
       "path": "OPERATING_MODEL.md",
