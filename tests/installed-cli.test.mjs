@@ -146,7 +146,7 @@ test('npm packed private dist installs a working doctor executable in an offline
     const lock = JSON.parse(await readFile(join(project, 'package-lock.json')));
     assert.equal(lock.version, source.version);
     assert.equal(lock.packages[''].version, source.version);
-    const plugins = ['claude-code-plugin', 'codex-plugin', 'cursor-plugin', 'antigravity-plugin'];
+    const plugins = ['claude-code-plugin', 'codex-plugin'];
     for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
       const original = await readFile(join(project, source.license === 'MIT' ? '' : 'packaging', name), 'utf8');
       const expected = Buffer.from(original.replaceAll('\r\n', '\n'));

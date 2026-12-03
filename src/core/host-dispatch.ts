@@ -960,11 +960,8 @@ const NATIVE_WORKFLOWS = new Set([
 ]);
 const nativeRoot = (root: string) => root.replaceAll('\\', '/');
 
-export type NativeLocalGitCheckpointShell = 'bash' | 'powershell';
-
 export function nativeLocalGitCheckpointCommand(
   root: string, request: NativeLocalGitCheckpointRequest, paths: readonly string[],
-  shell: NativeLocalGitCheckpointShell = 'bash',
 ) {
   const at = "'" + nativeRoot(root) + "'";
   const update = 'git -C ' + at + " update-ref -m '" +
@@ -972,13 +969,9 @@ export function nativeLocalGitCheckpointCommand(
     request.branch + ' ' + request.commit + ' ' + request.expectedRevision;
   const reset = 'git -C ' + at + ' reset -q ' + request.commit +
     ' -- ' + paths.map(path => "'" + path + "'").join(' ');
-  // Keep the existing Claude Code/Git Bash form unchanged. Cursor on Windows
-  // uses Windows PowerShell 5.1, which cannot parse Bash's && operator.
-  // Both native commands fail before the second Git step on a nonzero exit.
-  return shell === 'powershell'
-    ? update + "; if ($LASTEXITCODE -ne 0) { throw 'spsuwi8 checkpoint update-ref failed' }; " +
-      reset + "; if ($LASTEXITCODE -ne 0) { throw 'spsuwi8 checkpoint reset failed' }"
-    : update + ' && ' + reset;
+  // Claude Code's Bash tool (Git Bash on Windows) runs this exact form; the
+  // reset never runs after a failed ref update.
+  return update + ' && ' + reset;
 }
 
 /** The reflog subject written by the canonical native ref update. */
@@ -987,10 +980,10 @@ export function nativeLocalGitCheckpointReflog(request: NativeLocalGitCheckpoint
     request.effectId + ' workflow=' + request.workflowPath;
 }
 
-/** Strict parse both supported shell forms; admission regenerates exact bytes. */
+/** Strict parse of the one supported form; admission regenerates exact bytes. */
 export function parseNativeLocalGitCheckpointCommand(command: unknown) {
   if (typeof command !== 'string' || command.length > 8192) return null;
-  const match = /^git -C '([^'\x00-\x1f]+)' update-ref -m 'spsuwi8 checkpoint mission=([A-Za-z0-9][A-Za-z0-9._:-]{0,95}) effect=([A-Za-z0-9][A-Za-z0-9._:-]{0,95}) workflow=(workflows\/[a-z0-9/.-]+\.md)' refs\/heads\/([A-Za-z0-9][A-Za-z0-9._/-]{0,199}) ([a-f0-9]{40}) ([a-f0-9]{40})(?: && git -C '\1' reset -q \6 -- '[^\x00-\x1f]+'|; if \(\$LASTEXITCODE -ne 0\) \{ throw 'spsuwi8 checkpoint update-ref failed' \}; git -C '\1' reset -q \6 -- '[^\x00-\x1f]+'; if \(\$LASTEXITCODE -ne 0\) \{ throw 'spsuwi8 checkpoint reset failed' \})$/.exec(command);
+  const match = /^git -C '([^'\x00-\x1f]+)' update-ref -m 'spsuwi8 checkpoint mission=([A-Za-z0-9][A-Za-z0-9._:-]{0,95}) effect=([A-Za-z0-9][A-Za-z0-9._:-]{0,95}) workflow=(workflows\/[a-z0-9/.-]+\.md)' refs\/heads\/([A-Za-z0-9][A-Za-z0-9._/-]{0,199}) ([a-f0-9]{40}) ([a-f0-9]{40}) && git -C '\1' reset -q \6 -- '[^\x00-\x1f]+'$/.exec(command);
   if (!match) return null;
   return {
     root: match[1],
@@ -1003,7 +996,6 @@ export function parseNativeLocalGitCheckpointCommand(command: unknown) {
 
 export function createCoreNativeLocalGitCheckpoint(ports: Pick<CoreExecutionPorts, 'source'> & {
   releaseId: string;
-  shell?: NativeLocalGitCheckpointShell;
   host: {
     root: string;
     inspect(operation: LocalGitCheckpointOperation): Promise<LocalGitCheckpointObservation>;
@@ -1058,7 +1050,7 @@ export function createCoreNativeLocalGitCheckpoint(ports: Pick<CoreExecutionPort
       return { refused: refuse('PREPARED_EFFECT_INVALID') } as const;
     }
     const command = nativeLocalGitCheckpointCommand(ports.host.root, req,
-      op.files.map(file => file.path), ports.shell);
+      op.files.map(file => file.path));
     return { req, op, command } as const;
   }
 

@@ -86,7 +86,7 @@ Explicit RUN_MISSION intent
 → choose applicable route and bounded Next Dependency
 ```
 
-**User guidance:** Explain relevant capabilities and offer the eight intentions when requested or unclear. At work start explain goal, scope, material target/location, approach and expected result. Use the conversation language and plain explanations of material technical terms understandable to a nontechnical reader at approximately age 15; adapt to expressed familiarity, not inferred age. Distinguish plans, effects and evidence; retain precise identifiers.
+**User guidance:** Explain relevant capabilities and offer the eight intentions when requested or unclear. At work start explain goal, scope, material target/location, approach and expected result. Use the conversation language and plain explanations of material technical terms understandable to a nontechnical reader at approximately age 15; adapt to expressed familiarity, not inferred age. Distinguish plans, effects and evidence; retain precise identifiers. Briefly explain why material steps matter and what their results mean so the user can gradually make these choices themselves; respect their chosen tools and working style without creating unnecessary dependence on spsuwi8.
 
 **Home / intent routing (Architecture §4's eight intentions):** Use this compact installed-source mapping as the shared entry presentation, not as a second workflow registry, permission source or automatic dispatch. Keep order and meaning; localize labels and outcome descriptions. Do not substitute internal sub-workflows for these eight choices.
 

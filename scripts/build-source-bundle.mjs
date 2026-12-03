@@ -120,8 +120,6 @@ await copyFile(
 const skillPathByClient = {
   'claude-code': 'packaging/claude-code/skills/spsuwi8/SKILL.md',
   codex: 'packaging/codex/skills/spsuwi8/SKILL.md',
-  cursor: 'packaging/cursor/skills/spsuwi8/SKILL.md',
-  antigravity: 'packaging/antigravity/skills/spsuwi8/SKILL.md',
 };
 const installedSkillSha256 = Object.fromEntries(await Promise.all(
   Object.entries(skillPathByClient).map(async ([client, path]) => [
@@ -208,10 +206,7 @@ export async function createInstalledLocalGitWorktreeExecutor({ root, context } 
 // Native client checkpoint route: Core owns only exact pre-dispatch admission
 // and source-system return. The client's own Git tool dispatches the admitted
 // command after the client's own permission decision; no grant is created.
-export async function createInstalledNativeLocalGitCheckpoint({ root, shell = 'bash' } = {}) {
-  if (shell !== 'bash' && shell !== 'powershell') {
-    throw new Error('UNSUPPORTED_NATIVE_CHECKPOINT_SHELL');
-  }
+export async function createInstalledNativeLocalGitCheckpoint({ root } = {}) {
   const source = await openPinnedSourceBundle({
     bundleRoot: fileURLToPath(new URL('./source-bundle/', import.meta.url)),
     expectedReleaseId: installedReleaseId,
@@ -219,7 +214,7 @@ export async function createInstalledNativeLocalGitCheckpoint({ root, shell = 'b
   const host = await createLocalGitCheckpointHost({ root });
   return Object.freeze({
     host,
-    core: createCoreNativeLocalGitCheckpoint({ source, releaseId: installedReleaseId, host, shell }),
+    core: createCoreNativeLocalGitCheckpoint({ source, releaseId: installedReleaseId, host }),
   });
 }
 
@@ -329,7 +324,6 @@ await writeFile(join(distRoot, 'package.json'), JSON.stringify({
     ...legalFiles, 'README.md', brandAsset,
     'cli.mjs', 'installed-*.mjs', 'source-bundle', 'src',
     '.claude-plugin', '.agents/plugins/marketplace.json', 'claude-code-plugin', 'codex-plugin',
-    'cursor-plugin', 'antigravity-plugin',
   ],
 }, null, 2) + '\n');
 
@@ -349,10 +343,8 @@ await writeFile(join(distRoot, 'README.md'), [
   'The offline doctor checks 21 original sources, not client registration or permissions.',
   'Keep this extracted folder while a client or marketplace references it. Select only one intended Plugin and verify its actual loaded version and source identity.',
   '',
-  '- Claude Code: register this directory as a local marketplace, then install spsuwi8@spsuwi8-dev-local. The guarded command hook requires Claude Code 2.1.295 or later.',
-  '- Codex: register this directory as a local marketplace and install spsuwi8@spsuwi8-local.',
-  '- Cursor: use the cursor-plugin directory through the supported native registration.',
-  '- Antigravity: use the antigravity-plugin directory through the supported native workspace or CLI route.',
+  '- Claude Code: register this directory as a local marketplace, then install spsuwi8@spsuwi8. The guarded command hook requires Claude Code 2.1.295 or later.',
+  '- Codex: register this directory as a local marketplace and install spsuwi8@spsuwi8.',
   '',
   `Read the exact release guides: [installation](${releaseDocs}/installation.md), [getting started](${releaseDocs}/getting-started.md), [user guide](${releaseDocs}/user-guide.md), [troubleshooting](${releaseDocs}/troubleshooting.md).`,
   'Open your intended project, not this installation directory. Native client permissions still apply.',
@@ -481,95 +473,18 @@ await cp(claudeRuntime, join(codexPluginRoot, 'runtime'), {
   recursive: true,
 });
 
-// Antigravity App and agy CLI share an official native Plugin format.
-// Reuse the already assembled, version-pinned Core/MCP bytes. Provider-owned
-// Plugin registration uses the supported Antigravity format;
-// it does not create an independent executor or grant.
-// No Hook is registered: Antigravity currently ignores Hook execution errors,
-// so a Hook alone cannot establish fail-closed protected Git admission.
-const antigravityPluginRoot = join(distRoot, 'antigravity-plugin');
-await rm(antigravityPluginRoot, { recursive: true, force: true });
-await mkdir(join(antigravityPluginRoot, 'skills', 'spsuwi8'), { recursive: true });
-await writeFile(join(antigravityPluginRoot, 'plugin.json'), JSON.stringify({
-  $schema: 'https://antigravity.google/schemas/v1/plugin.json',
-  name: 'spsuwi8',
-  displayName: 'spsuwi8',
-  version: packageVersion,
-  description: 'Pinned workflows, installed Core and read-only MCP diagnostics. No protected Git write path.',
-  logo: brandAsset,
-}, null, 2) + '\n');
-await writeFile(join(antigravityPluginRoot, 'mcp_config.json'), JSON.stringify({
-  mcpServers: {
-    spsuwi8: {
-      command: 'node',
-      args: ['${PLUGIN_ROOT}/runtime/mcp.mjs'],
-      cwd: '${PLUGIN_ROOT}',
-    },
-  },
-}, null, 2) + '\n');
-await copyFile(join(root, 'packaging/antigravity/skills/spsuwi8/SKILL.md'),
-  join(antigravityPluginRoot, 'skills', 'spsuwi8', 'SKILL.md'));
-await cp(claudeRuntime, join(antigravityPluginRoot, 'runtime'), {
-  recursive: true,
-});
-
-// Cursor's native Plugin format is required to register a fail-closed hook.
-// Reuse the same already-built Codex/Claude Core, source bytes and thin Skill;
-// only Cursor's transport and Hook registration differ.
-const cursorPluginRoot = join(distRoot, 'cursor-plugin');
-await rm(cursorPluginRoot, { recursive: true, force: true });
-await cp(codexPluginRoot, cursorPluginRoot, { recursive: true });
-await rm(join(cursorPluginRoot, 'plugin.json')); // replace portable identity
-await mkdir(join(cursorPluginRoot, '.cursor-plugin'), { recursive: true });
-await writeFile(join(cursorPluginRoot, '.cursor-plugin', 'plugin.json'), JSON.stringify({
-  name: 'spsuwi8',
-  version: packageVersion,
-  description: 'Pinned Skill/Core and one exact native Local Git admission hook.',
-  logo: brandAsset,
-  author: { name: 'spsuwi8 maintainers' },
-}, null, 2) + '\n');
-const cursorMcpFile = join(cursorPluginRoot, 'mcp.json');
-const cursorMcp = JSON.parse(await readFile(cursorMcpFile, 'utf8'));
-const cursorServer = cursorMcp.mcpServers?.spsuwi8;
-if (cursorServer?.cwd !== '${PLUGIN_ROOT}') {
-  throw new Error('CURSOR_PORTABLE_MCP_ROOT_MISSING');
-}
-cursorServer.args = cursorServer.args.map(s =>
-  s.replaceAll('${PLUGIN_ROOT}', '${CURSOR_PLUGIN_ROOT}'));
-cursorServer.cwd = '${CURSOR_PLUGIN_ROOT}';
-// The client owns workspaceFolder interpolation; it is a candidate project,
-// never a user/project/Host authorization grant.
-cursorServer.env = { SPSUWI8_CURSOR_PROJECT_DIR: '${workspaceFolder}' };
-await writeFile(cursorMcpFile, JSON.stringify(cursorMcp, null, 2) + '\n');
-await copyFile(join(root, 'packaging/cursor/skills/spsuwi8/SKILL.md'),
-  join(cursorPluginRoot, 'skills', 'spsuwi8', 'SKILL.md'));
-await copyFile(join(root, 'src/core/installed-cursor-hook.mjs'),
-  join(cursorPluginRoot, 'runtime', 'cursor-hook.mjs'));
-await mkdir(join(cursorPluginRoot, 'hooks'), { recursive: true });
-await writeFile(join(cursorPluginRoot, 'hooks', 'hooks.json'), JSON.stringify({
-  version: 1,
-  hooks: {
-    beforeShellExecution: [{
-      command: 'node ./runtime/cursor-hook.mjs',
-      matcher: 'spsuwi8',
-      timeout: 60,
-      failClosed: true,
-    }],
-  },
-}, null, 2) + '\n');
-
 // Reuse the exact built Claude Plugin for a client-owned native local
 // marketplace installation. This metadata owns no second runtime/source copy
 // and does not publish or enable a protected Host effect.
 const claudeMarketplaceDir = join(distRoot, '.claude-plugin');
-for (const directory of [claudePluginRoot, codexPluginRoot, cursorPluginRoot, antigravityPluginRoot]) {
+for (const directory of [claudePluginRoot, codexPluginRoot]) {
   await copyLegalFiles(directory);
   await copyLegalFiles(join(directory, 'runtime'));
   await copyBrandAsset(directory);
 }
 await mkdir(claudeMarketplaceDir, { recursive: true });
 await writeFile(join(claudeMarketplaceDir, 'marketplace.json'), JSON.stringify({
-  name: 'spsuwi8-dev-local',
+  name: 'spsuwi8',
   description: 'Local marketplace for the bundled Claude Code Plugin.',
   owner: { name: 'spsuwi8 maintainers' },
   plugins: [{
@@ -584,7 +499,7 @@ await writeFile(join(claudeMarketplaceDir, 'marketplace.json'), JSON.stringify({
 const codexMarketplaceDir = join(distRoot, '.agents', 'plugins');
 await mkdir(codexMarketplaceDir, { recursive: true });
 await writeFile(join(codexMarketplaceDir, 'marketplace.json'), JSON.stringify({
-  name: 'spsuwi8-local',
+  name: 'spsuwi8',
   interface: { displayName: 'spsuwi8' },
   plugins: [{
     name: 'spsuwi8',
@@ -608,11 +523,11 @@ if (process.argv[2] === '--export-candidate') {
     'src/validation/inventory.ts',
     ...['admission-preflight.ts', 'host-dispatch.ts', 'mission-loop.ts', 'source-receipt.ts',
       'release-source-port.mjs', 'local-git-host.mjs', 'github-host.mjs', 'installed-cli.mjs',
-      'installed-cursor-hook.mjs', 'installed-hook.mjs', 'installed-mcp.mjs',
+      'installed-hook.mjs', 'installed-mcp.mjs',
       'installed-mcp-server.mjs'].map(name => 'src/core/' + name),
     ...['installed-cli', 'installed-core', 'release-source-port', 'source-receipt',
       'claude-code-plugin-package', 'claude-code-plugin-mcp', 'codex-plugin-preview',
-      'cursor-plugin-preview', 'antigravity-plugin-preview', 'planning-text-export'].map(name => `tests/${name}.test.mjs`),
+      'planning-text-export'].map(name => `tests/${name}.test.mjs`),
   ];
   for (const path of publicFiles) {
     await mkdir(dirname(join(snapshot, path)), { recursive: true });
@@ -644,7 +559,9 @@ if (process.argv[2] === '--export-candidate') {
       const guide = await readFile(join(root, 'docs', name + '.md'), 'utf8');
       const end = guide.indexOf('<!-- end of distribution guide -->');
       if (end < 0) throw new Error('Missing consumer guide boundary in ' + name);
-      await writeFile(join(directory, 'docs', name + '.md'), guide.slice(0, end).trimEnd() + '\n');
+      // A released guide names its own version, so copied commands need no edit.
+      await writeFile(join(directory, 'docs', name + '.md'),
+        guide.slice(0, end).trimEnd().replaceAll('<version>', packageVersion) + '\n');
     }
   }
   await writePlanningText(planning, join(output, `spsuwi8-${packageVersion}-planning.txt`));
@@ -665,8 +582,11 @@ if (process.argv[2] === '--export-candidate') {
   }
   const [windowsHash, unixHash, windowsExtract, unixExtract, doctor] = commandBlocks('## 2. Verify and extract once', '## 3. Register in your selected client', 5);
   const [claude] = commandBlocks('### Claude Code — Desktop Code tab and CLI', '### Codex — App and CLI', 1);
-  const [codexRegister, codexCli] = commandBlocks('### Codex — App and CLI', '### Cursor — App and CLI', 2);
-  const [agy] = commandBlocks('### Google Antigravity — App and agy CLI', '## 4. Confirm actual readiness and first use', 1);
+  const [codexRegister, codexCli] = commandBlocks('### Codex — App and CLI', '## 4. Confirm actual readiness and first use', 2);
+  // One guide-owned source for the integrated desktop install, for every page language.
+  const [quickWindows, quickUnix] = commandBlocks('## Quick install for Codex App or Claude Desktop Code', '## 1. Choose the matching release', 2);
+  const installRequest = /^> (Help me install spsuwi8 [^\r\n]*)$/m.exec(installation)?.[1];
+  if (!installRequest) throw new Error('Missing common AI installation request');
   const prompt = /^> (Use the attached spsuwi8 planning materials[^\r\n]*)$/m.exec(gettingStarted)?.[1];
   if (!prompt) throw new Error('Missing common public planning request');
   const values = {
@@ -675,16 +595,43 @@ if (process.argv[2] === '--export-candidate') {
     PLAN_PROMPT: prompt, WINDOWS_HASH: windowsHash, UNIX_HASH: unixHash,
     WINDOWS_EXTRACT: windowsExtract, UNIX_EXTRACT: unixExtract,
     DOCTOR: doctor, CLAUDE: claude, CODEX_REGISTER: codexRegister,
-    CODEX_CLI: codexCli, AGY: agy,
+    CODEX_CLI: codexCli,
+    QUICK_WINDOWS: quickWindows, QUICK_UNIX: quickUnix, INSTALL_REQUEST: installRequest,
+    // Claude variants of the guide's one block per shell: only its documented
+    // first-line client setting changes, so each page offers a ready-to-paste command.
+    QUICK_WIN_CLAUDE: clientBlock(quickWindows, "$client = 'codex'", "$client = 'claude'"),
+    QUICK_UNIX_CLAUDE: clientBlock(quickUnix, 'client=codex', 'client=claude'),
+    // Provider-owned CLI installers, shown verbatim with their source; checked
+    // 2026-12-03 at learn.chatgpt.com/docs/codex/cli and code.claude.com/docs/en/setup.
+    CODEX_CLI_INSTALL_WIN: 'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"',
+    CODEX_CLI_INSTALL_UNIX: 'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
+    CLAUDE_CLI_INSTALL_WIN: 'irm https://claude.ai/install.ps1 | iex',
+    CLAUDE_CLI_INSTALL_UNIX: 'curl -fsSL https://claude.ai/install.sh | bash',
   };
-  const template = await readFile(join(root, 'packaging/public/site/index.html'), 'utf8');
-  const page = template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
-    if (!Object.hasOwn(values, key)) throw new Error('Unknown public page field: ' + key);
-    return values[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  });
-  await writeFile(join(snapshot, 'docs/index.html'), page);
+  // Korean is the default page and English its equal; both render the same
+  // release values, so they must use exactly the same fields.
+  const pages = [['index.html', 'docs/index.html'], ['en/index.html', 'docs/en/index.html']];
+  const fieldSets = [];
+  for (const [source, target] of pages) {
+    const template = await readFile(join(root, 'packaging/public/site', source), 'utf8');
+    fieldSets.push([...new Set([...template.matchAll(/@@([A-Z_]+)@@/g)].map(m => m[1]))].sort().join(','));
+    const page = template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
+      if (!Object.hasOwn(values, key)) throw new Error('Unknown public page field: ' + key);
+      return values[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    });
+    await mkdir(dirname(join(snapshot, target)), { recursive: true });
+    await writeFile(join(snapshot, target), page);
+  }
+  if (fieldSets[0] !== fieldSets[1]) throw new Error('Public pages use different release fields');
   await writeFile(join(snapshot, 'docs/.nojekyll'), '');
   await copyBrandAsset(join(snapshot, 'docs'));
+  for (const name of ['site.css', 'site.js']) {
+    await copyFile(join(root, 'packaging/public/site/assets', name), join(snapshot, 'docs/assets', name));
+  }
+}
+function clientBlock(block, from, to) {
+  if (block.split(from).length !== 2) throw new Error('Quick install client line not found: ' + from);
+  return block.replace(from, () => to);
 }
 console.log(`Source bundle: ${entries.length} paths; source-set ${manifest.releaseId}`);

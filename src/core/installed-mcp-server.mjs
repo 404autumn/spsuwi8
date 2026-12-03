@@ -26,17 +26,12 @@ async function pluginJson(path) {
 }
 async function inspectInstalledPluginIdentity() {
   const claude = await pluginJson('.claude-plugin/plugin.json');
-  const cursor = await pluginJson('.cursor-plugin/plugin.json');
-  const common = claude || cursor ? null : await pluginJson('plugin.json');
+  const common = claude ? null : await pluginJson('plugin.json');
   const layout = claude
     ? { client: 'claude-code', manifest: claude, config: '.mcp.json', token: '$' + '{CLAUDE_PLUGIN_ROOT}', cwd: false }
-    : cursor
-      ? { client: 'cursor', manifest: cursor, config: 'mcp.json', token: '$' + '{CURSOR_PLUGIN_ROOT}', cwd: true }
-      : common?.$schema === 'https://antigravity.google/schemas/v1/plugin.json'
-        ? { client: 'antigravity', manifest: common, config: 'mcp_config.json', token: '$' + '{PLUGIN_ROOT}', cwd: true }
-        : common?.$schema === 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
-          ? { client: 'codex', manifest: common, config: 'mcp.json', token: '$' + '{PLUGIN_ROOT}', cwd: true }
-          : null;
+    : common?.$schema === 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
+      ? { client: 'codex', manifest: common, config: 'mcp.json', token: '$' + '{PLUGIN_ROOT}', cwd: true }
+      : null;
   if (!layout) throw new Error('INSTALLED_PLUGIN_IDENTITY_UNVERIFIED');
   const pkg = await pluginJson('runtime/package.json');
   if (layout.manifest.name !== 'spsuwi8' || pkg?.name !== 'spsuwi8' ||
@@ -62,10 +57,9 @@ async function inspectInstalledPluginIdentity() {
     clientRegistration: 'not_verified_by_doctor' };
 }
 
-// Client-owned project candidate only. Cursor's native Plugin MCP uses
-// workspaceFolder interpolation; neither value confers write authority.
-const clientProjectCandidate = () =>
-  process.env.SPSUWI8_CURSOR_PROJECT_DIR || process.env.CLAUDE_PROJECT_DIR;
+// Client-owned project candidate only (Claude Code's project directory); it
+// never confers write authority.
+const clientProjectCandidate = () => process.env.CLAUDE_PROJECT_DIR;
 
 export function createInstalledMcpServer({ projectContext } = {}) {
   const server = new McpServer({
@@ -205,7 +199,7 @@ export function createInstalledMcpServer({ projectContext } = {}) {
   // workflow's evidence references. State lives only in this client-launched
   // process; a new session restores the Mission from project evidence.
   // Read the client's selected workspace independently of the model's proposed
-  // target. A Plugin working directory (notably Cursor CLI's) is not a selection.
+  // target. A Plugin working directory is not a selection.
   async function observeSelectedRepository(requested, filePath) {
     // A GitHub-bound launch can supply its existing selected repository and
     // credential independently of MCP arguments. Read only from that Host.
@@ -296,13 +290,7 @@ export function createInstalledMcpServer({ projectContext } = {}) {
         const root = process.platform === 'win32' ? target.root.replaceAll('/', '\\') : target.root;
         const observed = await inspectLocalGitProject({ root });
         const candidate = clientProjectCandidate();
-        // Cursor Plugin MCP configuration is not reliably scoped to a CLI
-        // workspace. This routing-only tool verifies the explicit Git root and
-        // HEAD, rather than treating that Plugin-level candidate as authority.
-        // Protected checkpoint tools and the native Hook retain their own
-        // exact client-project matching and fail-closed admission.
-        if (!(await pluginJson('.cursor-plugin/plugin.json')) &&
-            typeof candidate === 'string' && candidate &&
+        if (typeof candidate === 'string' && candidate &&
             !(await sameLocalGitRepository(observed.root, candidate))) {
           return missionReply({ status: 'REFUSED', reason: 'CLIENT_PROJECT_SCOPE_MISMATCH' }, true);
         }
@@ -373,10 +361,6 @@ export function createInstalledMcpServer({ projectContext } = {}) {
   // admission and the client's own permission decision. Neither tool accepts
   // or creates a grant, and `observe` is the read-only source-system return.
   const clientProject = clientProjectCandidate();
-  // Cursor's Windows shell is PowerShell for the verified native client route.
-  // The Claude Code Bash path retains its existing exact command bytes.
-  const nativeShell = process.platform === 'win32' &&
-    process.env.SPSUWI8_CURSOR_PROJECT_DIR ? 'powershell' : 'bash';
   if (typeof clientProject === 'string' && clientProject) {
     const nativeId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/);
     const nativeBase = {
@@ -421,7 +405,7 @@ export function createInstalledMcpServer({ projectContext } = {}) {
           return nativeReply({ status: 'REFUSED', reason: 'CHECKPOINT_TARGET_DRIFT',
             missionAccepted: false }, true);
         }
-        const native = await createInstalledNativeLocalGitCheckpoint({ root: observed.root, shell: nativeShell });
+        const native = await createInstalledNativeLocalGitCheckpoint({ root: observed.root });
         const { commit } = await native.host.prepare({
           operation: 'COMMIT_LOCAL_WORK_UNIT', root: native.host.root,
           branch: args.branch, expectedRevision: args.expectedRevision,
@@ -464,7 +448,7 @@ export function createInstalledMcpServer({ projectContext } = {}) {
     }, async args => {
       try {
         const observed = await nativeTarget(args.root);
-        const native = await createInstalledNativeLocalGitCheckpoint({ root: observed.root, shell: nativeShell });
+        const native = await createInstalledNativeLocalGitCheckpoint({ root: observed.root });
         const result = await native.core.observe({
           missionId: args.missionId, effectId: args.effectId,
           workflowPath: args.workflowPath, branch: args.branch,

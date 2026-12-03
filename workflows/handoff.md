@@ -6,14 +6,14 @@ Apply Operating Model §8.3 for the transfer recommendation and user request/ass
 
 ## Select the receiving development environment
 
-Once Handoff is requested or accepted under Operating Model §8.3, reuse any clearly selected receiving App or CLI. If undecided, help the user choose before finalizing either the Handoff or the first receiving instruction. Apps offer screen-based controls and are recommended for beginners. CLIs are operated from a terminal. Use the user's language. For Korean users, present the choices as follows:
+Once Handoff is requested or accepted under Operating Model §8.3, reuse any clearly selected receiving App or CLI. If undecided, help the user choose before finalizing either the Handoff or the first receiving instruction. For public spsuwi8 development, recommend the two designated official desktop support targets for the matching release; support designation does not establish actual acceptance. Use the user's language. For Korean users, present:
 
-| App | CLI |
-| --- | --- |
-| Codex App (초보자 권장) | Codex CLI (터미널) |
-| Claude Desktop · Code 탭 (초보자 권장) | Claude Code CLI (터미널) |
-| Cursor App (초보자 권장) | Cursor CLI (터미널) |
-| Antigravity App (초보자 권장) | Antigravity CLI / agy (터미널) |
+| 공식 지원 대상 데스크톱 (초보자 권장) |
+| --- |
+| Codex App |
+| Claude Desktop · Code 탭 |
+
+For public spsuwi8 development, discuss Codex CLI or Claude Code CLI as native installation, lifecycle and diagnostic tools, or when the user asks or has already chosen one; do not imply independent CLI development support. If the user selects a different receiving environment, explain its actual support and version limits and help them transfer portable project material without claiming a supported current spsuwi8 integration. Preserve the user's selected environment and applicable private-development routes; do not silently switch clients.
 
 Use the selected surface's verified native installation or Plugin entry for the matching release. Explain how to open the intended project using its supported project control or launch the CLI in the intended folder, then supply the original files and the copyable instruction under §6. For a remote project, identify the supported repository selection. When installation or project selection cannot be verified for that release, identify the missing evidence and omit speculative commands. Explain the next development action after restoration and explicit continuation. Planning can begin before a client is chosen or installed.
 

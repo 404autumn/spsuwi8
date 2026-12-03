@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>spsuwi8 — From your first idea to your own way of building</title>
+  <meta name="description" content="A free AI Development Builder for people new to software: start from what you want to make, plan it with AI, build a real project, check the results and pick up where you left off.">
+  <link rel="alternate" hreflang="ko" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="../assets/icon.png" alt="">spsuwi8</a>
+    <div class="navlinks">
+      <a href="#plan">Plan</a>
+      <a href="#build">Build</a>
+      <a class="optional" href="#help">Help</a>
+      <a class="optional" href="https://github.com/404autumn/spsuwi8">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><a href="../?lang=ko" data-lang="ko" hreflang="ko" lang="ko">한국어</a><span aria-current="true">English</span></span>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero" id="top">
+    <p class="eyebrow">Free · MIT license · Beta 0.1.0-beta.5</p>
+    <h1>No coding experience?<br>Start with what you want to make.</h1>
+    <p class="tagline" lang="ko">코딩을 몰라도, 만들고 싶은 것부터.</p>
+    <p class="lead">spsuwi8 is an AI development tool that helps you build the project you want, even if you do not know how to code. Describe what you want to make in your own words. Work through planning, building, testing and other necessary steps while finding your own way of developing.</p>
+    <div class="project-examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">What could you build?</h2>
+      <ul class="project-types"><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Websites</span></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><span>Mobile apps</span></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10c2.1 0 3.7 1.5 4.1 3.6l1 4.8a3 3 0 0 1-5 2.9L15 16H9l-2.1 2.3a3 3 0 0 1-5-2.9l1-4.8A4.2 4.2 0 0 1 7 7Z"/><path d="M8 10v4m-2-2h4m6-1h.01m2 2h.01"/></svg><span>Games</span></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v9h9M18 15V6H9"/></svg><span>Work automation</span></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 10l3-2 3 2v4l-3 2-3-2Z"/></svg><span>AI services</span></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-13h10m-10 4h6"/></svg><span>Your own software</span></li></ul>
+      <p class="note">These are just examples. Start with whatever you want to make; the tools and environment you need may vary by project.</p>
+    </div>
+    <div class="ctas">
+      <a class="action" href="#plan">Start by planning my idea</a>
+      <a class="action secondary" href="#build">Start building now</a>
+    </div>
+    <p class="note">spsuwi8 is free and open source, with no separate product account or usage tracking. The AI services you use with it (ChatGPT, Claude and others) follow their own plans, charges and usage limits; see <a href="#choose">choosing your environment</a>. This page and the <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.5">version 0.1.0-beta.5 release page</a> point to the same versioned files.</p>
+  </div>
+
+  <section id="what" aria-labelledby="what-title">
+    <h2 id="what-title">What changes when you build with AI?</h2>
+    <p class="intro">Coming up with ideas in a chat is different from completing a real project. spsuwi8 helps your AI work from an agreed plan, check the results and pick up where you left off.</p>
+    <div class="grid">
+      <div class="card"><h3>Pick up where you left off</h3><p>When wrapping up, ask to save what was done and what remains in your project. In a new conversation, review that record before continuing.</p></div>
+      <div class="card"><h3>Build from an agreed plan</h3><p>Agree on what you are making and who will use it, then check the work against that design. Discuss important changes before making them.</p></div>
+      <div class="card"><h3>Know what to do now and next</h3><p>Work through necessary tasks one at a time, with clear explanations of what changed and what comes next.</p></div>
+      <div class="card"><h3>Check real results as you build</h3><p>Use the actual files and test results to explain what has been verified and what still needs checking.</p></div>
+    </div>
+  </section>
+
+  <section id="journey" aria-labelledby="journey-title">
+    <h2 id="journey-title">From your first idea to your own way of building</h2>
+    <p class="intro">Here is a typical first project, not a required course. If you already know what you want to make, you can start directly in a coding agent.</p>
+    <ol class="journey">
+      <li><strong>Describe your idea</strong><span>Explain what you want to make in your own words.</span></li>
+      <li><strong>Plan together</strong><span>Work out who will use it and how, with examples.</span></li>
+      <li><strong>Review the design</strong><span>Read the proposed design and confirm or correct key decisions.</span></li>
+      <li><strong>Build with AI</strong><span>Create and develop a real project folder in Codex or Claude Code.</span></li>
+      <li><strong>Check the result</strong><span>Look at the real screens, files and tests, and fix problems.</span></li>
+      <li><strong>Save and finish</strong><span>Save progress in your project and end the session.</span></li>
+      <li><strong>Pick up again</strong><span>In a new conversation, review your previous progress before continuing.</span></li>
+    </ol>
+    <p class="note" style="margin-top:14px">spsuwi8 explains why each step matters. As you get comfortable, choose your own tools and approach, or keep building without spsuwi8. Keep your project files and work records in the project folder or repository you choose.</p>
+  </section>
+
+  <section id="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title">Before you start: AI chat versus a coding agent</h2>
+    <p class="intro">Even from the same company, a "chat" and a "coding agent" can do different things.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="pill">For ideas and planning</span>
+        <h3>AI chat: ChatGPT, Claude, Gemini</h3>
+        <p>Use spsuwi8 in an ordinary AI chat to refine ideas and design a project. This planning route does not directly change or run project files on your computer. Start by attaching a planning file, without installing spsuwi8.</p>
+        <p><a href="#plan">Plan in a chat →</a></p>
+      </div>
+      <div class="card">
+        <span class="pill">Officially supported for building</span>
+        <h3>Coding agent: Codex app, Claude desktop Code tab</h3>
+        <p>A coding agent can create and edit files and run commands and tests within your authorized project scope. The app may ask for permission depending on its settings. Install spsuwi8 for this route.</p>
+        <p><a href="#build">Start building →</a></p>
+      </div>
+    </div>
+    <div class="callout warn"><strong>The Claude desktop app has separate Chat and Code modes.</strong> Build in the <strong>Code</strong> tab (of Chat · Cowork · <strong>Code</strong>); spsuwi8's development features are not available in ordinary Chat. Codex is the <strong>Codex</strong> mode inside the ChatGPT desktop app.</div>
+
+    <h3 style="margin-top:24px">Which AI development tool should I use?</h3>
+    <p class="intro">You need only one development tool. If you already use one of these services, check whether its coding features are available to you. The account and access requirements are different:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col"></th><th scope="col">Codex (ChatGPT desktop app)</th><th scope="col">Claude Code (Code tab of the Claude desktop app)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Account and plan</th><td>A ChatGPT account. Included in Free, Go, Plus, Pro, Business, Edu and Enterprise plans. Free and Go have limited access in the desktop app, subject to rollout.</td><td>Requires a Claude Pro, Max, Ultra, Team or Enterprise plan. <strong>The Free plan does not include Claude Code.</strong></td></tr>
+        <tr><th scope="row">Usage limits</th><td>Depend on the model and task size; five-hour and weekly limits may apply.</td><td>Five-hour session and weekly limits depending on the plan, shared with Claude chat.</td></tr>
+        <tr><th scope="row">Operating systems</th><td>Windows, macOS, Linux</td><td>Windows, macOS (Linux in beta: Ubuntu and Debian)</td></tr>
+        <tr><th scope="row">Official information</th><td><a href="https://chatgpt.com/download">Download ChatGPT</a> · <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex by plan</a></td><td><a href="https://claude.com/download">Download Claude</a> · <a href="https://code.claude.com/docs/en/desktop">Code tab guide</a> · <a href="https://claude.com/pricing">Plans</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Plans and limits were checked on the providers' official pages on 2026-12-03 and may change at any time. Check the official links before signing up or paying. A command-line interface (CLI) lets you use a tool by typing commands. Here, Codex CLI and Claude Code CLI are used to install and manage spsuwi8.</p>
+  <div class="callout"><strong>Not sure which AI model to choose?</strong> Your choice of model and reasoning effort (how deeply it thinks) can depend on the task. You do not need to know the best setting in advance. At the start of a task, or when tackling a complex design or debugging problem, ask your coding agent: "Recommend a model and reasoning effort for this task, considering speed, quality and usage limits." Select the recommended setting in the app if available. Model choices and settings depend on your service and plan.</div>
+  </section>
+
+  <section id="plan" aria-labelledby="plan-title">
+    <h2 id="plan-title">Start by planning (AI chat)</h2>
+    <p class="intro">Start here if you want to develop your idea. Use the chat you already have: ChatGPT, Claude or Gemini. You do not need to install spsuwi8 or know how to code.</p>
+    <ol class="steps">
+      <li><h3>Download the planning file</h3><p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.5/spsuwi8-0.1.0-beta.5-planning.txt">Download planning TXT</a></p><p class="note">A text file with guidance for planning with your AI. Attach it to the chat and send the request below. Confirm that the AI can actually read the necessary material.</p></li>
+      <li><h3>Attach the planning file and get started</h3><p>Attach the file, then copy and send the request below without editing it. Once the AI confirms it can actually read the materials, describe what you want to make in your next message. It is fine if your idea is still taking shape.</p>
+        <div class="codebox"><pre class="short" id="en-plan">Use the attached spsuwi8 planning materials to help me plan a project. Follow the matching Getting started planning entry, Operating Model and complete applicable workflows. First confirm the release and actual access to the required sources. If a required source is inaccessible, name it and explain what is needed. Then invite me to describe my idea in my own words in the next message. Do not assume an idea before I provide it. Discuss and refine the idea with me, use relevant research and examples where needed, review the design with me, and recommend development transfer at the appropriate stage. Respond in my language. Plan in this chat only; do not claim project writes or Core execution.</pre><button hidden data-copy="en-plan">Copy planning request</button></div></li>
+      <li><h3>Discuss and refine your plan with AI</h3><p>Talk freely about the features, users, ways of using the project and design you have in mind. Ask the AI to find relevant services, design references or technical examples when they would help. Compare suggestions and ask for changes as needed. Once you have explored the idea and agreed on a direction, write and review the design together.</p>
+        <details class="planning-examples" id="planning-examples">
+          <summary>Suggested requests for your first project<span class="meta">Tell the AI what matters to you while planning.</span></summary>
+          <p class="note">These examples emphasize development principles that spsuwi8 already considers. None is mandatory. Choose the ones that matter to your project, or adapt them to your needs.</p>
+          <div class="prompt-list"><div class="prompt-example"><h4>Technology and stability</h4><p class="prompt-text" id="en-example-technology">Use current official documentation and real implementation examples to prioritize supported, stable modern technologies and proven code structures. Check compatibility and explain the reason and alternatives if an older or unsupported technology is necessary.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-technology"> Select<span class="sr-only"> Technology and stability</span></label><button type="button" hidden data-copy="en-example-technology">Copy request<span class="sr-only"> Technology and stability</span></button></div></div>
+<div class="prompt-example"><h4>Development and operating costs</h4><p class="prompt-text" id="en-example-cost">Check for costs beyond basic development expenses such as AI subscriptions, including hosting, databases, external APIs, deployment and maintenance. Separate upfront and ongoing costs; compare the conditions and limits of free, low-cost and paid approaches.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-cost"> Select<span class="sr-only"> Development and operating costs</span></label><button type="button" hidden data-copy="en-example-cost">Copy request<span class="sr-only"> Development and operating costs</span></button></div></div>
+<div class="prompt-example"><h4>Compare approaches</h4><p class="prompt-text" id="en-example-approach">Show a comparison table of viable development approaches covering cost, implementation difficulty, performance, maintenance and scalability, then recommend one that fits my goal and circumstances.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-approach"> Select<span class="sr-only"> Compare approaches</span></label><button type="button" hidden data-copy="en-example-approach">Copy request<span class="sr-only"> Compare approaches</span></button></div></div>
+<div class="prompt-example"><h4>Intent and scope</h4><p class="prompt-text" id="en-example-intent">Understand my request before acting. If an ambiguity or scope change could materially affect the result or direction, discuss it with me instead of deciding or expanding the work on your own. Do not repeatedly ask about settled decisions.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-intent"> Select<span class="sr-only"> Intent and scope</span></label><button type="button" hidden data-copy="en-example-intent">Copy request<span class="sr-only"> Intent and scope</span></button></div></div>
+<div class="prompt-example"><h4>Efficiency and accuracy</h4><p class="prompt-text" id="en-example-quality">Work efficiently without sacrificing accuracy or quality. Reuse still-valid work and evidence and avoid unnecessary repetition. Do not skip necessary verification, and tell me what remains unverified.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-quality"> Select<span class="sr-only"> Efficiency and accuracy</span></label><button type="button" hidden data-copy="en-example-quality">Copy request<span class="sr-only"> Efficiency and accuracy</span></button></div></div>
+<div class="prompt-example"><h4>Maintenance and extensibility</h4><p class="prompt-text" id="en-example-maintenance">Avoid unnecessary complexity and design for easy updates and additions. Consider how another AI or development tool could continue the existing work.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-maintenance"> Select<span class="sr-only"> Maintenance and extensibility</span></label><button type="button" hidden data-copy="en-example-maintenance">Copy request<span class="sr-only"> Maintenance and extensibility</span></button></div></div>
+<div class="prompt-example"><h4>Security and data protection</h4><p class="prompt-text" id="en-example-security">Design so personal information, passwords and API keys are not exposed. Consider risks of data loss or security failures and ways to recover.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-security"> Select<span class="sr-only"> Security and data protection</span></label><button type="button" hidden data-copy="en-example-security">Copy request<span class="sr-only"> Security and data protection</span></button></div></div>
+<div class="prompt-example"><h4>Understand the process</h4><p class="prompt-text" id="en-example-learn">Explain technical terms in plain language. When choosing an important technology or development approach, explain why it is needed and its trade-offs.</p><div class="prompt-actions"><label class="prompt-choice" hidden><input type="checkbox" data-prompt-select="en-example-learn"> Select<span class="sr-only"> Understand the process</span></label><button type="button" hidden data-copy="en-example-learn">Copy request<span class="sr-only"> Understand the process</span></button></div></div></div>
+          <div class="prompt-selection" data-prompt-selection hidden><p class="note" data-prompt-count aria-live="polite"></p><div class="prompt-text prompt-combined" id="en-selected-requests" hidden></div><button type="button" hidden disabled data-copy="en-selected-requests">Copy selected requests</button></div>
+        </details>
+      </li>
+      <li><h3>Bring your plan into a coding agent</h3><p>After reviewing the design, the AI recommends how to start building. If you agree, ask it to prepare the planning materials and first request. Save those materials, then follow <a href="#build">Start building</a> to hand them to Codex or Claude Code.</p></li>
+    </ol>
+    <details>
+      <summary>If the AI says it cannot read part of the file<span class="meta">Use the original-file bundle (ZIP)</span></summary>
+      <p>Some chats cannot read large files completely. Download the same version's <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.5/spsuwi8-0.1.0-beta.5-planning-materials.zip">original-file ZIP</a>, extract it and attach the files the AI names. Uploading a file does not prove the AI read all of it. Verify downloads with <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.5/SHA256SUMS.txt">SHA256SUMS</a>.</p>
+    </details>
+  </section>
+
+  <section id="build" aria-labelledby="build-title">
+    <h2 id="build-title">Start building (Codex or Claude Code)</h2>
+    <p class="intro">For first use, follow four steps: ① prepare the tools → ② run the install command → ③ confirm the connection in the app → ④ start your first project. If you get stuck, see <a href="#help">Help</a> or <a href="#ai-help">ask an AI to help you install</a>.</p>
+
+    <h3 id="terminal">How do I open the terminal (PowerShell on Windows)?</h3>
+    <p>A terminal is a program where you type commands for your computer. Use Windows PowerShell on Windows, Terminal on macOS, or your terminal app on Linux. In the steps below, 'terminal' means PowerShell when using Windows.</p>
+    <div class="grid">
+      <div class="card"><h4>Windows: PowerShell</h4><ol class="check"><li>Press the Windows key and type <code>powershell</code>.</li><li>Click <strong>Windows PowerShell</strong>. You do not need "Run as administrator".</li><li>Paste the copied command into the window with a right-click (or Ctrl+V) and press Enter.</li></ol></div>
+      <div class="card"><h4>macOS: Terminal / Linux: terminal</h4><ol class="check"><li>macOS: press Cmd+Space, type <code>Terminal</code> and open it. Linux: open your terminal app (Ctrl+Alt+T on Ubuntu).</li><li>Paste the command (Cmd+V or Ctrl+Shift+V) and press Enter.</li></ol></div>
+    </div>
+    <p class="note">The quick install command below does not require you to change your working folder. On success, it installs into <code>spsuwi8-0.1.0-beta.5</code> in your home folder. Check where commands come from and what they do; do not run unknown commands.</p>
+
+    <h3 id="prepare" style="margin-top:22px">① Prepare the tools</h3>
+    <ol class="steps">
+      <li><h4>The app, installed and signed in</h4><p>Install the <a href="https://chatgpt.com/download">ChatGPT desktop app (Codex)</a> or the <a href="https://claude.com/download">Claude desktop app</a> from the official site and sign in. You need only one.</p></li>
+      <li><h4>Node.js 22 or later</h4><p>A free program spsuwi8 runs on. Type <code>node --version</code> in the terminal; if it shows <code>v22</code> or higher, you already have it. If it is not found, install the LTS version from the <a href="https://nodejs.org/en/download">official Node.js site</a> with the default options, then <strong>close the terminal and open a new one.</strong></p><p class="note">Need help? <a href="#prerequisite-help">Ask your AI for installation help</a>.</p></li>
+      <li><h4>Your app's installation and management tool (CLI)</h4><p>spsuwi8 is registered from the terminal with the same provider's command-line tool. The desktop app may not add that tool to your terminal, so first type <code>codex --version</code> or <code>claude --version</code>; if a version appears, check whether it meets the provider's current requirements (Claude Code must be 2.1.295 or later). Otherwise run your provider's official install command and open a new terminal.</p><p class="note">Need help? <a href="#prerequisite-help">Ask your AI for installation help</a>.</p>
+        <details><summary>Codex CLI install commands (official, OpenAI)<span class="meta">Source: learn.chatgpt.com/docs/codex/cli · checked 2026-12-03</span></summary>
+          <p>Windows PowerShell:</p><div class="codebox"><pre class="short" id="en-codex-cli-win">powershell -ExecutionPolicy ByPass -c &quot;irm https://chatgpt.com/codex/install.ps1 | iex&quot;</pre><button hidden data-copy="en-codex-cli-win"></button></div>
+          <p>macOS / Linux terminal:</p><div class="codebox"><pre class="short" id="en-codex-cli-unix">curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre><button hidden data-copy="en-codex-cli-unix"></button></div>
+          <p class="note">For the current method see the <a href="https://learn.chatgpt.com/docs/codex/cli">official Codex CLI guide</a>.</p></details>
+        <details><summary>Claude Code CLI install commands (official, Anthropic)<span class="meta">Source: code.claude.com/docs/en/setup · checked 2026-12-03</span></summary>
+          <p>Windows PowerShell:</p><div class="codebox"><pre class="short" id="en-claude-cli-win">irm https://claude.ai/install.ps1 | iex</pre><button hidden data-copy="en-claude-cli-win"></button></div>
+          <p>macOS / Linux terminal:</p><div class="codebox"><pre class="short" id="en-claude-cli-unix">curl -fsSL https://claude.ai/install.sh | bash</pre><button hidden data-copy="en-claude-cli-unix"></button></div>
+          <p class="note">spsuwi8 needs version 2.1.295 or later. For the current method see the <a href="https://code.claude.com/docs/en/setup">official Claude Code setup</a>.</p></details>
+      </li>
+      <li><h4>Git (recommended)</h4><p>Git is a free tool that records changes so you can return to an earlier state. You can start without it, but installing it is recommended for keeping a history and recovering from problems. Check with <code>git --version</code> in your terminal (PowerShell on Windows). If Git is not installed, use the <a href="https://git-scm.com/downloads">official Git downloads</a> for your operating system. For Claude Code on Windows, <a href="https://git-scm.com/downloads/win">Git for Windows</a> is also recommended.</p><p class="note">Need help? <a href="#prerequisite-help">Ask your AI for installation help</a>.</p></li>
+    </ol>
+
+<details id="prerequisite-help"><summary>Ask your AI to help install the tools<span class="meta">First time installing Node.js, a CLI or Git?</span></summary><p>Send the request below to the AI chat or coding app you already use. Ask it to help you check and install the three tools. There is no need to reinstall a tool you already have.</p><div class="callout">I am new to development. Help me check whether Node.js 22 or later, the CLI for my chosen coding app (Codex or Claude Code; Claude Code 2.1.295 or later), and Git are installed, based on my operating system and chosen app. Git is recommended but not required. Guide me through the official installation method for only the missing tools. Explain how to open the terminal (PowerShell on Windows), what commands to enter and how to verify the results. If you can work on my computer, explain the actions and ask for my permission before performing them. Otherwise, guide me through the steps I can do myself.</div><p class="note">The AI may not have access to your computer. Follow its instructions yourself and share the resulting message or error if needed. Do not share passwords or sensitive information.</p></details>
+
+    <h3 id="install" style="margin-top:22px">② Run the spsuwi8 install command</h3>
+    <p>Open <strong>only the one</strong> block for your app and operating system, copy all of it, paste it into the terminal and press Enter. The app name is already set inside the command; you do not need to edit it.</p>
+    <div class="grid">
+      <div class="card">
+        <h4>If you use Codex</h4>
+        <details><summary>Windows (PowerShell)</summary><div class="codebox"><pre id="en-q-win-codex">&amp; { $client = 'codex'
+  $version = '0.1.0-beta.5'
+  $base = &quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+  function Stop-Install([string]$why) { throw &quot;spsuwi8 install stopped: $why&quot; }
+  function Read-Json([string[]]$text) { @(($text | Out-String) | ConvertFrom-Json | ForEach-Object { $_ }) }
+  $archive = &quot;spsuwi8-$version.tgz&quot;; $dest = Join-Path $HOME &quot;spsuwi8-$version&quot;
+  Write-Host &quot;spsuwi8 $version for $client -&gt; $dest (user scope)&quot;
+  if ($client -ne 'codex' -and $client -ne 'claude') { Stop-Install &quot;set `$client to 'codex' or 'claude'&quot; }
+  $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+  if (-not (Test-Path -LiteralPath $tar)) { Stop-Install &quot;Windows tar was not found at $tar&quot; }
+  foreach ($c in @('node', $client)) {
+    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { Stop-Install &quot;required command '$c' was not found; install it from its official source and open a new terminal&quot; }
+  }
+  $nodeMajor = [int](node -p &quot;process.versions.node.split('.')[0]&quot;)
+  if ($nodeMajor -lt 22) { Stop-Install &quot;Node.js 22 or later is required (found $nodeMajor)&quot; }
+  if (Test-Path -LiteralPath $dest) { Stop-Install &quot;$dest already exists; inspect it (see Update and remove). Nothing was changed&quot; }
+  if ($client -eq 'claude') {
+    $cv = [version](@(claude --version)[0] -replace '^(\d+\.\d+\.\d+).*$', '$1')
+    if ($cv -lt [version]'2.1.295') { Stop-Install &quot;Claude Code 2.1.295 or later is required (found $cv)&quot; }
+    $markets = Read-Json (claude plugin marketplace list --json); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Claude marketplaces' }
+    $plugins = Read-Json (claude plugin list --json); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Claude plugins' }
+    $found = @($markets | Where-Object { $_.name -in @('spsuwi8', 'spsuwi8-dev-local') } | ForEach-Object { &quot;marketplace $($_.name) -&gt; $($_.path)&quot; }) +
+      @($plugins | Where-Object { $_.id -like 'spsuwi8@*' } | ForEach-Object { &quot;plugin $($_.id) ($($_.scope))&quot; })
+  } else {
+    $markets = @((Read-Json (codex plugin marketplace list --json)).marketplaces); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Codex marketplaces' }
+    $plugins = @((Read-Json (codex plugin list --json)).installed); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Codex plugins' }
+    $found = @($markets | Where-Object { $_.name -in @('spsuwi8', 'spsuwi8-local') } | ForEach-Object { &quot;marketplace $($_.name) -&gt; $($_.root)&quot; }) +
+      @($plugins | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { &quot;plugin $($_.pluginId)&quot; })
+  }
+  if ($found.Count -gt 0) { Stop-Install (&quot;existing spsuwi8 registration found; reuse, update or migrate it instead (see Update and remove). Nothing was changed:`n  &quot; + ($found -join &quot;`n  &quot;)) }
+  $work = Join-Path ([IO.Path]::GetTempPath()) ('spsuwi8-' + [guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path $work | Out-Null
+  $tgz = Join-Path $work $archive; $sums = Join-Path $work 'SHA256SUMS.txt'
+  Invoke-WebRequest -UseBasicParsing -Uri &quot;$base/$archive&quot; -OutFile $tgz
+  Invoke-WebRequest -UseBasicParsing -Uri &quot;$base/SHA256SUMS.txt&quot; -OutFile $sums
+  $entries = @(Get-Content -LiteralPath $sums | Where-Object { $_ -match ('^[0-9a-fA-F]{64} [ *]' + [regex]::Escape($archive) + '$') })
+  if ($entries.Count -ne 1) { Stop-Install &quot;SHA256SUMS.txt must contain exactly one well-formed line for $archive&quot; }
+  $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $tgz).Hash
+  if ($actual -ne $entries[0].Substring(0, 64)) { Stop-Install &quot;SHA-256 mismatch for $archive; nothing was extracted&quot; }
+  New-Item -ItemType Directory -Path $dest | Out-Null
+  &amp; $tar -xzf $tgz -C $dest
+  if ($LASTEXITCODE -ne 0) { Stop-Install &quot;extraction failed; inspect $dest before deleting or retrying&quot; }
+  $pkg = Join-Path $dest 'package'
+  if (-not (Test-Path -LiteralPath (Join-Path $pkg 'cli.mjs'))) { Stop-Install &quot;extracted package is incomplete: $pkg&quot; }
+  $pkg = (Resolve-Path -LiteralPath $pkg).ProviderPath
+  $doctorText = node (Join-Path $pkg 'cli.mjs') doctor
+  if ($LASTEXITCODE -ne 0) { Stop-Install 'package doctor failed' }
+  $doctor = ($doctorText | Out-String) | ConvertFrom-Json
+  if ($doctor.packageVersion -ne $version -or $doctor.sourceIntegrity -ne 'verified' -or $doctor.verifiedSourceFiles -ne 21) { Stop-Install 'package doctor did not verify this version and 21 sources' }
+  $catalogFile = if ($client -eq 'claude') { '.claude-plugin\marketplace.json' } else { '.agents\plugins\marketplace.json' }
+  $catalog = Get-Content -Raw -LiteralPath (Join-Path $pkg $catalogFile) | ConvertFrom-Json
+  if ($catalog.name -ne 'spsuwi8') { Stop-Install &quot;this release uses marketplace '$($catalog.name)'; follow that release's own installation guide&quot; }
+  if ($client -eq 'claude') {
+    claude plugin marketplace add $pkg; if ($LASTEXITCODE -ne 0) { Stop-Install 'claude plugin marketplace add failed' }
+    claude plugin install spsuwi8@spsuwi8 --scope user; if ($LASTEXITCODE -ne 0) { Stop-Install 'claude plugin install failed' }
+    $rows = @(Read-Json (claude plugin list --json) | Where-Object { $_.id -like 'spsuwi8@*' })
+    $source = @(Read-Json (claude plugin marketplace list --json) | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { $_.path })
+    $ok = $rows.Count -eq 1 -and $rows[0].id -eq 'spsuwi8@spsuwi8' -and $rows[0].enabled -and $rows[0].version -eq $version
+  } else {
+    codex plugin marketplace add $pkg; if ($LASTEXITCODE -ne 0) { Stop-Install 'codex plugin marketplace add failed' }
+    codex plugin add spsuwi8@spsuwi8 --json | Out-Null; if ($LASTEXITCODE -ne 0) { Stop-Install 'codex plugin add failed' }
+    $rows = @((Read-Json (codex plugin list --json)).installed | Where-Object { $_.name -eq 'spsuwi8' })
+    $source = @((Read-Json (codex plugin marketplace list --json)).marketplaces | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { $_.root -replace '^\\\\\?\\', '' })
+    $ok = $rows.Count -eq 1 -and $rows[0].pluginId -eq 'spsuwi8@spsuwi8' -and $rows[0].enabled -and $rows[0].version -eq $version
+  }
+  if (-not $ok -or $source.Count -ne 1 -or $source[0] -ne $pkg) { Stop-Install &quot;registration readback did not show exactly one enabled spsuwi8@spsuwi8 from $pkg; inspect it in the client&quot; }
+  Remove-Item -LiteralPath $work -Recurse
+  Write-Host &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
+  Write-Host &quot;Release $($doctor.releaseId); offline doctor verified 21 sources. Next: restart the desktop app and follow 'First use'.&quot; }</pre><button hidden data-copy="en-q-win-codex">Copy install command</button></div></details>
+        <details><summary>macOS / Linux (terminal)</summary><div class="codebox"><pre id="en-q-unix-codex">( client=codex
+version='0.1.0-beta.5'
+base=&quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
+set -eu
+stop() { printf 'spsuwi8 install stopped: %s\n' &quot;$*&quot; &gt;&amp;2; exit 1; }
+archive=&quot;spsuwi8-$version.tgz&quot;; dest=&quot;$HOME/spsuwi8-$version&quot;
+echo &quot;spsuwi8 $version for $client -&gt; $dest (user scope)&quot;
+case &quot;$client&quot; in codex|claude) ;; *) stop &quot;set client to codex or claude&quot; ;; esac
+for c in node tar curl &quot;$client&quot;; do command -v &quot;$c&quot; &gt;/dev/null 2&gt;&amp;1 || stop &quot;required command '$c' was not found; install it from its official source&quot;; done
+if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then sha() { sha256sum &quot;$1&quot; | cut -d ' ' -f 1; }
+elif command -v shasum &gt;/dev/null 2&gt;&amp;1; then sha() { shasum -a 256 &quot;$1&quot; | cut -d ' ' -f 1; }
+else stop &quot;sha256sum or shasum is required&quot;; fi
+[ &quot;$(node -p 'process.versions.node.split(&quot;.&quot;)[0]')&quot; -ge 22 ] || stop &quot;Node.js 22 or later is required&quot;
+[ ! -e &quot;$dest&quot; ] || stop &quot;$dest already exists; inspect it (see Update and remove). Nothing was changed&quot;
+work=$(mktemp -d)
+if [ &quot;$client&quot; = claude ]; then
+  claude --version | node -e 'const v=require(&quot;fs&quot;).readFileSync(0,&quot;utf8&quot;).match(/(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number); process.exit((v[0]-2||v[1]-1||v[2]-295) &gt;= 0 ? 0 : 1)' || stop &quot;Claude Code 2.1.295 or later is required&quot;
+  claude plugin marketplace list --json &gt; &quot;$work/m.json&quot; || stop &quot;could not read Claude marketplaces&quot;
+  claude plugin list --json &gt; &quot;$work/p.json&quot; || stop &quot;could not read Claude plugins&quot;
+else
+  codex plugin marketplace list --json &gt; &quot;$work/m.json&quot; || stop &quot;could not read Codex marketplaces&quot;
+  codex plugin list --json &gt; &quot;$work/p.json&quot; || stop &quot;could not read Codex plugins&quot;
+fi
+node -e 'const fs=require(&quot;fs&quot;), [m,p,c]=process.argv.slice(1), M=JSON.parse(fs.readFileSync(m,&quot;utf8&quot;)), P=JSON.parse(fs.readFileSync(p,&quot;utf8&quot;));
+const found = c===&quot;claude&quot;
+  ? [...M.filter(x=&gt;[&quot;spsuwi8&quot;,&quot;spsuwi8-dev-local&quot;].includes(x.name)).map(x=&gt;&quot;marketplace &quot;+x.name+&quot; -&gt; &quot;+x.path), ...P.filter(x=&gt;/^spsuwi8@/.test(x.id)).map(x=&gt;&quot;plugin &quot;+x.id+&quot; (&quot;+x.scope+&quot;)&quot;)]
+  : [...M.marketplaces.filter(x=&gt;[&quot;spsuwi8&quot;,&quot;spsuwi8-local&quot;].includes(x.name)).map(x=&gt;&quot;marketplace &quot;+x.name+&quot; -&gt; &quot;+x.root), ...P.installed.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;&quot;plugin &quot;+x.pluginId)];
+if (found.length) { console.error(&quot;  &quot;+found.join(&quot;\n  &quot;)); process.exit(1); }' &quot;$work/m.json&quot; &quot;$work/p.json&quot; &quot;$client&quot; || stop &quot;existing spsuwi8 registration found (above); reuse, update or migrate it instead (see Update and remove). Nothing was changed&quot;
+curl -fsSL -o &quot;$work/$archive&quot; &quot;$base/$archive&quot; || stop &quot;download failed: $archive&quot;
+curl -fsSL -o &quot;$work/SHA256SUMS.txt&quot; &quot;$base/SHA256SUMS.txt&quot; || stop &quot;download failed: SHA256SUMS.txt&quot;
+expected=$(node -e 'const [f,a]=process.argv.slice(1); const esc=a.replace(/[.*+?^${}()|[\]\\]/g,&quot;\\$&amp;&quot;); const l=require(&quot;fs&quot;).readFileSync(f,&quot;utf8&quot;).split(/\r?\n/).filter(x=&gt;new RegExp(&quot;^[0-9a-fA-F]{64} [ *]&quot;+esc+&quot;$&quot;).test(x)); if (l.length!==1) process.exit(1); console.log(l[0].slice(0,64).toLowerCase())' &quot;$work/SHA256SUMS.txt&quot; &quot;$archive&quot;) || stop &quot;SHA256SUMS.txt must contain exactly one well-formed line for $archive&quot;
+[ &quot;$(sha &quot;$work/$archive&quot; | tr 'A-F' 'a-f')&quot; = &quot;$expected&quot; ] || stop &quot;SHA-256 mismatch for $archive; nothing was extracted&quot;
+mkdir &quot;$dest&quot;
+tar -xzf &quot;$work/$archive&quot; -C &quot;$dest&quot; || stop &quot;extraction failed; inspect $dest before deleting or retrying&quot;
+[ -f &quot;$dest/package/cli.mjs&quot; ] || stop &quot;extracted package is incomplete: $dest/package&quot;
+pkg=$(node -p 'require(&quot;fs&quot;).realpathSync(process.argv[1])' &quot;$dest/package&quot;)
+node &quot;$pkg/cli.mjs&quot; doctor &gt; &quot;$work/doctor.json&quot; || stop &quot;package doctor failed&quot;
+node -e 'const fs=require(&quot;fs&quot;), [d,v,pkg,c]=process.argv.slice(1), D=JSON.parse(fs.readFileSync(d,&quot;utf8&quot;));
+const cat=JSON.parse(fs.readFileSync(require(&quot;path&quot;).join(pkg, c===&quot;claude&quot; ? &quot;.claude-plugin/marketplace.json&quot; : &quot;.agents/plugins/marketplace.json&quot;),&quot;utf8&quot;));
+if (D.packageVersion!==v || D.sourceIntegrity!==&quot;verified&quot; || D.verifiedSourceFiles!==21) { console.error(&quot;package doctor did not verify this version and 21 sources&quot;); process.exit(1); }
+if (cat.name!==&quot;spsuwi8&quot;) { console.error(&quot;this release uses marketplace &quot;+cat.name+&quot;; follow the installation guide of that release&quot;); process.exit(1); }' &quot;$work/doctor.json&quot; &quot;$version&quot; &quot;$pkg&quot; &quot;$client&quot; || stop &quot;package check failed (above)&quot;
+if [ &quot;$client&quot; = claude ]; then
+  claude plugin marketplace add &quot;$pkg&quot; || stop &quot;claude plugin marketplace add failed&quot;
+  claude plugin install spsuwi8@spsuwi8 --scope user || stop &quot;claude plugin install failed&quot;
+  claude plugin marketplace list --json &gt; &quot;$work/m.json&quot;; claude plugin list --json &gt; &quot;$work/p.json&quot;
+else
+  codex plugin marketplace add &quot;$pkg&quot; || stop &quot;codex plugin marketplace add failed&quot;
+  codex plugin add spsuwi8@spsuwi8 --json &gt; /dev/null || stop &quot;codex plugin add failed&quot;
+  codex plugin marketplace list --json &gt; &quot;$work/m.json&quot;; codex plugin list --json &gt; &quot;$work/p.json&quot;
+fi
+node -e 'const fs=require(&quot;fs&quot;), path=require(&quot;path&quot;), [m,p,c,v,pkg]=process.argv.slice(1), M=JSON.parse(fs.readFileSync(m,&quot;utf8&quot;)), P=JSON.parse(fs.readFileSync(p,&quot;utf8&quot;));
+const same=a=&gt;{ const n=x=&gt;path.resolve(String(x).replace(/^\\\\\?\\/,&quot;&quot;)); return process.platform===&quot;win32&quot; ? n(a).toLowerCase()===n(pkg).toLowerCase() : n(a)===n(pkg); };
+const rows = c===&quot;claude&quot; ? P.filter(x=&gt;/^spsuwi8@/.test(x.id)).map(x=&gt;({id:x.id,enabled:x.enabled,version:x.version})) : P.installed.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;({id:x.pluginId,enabled:x.enabled,version:x.version}));
+const src = c===&quot;claude&quot; ? M.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;x.path) : M.marketplaces.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;x.root);
+process.exit(rows.length===1 &amp;&amp; rows[0].id===&quot;spsuwi8@spsuwi8&quot; &amp;&amp; rows[0].enabled &amp;&amp; rows[0].version===v &amp;&amp; src.length===1 &amp;&amp; same(src[0]) ? 0 : 1)' &quot;$work/m.json&quot; &quot;$work/p.json&quot; &quot;$client&quot; &quot;$version&quot; &quot;$pkg&quot; || stop &quot;registration readback did not show exactly one enabled spsuwi8@spsuwi8 from $pkg; inspect it in the client&quot;
+echo &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
+echo &quot;Release $(node -p 'JSON.parse(require(&quot;fs&quot;).readFileSync(process.argv[1],&quot;utf8&quot;)).releaseId' &quot;$work/doctor.json&quot;); offline doctor verified 21 sources. Next: restart the desktop app and follow First use.&quot;
+rm -rf &quot;$work&quot; )</pre><button hidden data-copy="en-q-unix-codex">Copy install command</button></div></details>
+      </div>
+      <div class="card">
+        <h4>If you use Claude Code</h4>
+        <details><summary>Windows (PowerShell)</summary><div class="codebox"><pre id="en-q-win-claude">&amp; { $client = 'claude'
+  $version = '0.1.0-beta.5'
+  $base = &quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+  function Stop-Install([string]$why) { throw &quot;spsuwi8 install stopped: $why&quot; }
+  function Read-Json([string[]]$text) { @(($text | Out-String) | ConvertFrom-Json | ForEach-Object { $_ }) }
+  $archive = &quot;spsuwi8-$version.tgz&quot;; $dest = Join-Path $HOME &quot;spsuwi8-$version&quot;
+  Write-Host &quot;spsuwi8 $version for $client -&gt; $dest (user scope)&quot;
+  if ($client -ne 'codex' -and $client -ne 'claude') { Stop-Install &quot;set `$client to 'codex' or 'claude'&quot; }
+  $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+  if (-not (Test-Path -LiteralPath $tar)) { Stop-Install &quot;Windows tar was not found at $tar&quot; }
+  foreach ($c in @('node', $client)) {
+    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { Stop-Install &quot;required command '$c' was not found; install it from its official source and open a new terminal&quot; }
+  }
+  $nodeMajor = [int](node -p &quot;process.versions.node.split('.')[0]&quot;)
+  if ($nodeMajor -lt 22) { Stop-Install &quot;Node.js 22 or later is required (found $nodeMajor)&quot; }
+  if (Test-Path -LiteralPath $dest) { Stop-Install &quot;$dest already exists; inspect it (see Update and remove). Nothing was changed&quot; }
+  if ($client -eq 'claude') {
+    $cv = [version](@(claude --version)[0] -replace '^(\d+\.\d+\.\d+).*$', '$1')
+    if ($cv -lt [version]'2.1.295') { Stop-Install &quot;Claude Code 2.1.295 or later is required (found $cv)&quot; }
+    $markets = Read-Json (claude plugin marketplace list --json); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Claude marketplaces' }
+    $plugins = Read-Json (claude plugin list --json); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Claude plugins' }
+    $found = @($markets | Where-Object { $_.name -in @('spsuwi8', 'spsuwi8-dev-local') } | ForEach-Object { &quot;marketplace $($_.name) -&gt; $($_.path)&quot; }) +
+      @($plugins | Where-Object { $_.id -like 'spsuwi8@*' } | ForEach-Object { &quot;plugin $($_.id) ($($_.scope))&quot; })
+  } else {
+    $markets = @((Read-Json (codex plugin marketplace list --json)).marketplaces); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Codex marketplaces' }
+    $plugins = @((Read-Json (codex plugin list --json)).installed); if ($LASTEXITCODE -ne 0) { Stop-Install 'could not read Codex plugins' }
+    $found = @($markets | Where-Object { $_.name -in @('spsuwi8', 'spsuwi8-local') } | ForEach-Object { &quot;marketplace $($_.name) -&gt; $($_.root)&quot; }) +
+      @($plugins | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { &quot;plugin $($_.pluginId)&quot; })
+  }
+  if ($found.Count -gt 0) { Stop-Install (&quot;existing spsuwi8 registration found; reuse, update or migrate it instead (see Update and remove). Nothing was changed:`n  &quot; + ($found -join &quot;`n  &quot;)) }
+  $work = Join-Path ([IO.Path]::GetTempPath()) ('spsuwi8-' + [guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path $work | Out-Null
+  $tgz = Join-Path $work $archive; $sums = Join-Path $work 'SHA256SUMS.txt'
+  Invoke-WebRequest -UseBasicParsing -Uri &quot;$base/$archive&quot; -OutFile $tgz
+  Invoke-WebRequest -UseBasicParsing -Uri &quot;$base/SHA256SUMS.txt&quot; -OutFile $sums
+  $entries = @(Get-Content -LiteralPath $sums | Where-Object { $_ -match ('^[0-9a-fA-F]{64} [ *]' + [regex]::Escape($archive) + '$') })
+  if ($entries.Count -ne 1) { Stop-Install &quot;SHA256SUMS.txt must contain exactly one well-formed line for $archive&quot; }
+  $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $tgz).Hash
+  if ($actual -ne $entries[0].Substring(0, 64)) { Stop-Install &quot;SHA-256 mismatch for $archive; nothing was extracted&quot; }
+  New-Item -ItemType Directory -Path $dest | Out-Null
+  &amp; $tar -xzf $tgz -C $dest
+  if ($LASTEXITCODE -ne 0) { Stop-Install &quot;extraction failed; inspect $dest before deleting or retrying&quot; }
+  $pkg = Join-Path $dest 'package'
+  if (-not (Test-Path -LiteralPath (Join-Path $pkg 'cli.mjs'))) { Stop-Install &quot;extracted package is incomplete: $pkg&quot; }
+  $pkg = (Resolve-Path -LiteralPath $pkg).ProviderPath
+  $doctorText = node (Join-Path $pkg 'cli.mjs') doctor
+  if ($LASTEXITCODE -ne 0) { Stop-Install 'package doctor failed' }
+  $doctor = ($doctorText | Out-String) | ConvertFrom-Json
+  if ($doctor.packageVersion -ne $version -or $doctor.sourceIntegrity -ne 'verified' -or $doctor.verifiedSourceFiles -ne 21) { Stop-Install 'package doctor did not verify this version and 21 sources' }
+  $catalogFile = if ($client -eq 'claude') { '.claude-plugin\marketplace.json' } else { '.agents\plugins\marketplace.json' }
+  $catalog = Get-Content -Raw -LiteralPath (Join-Path $pkg $catalogFile) | ConvertFrom-Json
+  if ($catalog.name -ne 'spsuwi8') { Stop-Install &quot;this release uses marketplace '$($catalog.name)'; follow that release's own installation guide&quot; }
+  if ($client -eq 'claude') {
+    claude plugin marketplace add $pkg; if ($LASTEXITCODE -ne 0) { Stop-Install 'claude plugin marketplace add failed' }
+    claude plugin install spsuwi8@spsuwi8 --scope user; if ($LASTEXITCODE -ne 0) { Stop-Install 'claude plugin install failed' }
+    $rows = @(Read-Json (claude plugin list --json) | Where-Object { $_.id -like 'spsuwi8@*' })
+    $source = @(Read-Json (claude plugin marketplace list --json) | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { $_.path })
+    $ok = $rows.Count -eq 1 -and $rows[0].id -eq 'spsuwi8@spsuwi8' -and $rows[0].enabled -and $rows[0].version -eq $version
+  } else {
+    codex plugin marketplace add $pkg; if ($LASTEXITCODE -ne 0) { Stop-Install 'codex plugin marketplace add failed' }
+    codex plugin add spsuwi8@spsuwi8 --json | Out-Null; if ($LASTEXITCODE -ne 0) { Stop-Install 'codex plugin add failed' }
+    $rows = @((Read-Json (codex plugin list --json)).installed | Where-Object { $_.name -eq 'spsuwi8' })
+    $source = @((Read-Json (codex plugin marketplace list --json)).marketplaces | Where-Object { $_.name -eq 'spsuwi8' } | ForEach-Object { $_.root -replace '^\\\\\?\\', '' })
+    $ok = $rows.Count -eq 1 -and $rows[0].pluginId -eq 'spsuwi8@spsuwi8' -and $rows[0].enabled -and $rows[0].version -eq $version
+  }
+  if (-not $ok -or $source.Count -ne 1 -or $source[0] -ne $pkg) { Stop-Install &quot;registration readback did not show exactly one enabled spsuwi8@spsuwi8 from $pkg; inspect it in the client&quot; }
+  Remove-Item -LiteralPath $work -Recurse
+  Write-Host &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
+  Write-Host &quot;Release $($doctor.releaseId); offline doctor verified 21 sources. Next: restart the desktop app and follow 'First use'.&quot; }</pre><button hidden data-copy="en-q-win-claude">Copy install command</button></div></details>
+        <details><summary>macOS / Linux (terminal)</summary><div class="codebox"><pre id="en-q-unix-claude">( client=claude
+version='0.1.0-beta.5'
+base=&quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
+set -eu
+stop() { printf 'spsuwi8 install stopped: %s\n' &quot;$*&quot; &gt;&amp;2; exit 1; }
+archive=&quot;spsuwi8-$version.tgz&quot;; dest=&quot;$HOME/spsuwi8-$version&quot;
+echo &quot;spsuwi8 $version for $client -&gt; $dest (user scope)&quot;
+case &quot;$client&quot; in codex|claude) ;; *) stop &quot;set client to codex or claude&quot; ;; esac
+for c in node tar curl &quot;$client&quot;; do command -v &quot;$c&quot; &gt;/dev/null 2&gt;&amp;1 || stop &quot;required command '$c' was not found; install it from its official source&quot;; done
+if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then sha() { sha256sum &quot;$1&quot; | cut -d ' ' -f 1; }
+elif command -v shasum &gt;/dev/null 2&gt;&amp;1; then sha() { shasum -a 256 &quot;$1&quot; | cut -d ' ' -f 1; }
+else stop &quot;sha256sum or shasum is required&quot;; fi
+[ &quot;$(node -p 'process.versions.node.split(&quot;.&quot;)[0]')&quot; -ge 22 ] || stop &quot;Node.js 22 or later is required&quot;
+[ ! -e &quot;$dest&quot; ] || stop &quot;$dest already exists; inspect it (see Update and remove). Nothing was changed&quot;
+work=$(mktemp -d)
+if [ &quot;$client&quot; = claude ]; then
+  claude --version | node -e 'const v=require(&quot;fs&quot;).readFileSync(0,&quot;utf8&quot;).match(/(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number); process.exit((v[0]-2||v[1]-1||v[2]-295) &gt;= 0 ? 0 : 1)' || stop &quot;Claude Code 2.1.295 or later is required&quot;
+  claude plugin marketplace list --json &gt; &quot;$work/m.json&quot; || stop &quot;could not read Claude marketplaces&quot;
+  claude plugin list --json &gt; &quot;$work/p.json&quot; || stop &quot;could not read Claude plugins&quot;
+else
+  codex plugin marketplace list --json &gt; &quot;$work/m.json&quot; || stop &quot;could not read Codex marketplaces&quot;
+  codex plugin list --json &gt; &quot;$work/p.json&quot; || stop &quot;could not read Codex plugins&quot;
+fi
+node -e 'const fs=require(&quot;fs&quot;), [m,p,c]=process.argv.slice(1), M=JSON.parse(fs.readFileSync(m,&quot;utf8&quot;)), P=JSON.parse(fs.readFileSync(p,&quot;utf8&quot;));
+const found = c===&quot;claude&quot;
+  ? [...M.filter(x=&gt;[&quot;spsuwi8&quot;,&quot;spsuwi8-dev-local&quot;].includes(x.name)).map(x=&gt;&quot;marketplace &quot;+x.name+&quot; -&gt; &quot;+x.path), ...P.filter(x=&gt;/^spsuwi8@/.test(x.id)).map(x=&gt;&quot;plugin &quot;+x.id+&quot; (&quot;+x.scope+&quot;)&quot;)]
+  : [...M.marketplaces.filter(x=&gt;[&quot;spsuwi8&quot;,&quot;spsuwi8-local&quot;].includes(x.name)).map(x=&gt;&quot;marketplace &quot;+x.name+&quot; -&gt; &quot;+x.root), ...P.installed.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;&quot;plugin &quot;+x.pluginId)];
+if (found.length) { console.error(&quot;  &quot;+found.join(&quot;\n  &quot;)); process.exit(1); }' &quot;$work/m.json&quot; &quot;$work/p.json&quot; &quot;$client&quot; || stop &quot;existing spsuwi8 registration found (above); reuse, update or migrate it instead (see Update and remove). Nothing was changed&quot;
+curl -fsSL -o &quot;$work/$archive&quot; &quot;$base/$archive&quot; || stop &quot;download failed: $archive&quot;
+curl -fsSL -o &quot;$work/SHA256SUMS.txt&quot; &quot;$base/SHA256SUMS.txt&quot; || stop &quot;download failed: SHA256SUMS.txt&quot;
+expected=$(node -e 'const [f,a]=process.argv.slice(1); const esc=a.replace(/[.*+?^${}()|[\]\\]/g,&quot;\\$&amp;&quot;); const l=require(&quot;fs&quot;).readFileSync(f,&quot;utf8&quot;).split(/\r?\n/).filter(x=&gt;new RegExp(&quot;^[0-9a-fA-F]{64} [ *]&quot;+esc+&quot;$&quot;).test(x)); if (l.length!==1) process.exit(1); console.log(l[0].slice(0,64).toLowerCase())' &quot;$work/SHA256SUMS.txt&quot; &quot;$archive&quot;) || stop &quot;SHA256SUMS.txt must contain exactly one well-formed line for $archive&quot;
+[ &quot;$(sha &quot;$work/$archive&quot; | tr 'A-F' 'a-f')&quot; = &quot;$expected&quot; ] || stop &quot;SHA-256 mismatch for $archive; nothing was extracted&quot;
+mkdir &quot;$dest&quot;
+tar -xzf &quot;$work/$archive&quot; -C &quot;$dest&quot; || stop &quot;extraction failed; inspect $dest before deleting or retrying&quot;
+[ -f &quot;$dest/package/cli.mjs&quot; ] || stop &quot;extracted package is incomplete: $dest/package&quot;
+pkg=$(node -p 'require(&quot;fs&quot;).realpathSync(process.argv[1])' &quot;$dest/package&quot;)
+node &quot;$pkg/cli.mjs&quot; doctor &gt; &quot;$work/doctor.json&quot; || stop &quot;package doctor failed&quot;
+node -e 'const fs=require(&quot;fs&quot;), [d,v,pkg,c]=process.argv.slice(1), D=JSON.parse(fs.readFileSync(d,&quot;utf8&quot;));
+const cat=JSON.parse(fs.readFileSync(require(&quot;path&quot;).join(pkg, c===&quot;claude&quot; ? &quot;.claude-plugin/marketplace.json&quot; : &quot;.agents/plugins/marketplace.json&quot;),&quot;utf8&quot;));
+if (D.packageVersion!==v || D.sourceIntegrity!==&quot;verified&quot; || D.verifiedSourceFiles!==21) { console.error(&quot;package doctor did not verify this version and 21 sources&quot;); process.exit(1); }
+if (cat.name!==&quot;spsuwi8&quot;) { console.error(&quot;this release uses marketplace &quot;+cat.name+&quot;; follow the installation guide of that release&quot;); process.exit(1); }' &quot;$work/doctor.json&quot; &quot;$version&quot; &quot;$pkg&quot; &quot;$client&quot; || stop &quot;package check failed (above)&quot;
+if [ &quot;$client&quot; = claude ]; then
+  claude plugin marketplace add &quot;$pkg&quot; || stop &quot;claude plugin marketplace add failed&quot;
+  claude plugin install spsuwi8@spsuwi8 --scope user || stop &quot;claude plugin install failed&quot;
+  claude plugin marketplace list --json &gt; &quot;$work/m.json&quot;; claude plugin list --json &gt; &quot;$work/p.json&quot;
+else
+  codex plugin marketplace add &quot;$pkg&quot; || stop &quot;codex plugin marketplace add failed&quot;
+  codex plugin add spsuwi8@spsuwi8 --json &gt; /dev/null || stop &quot;codex plugin add failed&quot;
+  codex plugin marketplace list --json &gt; &quot;$work/m.json&quot;; codex plugin list --json &gt; &quot;$work/p.json&quot;
+fi
+node -e 'const fs=require(&quot;fs&quot;), path=require(&quot;path&quot;), [m,p,c,v,pkg]=process.argv.slice(1), M=JSON.parse(fs.readFileSync(m,&quot;utf8&quot;)), P=JSON.parse(fs.readFileSync(p,&quot;utf8&quot;));
+const same=a=&gt;{ const n=x=&gt;path.resolve(String(x).replace(/^\\\\\?\\/,&quot;&quot;)); return process.platform===&quot;win32&quot; ? n(a).toLowerCase()===n(pkg).toLowerCase() : n(a)===n(pkg); };
+const rows = c===&quot;claude&quot; ? P.filter(x=&gt;/^spsuwi8@/.test(x.id)).map(x=&gt;({id:x.id,enabled:x.enabled,version:x.version})) : P.installed.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;({id:x.pluginId,enabled:x.enabled,version:x.version}));
+const src = c===&quot;claude&quot; ? M.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;x.path) : M.marketplaces.filter(x=&gt;x.name===&quot;spsuwi8&quot;).map(x=&gt;x.root);
+process.exit(rows.length===1 &amp;&amp; rows[0].id===&quot;spsuwi8@spsuwi8&quot; &amp;&amp; rows[0].enabled &amp;&amp; rows[0].version===v &amp;&amp; src.length===1 &amp;&amp; same(src[0]) ? 0 : 1)' &quot;$work/m.json&quot; &quot;$work/p.json&quot; &quot;$client&quot; &quot;$version&quot; &quot;$pkg&quot; || stop &quot;registration readback did not show exactly one enabled spsuwi8@spsuwi8 from $pkg; inspect it in the client&quot;
+echo &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
+echo &quot;Release $(node -p 'JSON.parse(require(&quot;fs&quot;).readFileSync(process.argv[1],&quot;utf8&quot;)).releaseId' &quot;$work/doctor.json&quot;); offline doctor verified 21 sources. Next: restart the desktop app and follow First use.&quot;
+rm -rf &quot;$work&quot; )</pre><button hidden data-copy="en-q-unix-claude">Copy install command</button></div></details>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h4>What the command does</h4><ol class="check"><li>Checks for Node.js, your app's CLI and the archive tool.</li><li>Stops without overwriting existing registrations if it finds an existing installation or a matching registration name.</li><li>Downloads the official files for this version and extracts only if the SHA-256 file checksum matches the value in the release.</li><li>Installs into <code>spsuwi8-0.1.0-beta.5</code> in your user folder and checks the 21 original files.</li><li>Registers spsuwi8 with your app's own commands and reads the result back.</li></ol></div>
+      <div class="card"><h4>Check the installation result</h4><ul class="check"><li>It does not install other programs, sign in, use administrator rights or remove existing registrations.</li><li>On success the last lines show <code>Installed spsuwi8@spsuwi8 0.1.0-beta.5 …</code>.</li><li><code>spsuwi8 install stopped: …</code> means installation stopped. Downloaded or extracted files may remain. Look up the message in <a href="#help">Help</a> or show it to an AI.</li><li>Keep the new <code>spsuwi8-0.1.0-beta.5</code> folder; the app keeps using it. It is not your project folder.</li></ul></div>
+    </div>
+    <details id="ai-help">
+      <summary>Ask an AI to help you install<span class="meta">If running commands yourself is difficult</span></summary>
+      <p>Paste this request into an AI you already use (a chat or a coding agent), replacing the bracketed parts with your app and operating system. An AI that can run commands on your computer explains what it will do first; one that cannot tells you what to type and what to check, step by step.</p>
+      <div class="codebox"><pre class="short" id="en-install-request">Help me install spsuwi8 version 0.1.0-beta.5 for [Codex App / Claude Desktop Code tab] on [Windows / macOS / Linux]. Read the &quot;Quick install&quot; section of https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md and use its command block for my shell unchanged, apart from setting the client on its first line. Before running it, explain what it will check, download and register. Do not skip its checksum or existing-registration checks, install other software, use administrator rights, or remove or overwrite an existing registration without asking me. If it stops, explain the message and the guide's next step. If you cannot run commands on my computer, tell me exactly what to run and what to check instead. Afterwards, help me complete &quot;First use&quot; and report the actual results.</pre><button hidden data-copy="en-install-request">Copy install request</button></div>
+    </details>
+    <details>
+      <summary>Step-by-step manual install (advanced)<span class="meta">If you cannot use the one-command install</span></summary>
+      <p>Download, verify and register the files yourself. Download the <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.5/spsuwi8-0.1.0-beta.5.tgz">development package (TGZ)</a> and <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.5/SHA256SUMS.txt">SHA256SUMS</a> into the same folder and run the following there in order. Stop if the checksum differs.</p>
+      <p>1. Compare the downloaded file's SHA-256 checksum — Windows PowerShell / macOS·Linux:</p>
+      <div class="codebox"><pre class="short" id="en-win-hash">$archive = 'spsuwi8-0.1.0-beta.5.tgz'
+Get-FileHash -Algorithm SHA256 -LiteralPath $archive</pre><button hidden data-copy="en-win-hash"></button></div>
+      <div class="codebox"><pre class="short" id="en-unix-hash">archive='spsuwi8-0.1.0-beta.5.tgz'
+if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then
+  sha256sum &quot;$archive&quot;
+else
+  shasum -a 256 &quot;$archive&quot;
+fi</pre><button hidden data-copy="en-unix-hash"></button></div>
+      <p>2. Extract into a new folder — Windows PowerShell / macOS·Linux:</p>
+      <div class="codebox"><pre class="short" id="en-win-extract">&amp; {
+    $archive = 'spsuwi8-0.1.0-beta.5.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.5'
+    Get-Command tar -ErrorAction Stop | Out-Null
+    New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
+    tar -xzf $archive -C $dest
+    if ($LASTEXITCODE -ne 0) { throw 'Archive extraction failed' }
+    Set-Location -LiteralPath $dest
+}</pre><button hidden data-copy="en-win-extract"></button></div>
+      <div class="codebox"><pre class="short" id="en-unix-extract">archive='spsuwi8-0.1.0-beta.5.tgz'
+dest=&quot;$HOME/spsuwi8-0.1.0-beta.5&quot;
+mkdir &quot;$dest&quot; &amp;&amp; tar -xzf &quot;$archive&quot; -C &quot;$dest&quot; &amp;&amp; cd &quot;$dest&quot;</pre><button hidden data-copy="en-unix-extract"></button></div>
+      <p>3. Check it (use the package path printed on the last line in the next step):</p>
+      <div class="codebox"><pre class="short" id="en-doctor">node package/cli.mjs --version
+node package/cli.mjs doctor
+node -p &quot;require('node:path').resolve('package')&quot;</pre><button hidden data-copy="en-doctor"></button></div>
+      <div class="callout warn"><strong>Check existing registrations before registering.</strong> Run the two read-only checks for your selected app, one at a time. Claude: <code>claude plugin marketplace list --json</code>, <code>claude plugin list --json</code>. Codex: <code>codex plugin marketplace list --json</code>, <code>codex plugin list --json</code>. If you find <code>spsuwi8</code>, <code>spsuwi8@…</code>, <code>spsuwi8-local</code> or <code>spsuwi8-dev-local</code>, or if a check fails or you cannot interpret its output, do not run the registration commands below. Claude can repoint an existing marketplace (registered plugin catalog) with the same name. Confirm the existing registration's source and scope first, then <a href="#ai-help">ask an AI for installation help</a> or follow <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md#5-update-and-remove">Update and remove</a>. Do not delete an existing registration or folder without checking.</div>
+      <p>4. Register with your app — replace the example <code>/absolute/path/to/package</code> with the path from step 3. Claude Code / Codex:</p>
+      <div class="codebox"><pre class="short" id="en-claude-register">claude --version
+claude plugin marketplace add &quot;/absolute/path/to/package&quot;
+claude plugin install spsuwi8@spsuwi8 --scope user
+claude plugin list</pre><button hidden data-copy="en-claude-register"></button></div>
+      <div class="codebox"><pre class="short" id="en-codex-register">codex --version
+codex plugin marketplace add &quot;/absolute/path/to/package&quot;
+codex plugin marketplace list</pre><button hidden data-copy="en-codex-register"></button></div>
+      <p>For Codex, then install and enable spsuwi8 from the local marketplace in the app's Plugins screen, or install it in the terminal with:</p>
+      <div class="codebox"><pre class="short" id="en-codex-add">codex plugin list --available --json
+codex plugin add spsuwi8@spsuwi8 --json
+codex plugin list --json</pre><button hidden data-copy="en-codex-add"></button></div>
+      <p class="note">Full details: <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md#2-verify-and-extract-once">installation guide</a>. GitHub's "Source code" ZIP is not for installation.</p>
+    </details>
+
+    <h3 id="first-use" style="margin-top:22px">③ Confirm the connection in the app</h3>
+    <ol class="steps">
+      <li><h4>Fully quit and reopen the app</h4><p>Quit the app rather than just closing the window, then start it again. In Claude desktop, open the <strong>Code</strong> tab and use a session on your computer (local), not a cloud session.</p></li>
+      <li><h4>Check that spsuwi8 is enabled</h4><p>Codex: the app's <strong>Plugins</strong> screen. Claude Code tab: <strong>+ → Plugins</strong> (or Manage plugins). You should see spsuwi8 once, enabled.</p></li>
+      <li><h4>Open a workspace folder</h4><p>First prepare a workspace for your projects. If you are unsure where to put it, ask your AI: "I'm new to development. Recommend a workspace folder for my computer and coding app, and show me how to create and open it." For a first project, a new empty folder such as <code>ai-projects</code> in Documents may be a suitable suggestion. For an existing project, choose its actual folder. Open the selected folder in your app and start a new conversation. Do not use the <code>spsuwi8-0.1.0-beta.5</code> installation folder as your workspace.</p></li>
+      <li><h4>Start spsuwi8 and check the connection</h4><p>In Codex type <code>$spsuwi8</code> in a new conversation; in Claude Code type <code>/spsuwi8:spsuwi8</code> in a new session. Then send:</p>
+        <div class="codebox"><pre class="short" id="en-ready">Report the spsuwi8 version, the connected source doctor result and the selected project without changing files.</pre><button hidden data-copy="en-ready">Copy check request</button></div>
+        <p><strong>Ready means:</strong> the tool connected to the actual app verifies the release for version <code>0.1.0-beta.5</code> and <strong>21 original sources</strong>, and confirms the selected project folder. An offline install check or an AI success message alone is not proof of connection. If anything differs, do not start building; see <a href="#help">Help</a>.</p></li>
+    </ol>
+
+<div class="callout"><strong>Do I need to invoke spsuwi8 every time?</strong><p>Explicitly invoke it as shown above when you first start. While using spsuwi8 in the same conversation, you can make natural requests such as "Continue with the next task" without repeating the invocation every time. If you return from unrelated work or the AI stops following the guidance, explicitly invoke it again and ask it to check the applicable instructions.</p><p>In a new conversation, we recommend reopening the same project folder and invoking spsuwi8 again. To continue previous work, ask "Tell me what has been done and what comes next." Review the saved progress before deciding to continue. The app may select a relevant Skill automatically, but do not assume this always happens. Installation or invocation alone does not start development or grant permissions.</p></div>
+
+    <h3 id="start" style="margin-top:22px">④ Start your first project</h3>
+    <ol class="steps">
+      <li><h4>Say what you want to make</h4><p>For example, send the message below. If you planned in a chat first, attach the files you received and use the first request the AI gave you.</p>
+        <div class="codebox"><pre class="short" id="en-first">I want to make a simple household budget web app. Start by checking with me how I want to use it.</pre><button hidden data-copy="en-first">Copy example request</button></div>
+        <p class="note">For an existing project: "Look through this project and tell me its current state. Do not change anything."</p></li>
+      <li><h4>Choose a project name and how to keep it</h4><p>After hearing what you want to make, spsuwi8 suggests a project name and location (a new folder inside your workspace folder) and explains the options:</p>
+        <ul class="check"><li><strong>Ordinary folder</strong>: the simplest. Writing files, building, testing and resuming all work.</li><li><strong>Local Git (recommended)</strong>: keeps a history of changes on your computer so you can go back. No account or internet needed.</li><li><strong>GitHub</strong>: an online repository for sharing with other devices or people. Its visibility is confirmed first.</li></ul>
+        <p>If you like the suggestion, just confirm it. If the app allows it, spsuwi8 creates the folder itself; otherwise it tells you how, for your screen. Do not overwrite existing files without checking; make necessary edits only within the authorized project scope.</p></li>
+      <li><h4>When the app asks for permission</h4><p>Depending on its permission settings, the app may ask before editing files or running commands. spsuwi8 guides the AI to explain the purpose and impact of important actions. Allow only what matches the explanation. A denied action should be respected; look for an authorized alternative or stop. Choose broad options such as "always allow" only after understanding their scope.</p></li>
+      <li><h4>Check the result</h4><p>spsuwi8 reports the changed files, what it checked and what remains. Open what was built yourself, or ask "How can I check this?". If something looks wrong, just say so.</p></li>
+    </ol>
+  </section>
+
+  <section id="continue" aria-labelledby="continue-title">
+    <h2 id="continue-title">Pick up anytime, and build your own way</h2>
+    <div class="grid three">
+      <div class="card"><h3>Wrap up today's work</h3><p>Say "Save today's work and wrap up". Progress and next steps are saved in your project folder, and you get a first request for the next session.</p></div>
+      <div class="card"><h3>Continue previous work</h3><p>Open a new conversation in the same project folder, invoke spsuwi8 and say "I want to continue my previous work. Tell me what is done and what comes next." It first reviews and reports progress, then stops; say "Continue" to resume building.</p></div>
+      <div class="card"><h3>Publish and develop your own way</h3><p>When you want to put it online, ask. Costs and visibility are explained before you choose. The project is yours; you can move to other tools or your own development at any time.</p></div>
+    </div>
+    <details>
+      <summary>Ways to use spsuwi8<span class="meta">Ask in your own words; no menu needed</span></summary>
+      <ul class="check"><li><strong>Start Project</strong> — plan an idea and start a new project.</li><li><strong>Continue Core Mission</strong> — pick and do the next necessary task.</li><li><strong>Handoff</strong> — save progress for the next session.</li><li><strong>Resume New Session</strong> — review your progress and recommend what is next.</li><li><strong>Mid-project Audit</strong> — check that progress matches the design.</li><li><strong>Pre-test Deep Inspection</strong> — look at risky parts before testing.</li><li><strong>Re-entry/Renew</strong> — reopen and change the design.</li><li><strong>Test</strong> — actually test a feature or key flow.</li></ul>
+      <p class="note">Details: <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/user-guide.md">user guide</a></p>
+    </details>
+  </section>
+
+  <section id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Help</h2>
+    <p class="intro">If something stopped, read the message before repeating a command or deleting files. Most cases have a next step below.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Message or situation</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>node</code>, <code>codex</code> or <code>claude</code> not found (not recognized / command not found / required command)</td><td>Install it under <a href="#prepare">① Prepare the tools</a>, then <strong>close the terminal, open a new one</strong> and run again.</td></tr>
+        <tr><td>Node.js 22 or later is required / Claude Code 2.1.295 or later is required</td><td>Update Node.js or the Claude Code CLI with the official method, then run again.</td></tr>
+        <tr><td>existing spsuwi8 registration found (including the old names <code>spsuwi8-local</code> and <code>spsuwi8-dev-local</code>)</td><td>An existing installation or another registration with the same name was found. Quick install stops without changing the existing registration. Confirm its source. To update or migrate, follow <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md#5-update-and-remove">Update and remove</a> or use the AI install request.</td></tr>
+        <tr><td>already exists (the installation folder exists)</td><td>A folder for this version already exists. The app may be using it; do not delete it before checking.</td></tr>
+        <tr><td>SHA-256 mismatch / download failed</td><td>The download or file check failed. The file is not extracted or registered at this step. Check the release, filename and network. If the checksum differs, do not install; show the message to an AI.</td></tr>
+        <tr><td>extraction failed / package doctor failed / registration readback</td><td>Before deleting the folder shown, show the message to an AI and ask for the next step. Do not install a second copy.</td></tr>
+        <tr><td>spsuwi8 does not appear in the Claude app</td><td>Check that you are in the <strong>Code</strong> tab (not Chat), in a local session, with a paid plan, then fully quit and reopen the app.</td></tr>
+        <tr><td>The spsuwi8 version differs or 21 sources are not verified</td><td>Do not start building. An old registration may remain; check that only one spsuwi8 is enabled in the app's Plugins screen.</td></tr>
+        <tr><td>A different project folder is open</td><td>Stop before any file changes, reopen your intended workspace folder and start a new session.</td></tr>
+        <tr><td>You declined a permission request</td><td>The denied action should not proceed. Ask spsuwi8 to explain the action or check for an alternative. Do not follow advice to disable protections or broaden permissions.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Technical guides: <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/troubleshooting.md">troubleshooting</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md">installation</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/getting-started.md">getting started</a>. Send questions via <a href="https://github.com/404autumn/spsuwi8/issues">GitHub Issues</a>. Never post passwords, private files or sensitive logs.</p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Current status and limits</h2>
+    <ul class="check">
+      <li>spsuwi8 is in <strong>beta</strong>. What was actually verified for version 0.1.0-beta.5, and known limits, are on the <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.5">release page</a>.</li>
+      <li>Complete first use in this version's Codex app and Claude Code tab, and installation on real macOS and Linux machines, have not yet been individually confirmed. Please report problems.</li>
+      <li>spsuwi8 does not guarantee success. Results depend on the AI you use, its plan and limits, and your computer.</li>
+      <li>Cursor and Antigravity configurations were included only up to beta.4. Earlier versions remain on <a href="https://github.com/404autumn/spsuwi8/releases">GitHub Releases</a> but are no longer fixed or validated. To move, check your project and existing installation, then install into Codex or Claude Code. Use the old app's official removal method if removing its plugin, and keep your project files.</li>
+    </ul>
+    <p class="note"><strong>Prefer downloading from GitHub?</strong> Open the <a href="https://github.com/404autumn/spsuwi8">public repository</a> → Releases → <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.5">this version</a> → Assets, and download the planning TXT (or ZIP), or the development TGZ and SHA256SUMS.txt. The buttons on this page download the same official files.</p>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Reference links">
+    <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.5">Release details</a>
+    <a href="https://github.com/404autumn/spsuwi8">GitHub</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md">Technical docs</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/LICENSE">MIT license</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/THIRD_PARTY_NOTICES.md">Open-source and copyright notices</a>
+    <a href="https://github.com/404autumn/spsuwi8/issues">Feedback</a>
+    <a href="https://github.com/404autumn/spsuwi8/security/advisories/new">Private security reports</a>
+  </nav>
+  <p>No product account or usage tracking. Do not post private project files or credentials in public reports. Codex, ChatGPT, Claude and Gemini are services of their respective companies, separate from spsuwi8.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

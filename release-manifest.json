@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.1.0-beta.4",
-  "releaseId": "0.1.0-beta.4+source.bf02ca126765beb51cf715be77de25ecc0a0d27671d851376479a9d1d858be94",
+  "packageVersion": "0.1.0-beta.5",
+  "releaseId": "0.1.0-beta.5+source.89e287d6aa013da87d615d7f7e4bc8d187aec2bc8121bc8b08beedbe9aaa14c8",
   "entries": [
     {
       "path": "OPERATING_MODEL.md",
       "role": "operating-model",
-      "sha256": "877b5e871e2ae25feb2f3a47dce68982a52f0e70e12189f31f0466de734c5ea2",
-      "byteLength": 60824
+      "sha256": "f3735964c44054aede0ad08924b75699b852958b6c457e65fca2bae637393db2",
+      "byteLength": 61048
     },
     {
       "path": "templates/architecture.md",
@@ -60,8 +60,8 @@
     {
       "path": "workflows/handoff.md",
       "role": "core",
-      "sha256": "f01687449bbab7f6442889292654d521d2aad6fb1e7a3ce1931fb7ebfe0984e1",
-      "byteLength": 35636
+      "sha256": "fff04b063f930b490b28cce4c69f3a0eb464df9209be8af58e65e7717e89c5f5",
+      "byteLength": 36048
     },
     {
       "path": "workflows/mid-project-audit.md",

@@ -130,7 +130,7 @@ test('local Claude marketplace references the existing version-matched Plugin wi
     join(project, 'dist/.claude-plugin/marketplace.json'), 'utf8'));
   const pluginManifest = JSON.parse(await readFile(
     join(assembled, '.claude-plugin/plugin.json'), 'utf8'));
-  assert.equal(marketplace.name, 'spsuwi8-dev-local');
+  assert.equal(marketplace.name, 'spsuwi8');
   assert.deepEqual(marketplace.owner, { name: 'spsuwi8 maintainers' });
   assert.equal(marketplace.plugins.length, 1);
   assert.equal(marketplace.plugins[0].name, pluginManifest.name);
@@ -150,7 +150,6 @@ test('one private dist release owns all native client packages', async () => {
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'assets/icon.png',
     'cli.mjs', 'installed-*.mjs', 'source-bundle', 'src',
     '.claude-plugin', '.agents/plugins/marketplace.json', 'claude-code-plugin', 'codex-plugin',
-    'cursor-plugin', 'antigravity-plugin',
   ]);
   const readme = await readFile(join(release, 'README.md'), 'utf8');
   assert.ok(readme.includes(`releases/tag/v${packageInfo.version}`));
@@ -161,7 +160,7 @@ test('one private dist release owns all native client packages', async () => {
   const codexMarketplace = JSON.parse(await readFile(
     join(release, '.agents/plugins/marketplace.json'), 'utf8'));
   const codexManifest = JSON.parse(await readFile(join(release, 'codex-plugin/plugin.json'), 'utf8'));
-  assert.equal(codexMarketplace.name, 'spsuwi8-local');
+  assert.equal(codexMarketplace.name, 'spsuwi8');
   assert.deepEqual(codexMarketplace.plugins.map(({ name, source }) => ({ name, source })), [
     { name: codexManifest.name, source: { source: 'local', path: './codex-plugin' } },
   ]);
@@ -174,16 +173,10 @@ test('one private dist release owns all native client packages', async () => {
   assert.deepEqual(codexManifest.extensions['com.openai'].interface, {
     displayName: 'spsuwi8', logo: './assets/icon.png', composerIcon: './assets/icon.png',
   });
-  const cursorManifest = JSON.parse(await readFile(join(release, 'cursor-plugin/.cursor-plugin/plugin.json'), 'utf8'));
-  const agyManifest = JSON.parse(await readFile(join(release, 'antigravity-plugin/plugin.json'), 'utf8'));
-  assert.equal(cursorManifest.logo, 'assets/icon.png');
-  assert.equal(agyManifest.logo, 'assets/icon.png');
   assert.match(await readFile(join(assembled, 'README.md'), 'utf8'), /!\[spsuwi8\]\(assets\/icon\.png\)/);
   const originalSources = await readFile(
     join(release, 'source-bundle/manifest.json'), 'utf8');
-  for (const client of [
-    'claude-code-plugin', 'codex-plugin', 'cursor-plugin', 'antigravity-plugin',
-  ]) {
+  for (const client of ['claude-code-plugin', 'codex-plugin']) {
     const installedSources = await readFile(
       join(release, client, 'runtime/source-bundle/manifest.json'), 'utf8');
     assert.equal(installedSources, originalSources, client);
