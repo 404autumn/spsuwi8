@@ -33,13 +33,20 @@
     choices.forEach(function (choice) { choice.addEventListener('change', update); });
     update();
   });
-  // An in-page help link should reveal a collapsed help section.
+  // Fragment targets remain reachable inside nested native disclosures.
+  function revealTarget(hash) {
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    for (var element = target; element; element = element.parentElement) {
+      if (element.tagName === 'DETAILS') element.open = true;
+    }
+  }
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var target = document.getElementById(link.getAttribute('href').slice(1));
-      if (target && target.tagName === 'DETAILS') target.open = true;
-    });
+    link.addEventListener('click', function () { revealTarget(link.hash); });
   });
+  window.addEventListener('hashchange', function () { revealTarget(location.hash); });
+  revealTarget(location.hash);
   document.querySelectorAll('[data-copy]').forEach(function (button) {
     var target = document.getElementById(button.getAttribute('data-copy'));
     if (!target) return;
