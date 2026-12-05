@@ -1,6 +1,8 @@
-# spsuwi8
+# spsuwi8 [swiˈeɪt]
 
 ![spsuwi8](assets/icon.png)
+
+Pronounced “swee-eight” (스위에잇).
 
 **Turn a software idea into a reviewed design, then build and verify it in your chosen project with your AI coding agent.**
 

@@ -7,7 +7,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.table-wrap:focus-vis
 .skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:6px;z-index:2}.skip:focus{left:8px}
 header{background:var(--surface);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:6px;font-weight:750;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand-pronunciation{font-size:.85rem;font-weight:400;color:var(--muted);white-space:nowrap}
 .navlinks{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.9rem;align-items:center}
 .lang{display:inline-flex;border:1px solid var(--control);border-radius:999px;overflow:hidden}
 .lang a,.lang span{padding:4px 12px;text-decoration:none;font-weight:650}.lang [aria-current]{background:var(--primary);color:#fff}
