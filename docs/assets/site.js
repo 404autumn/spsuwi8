@@ -2,8 +2,8 @@
 (function () {
   var ko = document.documentElement.lang === 'ko';
   var text = ko
-    ? { copy: '복사', copied: '복사했어요. 붙여넣기 전에 내용을 확인하세요.', manual: '자동 복사를 사용할 수 없어 내용을 선택했어요. Ctrl+C(맥은 Cmd+C)로 복사하세요.' }
-    : { copy: 'Copy', copied: 'Copied. Check the first line and content before pasting.', manual: 'Clipboard unavailable. The text is selected; press Ctrl+C (Cmd+C on Mac) to copy.' };
+    ? { copy: '복사', copied: '복사 완료', manual: '자동 복사를 사용할 수 없어 내용을 선택했어요. Ctrl+C(맥은 Cmd+C)로 복사하세요.' }
+    : { copy: 'Copy', copied: 'Copied', manual: 'Clipboard unavailable. The text is selected; press Ctrl+C (Cmd+C on Mac) to copy.' };
   // Remember only an explicit language choice; direct language URLs always win.
   document.querySelectorAll('[data-lang]').forEach(function (link) {
     link.addEventListener('click', function () {

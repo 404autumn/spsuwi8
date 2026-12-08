@@ -76,12 +76,12 @@
   </section>
 
   <section id="choose" aria-labelledby="choose-title">
-    <h2 id="choose-title">Choose your tools</h2>
+    <h2 id="choose-title">Development tools</h2>
     <div class="grid">
       <div class="card">
         <h3>AI chat: ChatGPT, Claude, Gemini</h3>
-        <p>Attach the planning TXT and work with AI on your plan and design.</p>
-        <p><a href="#plan">Plan in a chat →</a></p>
+        <p>Plan and design with AI, then continue development in a coding agent.</p>
+        <p><a href="#plan">Plan your idea →</a></p>
       </div>
       <div class="card">
         <h3>Coding agent: Codex app, Claude desktop Code tab</h3>
@@ -110,12 +110,12 @@
 
   <section id="plan" aria-labelledby="plan-title">
     <h2 id="plan-title">Plan your idea</h2>
-    <p class="intro">Start in the chat you already use: ChatGPT, Claude or Gemini. No spsuwi8 installation or coding knowledge is needed for planning.</p>
+    <p class="intro">Start with ChatGPT, Claude or Gemini.</p>
     <ol class="steps">
-      <li><h3>Download the latest planning file</h3><p>Start a new project with the latest published planning TXT, replacing any outdated planning file.</p><p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning.txt">Download planning TXT · 0.1.0-beta.6</a></p></li>
+      <li><h3>Download the planning file</h3><p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning.txt">Download planning TXT · 0.1.0-beta.6</a></p></li>
       <li><h3>Attach the planning file</h3><p>Attach the file and send the request below unchanged. Once the AI is ready, describe what you want to build. Your idea can still be taking shape.</p>
-        <div class="codebox"><pre class="short" id="en-plan">Use the attached spsuwi8 planning materials to help me plan a project. Follow the matching Getting started planning entry, Operating Model and complete applicable workflows. First identify the attached release and check actual access to the required sources. For a new project, check the newest published release including prereleases at https://github.com/404autumn/spsuwi8/releases if accessible. If the attachment is known to be older, guide me to replace it before settling the new design. If currentness cannot be checked, say so and use complete matching attachments without claiming they are latest. If a required source is inaccessible, name it and explain what is needed. Then invite me to describe my idea in my own words in the next message. Do not assume an idea before I provide it. Discuss and refine the idea with me, use relevant research and examples where needed, review the design with me, and recommend development transfer at the appropriate stage. Respond in my language. Plan in this chat only; do not claim project writes or Core execution.</pre><button hidden data-copy="en-plan">Copy planning request</button></div></li>
-      <li><h3>Refine your plan with AI</h3><p>Discuss features, who will use the project and how, and its design. Ask for relevant software, websites, services, design references or technical examples. Compare suggestions and request changes. Once you agree on a direction, write and review the design together.</p>
+        <div class="codebox"><pre class="short" id="en-plan">Use the attached spsuwi8 planning materials to help me plan a project. Follow the matching Getting started planning entry, Operating Model and complete applicable workflows. First identify the attached release and check actual access to the required sources. For a new project, check the newest published release including prereleases at https://github.com/404autumn/spsuwi8/releases if accessible. If the attachment is known to be older, guide me to replace it before settling the new design. If currentness cannot be checked, say so and use complete matching attachments without claiming they are latest. If a required source is inaccessible, name it and explain what is needed. Then invite me to describe my idea in my own words in the next message. Do not assume an idea before I provide it. Discuss and refine the idea with me, use relevant research and examples where needed, review the design with me, and recommend development transfer at the appropriate stage. Respond in my language. Plan in this chat only; do not claim project writes or Core execution.</pre><button hidden data-copy="en-plan">Copy</button></div></li>
+      <li><h3>Refine with AI</h3><p>Discuss features, who will use the project and how, and its design. Ask for relevant software, websites, services, design references or technical examples. Compare suggestions and request changes. Once you agree on a direction, write and review the design together.</p>
         <details class="planning-examples" id="planning-examples">
           <summary>Suggested requests for your first project<span class="meta">Tell the AI what matters to you while planning.</span></summary>
           <p class="note">These optional requests emphasize principles spsuwi8 already considers. Choose or adapt the ones that matter to your project.</p>
@@ -130,7 +130,7 @@
           <div class="prompt-selection" data-prompt-selection hidden><p class="note" data-prompt-count aria-live="polite"></p><div class="prompt-text prompt-combined" id="en-selected-requests" hidden></div><button type="button" hidden disabled data-copy="en-selected-requests">Copy selected requests</button></div>
         </details>
       </li>
-      <li><h3>Prepare to build</h3><p>After reviewing the design and deciding to build, ask the AI to create the planning files and prepare the first request for your coding agent. Save those materials, then follow <a href="#build">Start building</a> to hand them to Codex or Claude Code.</p></li>
+      <li><h3>Prepare to build (move to a coding agent)</h3><p>After reviewing the design and deciding to build, ask the AI to create the planning files and prepare the first request for your coding agent. Save those materials, then follow <a href="#build">Start building</a> to hand them to Codex or Claude Code.</p></li>
     </ol>
     <details>
       <summary>If the AI says it cannot read part of the file<span class="meta">Use the original-file bundle (ZIP)</span></summary>
@@ -143,27 +143,31 @@
     <p class="intro">Build a project you planned with AI, or start planning directly in a coding agent.</p>
 
     <div class="card accent" id="ai-help">
-      <h3><span class="stage-number">①</span> Let your AI install it</h3>
       <p>Open Codex or Claude Code on your computer and send the request below. If spsuwi8 is already installed and working, move on to the next step.</p>
       <div class="codebox"><pre class="short" id="en-install-request">https://github.com/404autumn/spsuwi8
 
-Install this for me.</pre><button hidden data-copy="en-install-request">Copy install request</button></div>
+Install this for me.</pre><button hidden data-copy="en-install-request">Copy</button></div>
       <p class="note">Review the AI’s explanation before approving installation or configuration changes. Follow its guidance if sign-in or an app restart is needed. <a href="../install.md">Installation guide for agents</a></p>
+      <p class="note">If you run into a problem, you can screenshot the coding agent’s response and ask AI for help. Hide sensitive information before sharing.</p>
     </div>
 
     <div id="start" class="install-stage">
-      <h3><span class="stage-number">②</span> Start developing your project</h3>
-      <p>Open your intended workspace, invoke spsuwi8 and confirm the live connection. See <a href="#first-use">how to check the connection</a> for details.</p>
+      <h3>Start developing your project</h3>
+      <p>Open your intended workspace and enter the invocation for your app in a new conversation. If the app shows a matching entry, select it. Then press Enter.</p>
+      <div class="codebox"><strong>Codex</strong> <code id="en-invoke-codex">$spsuwi8</code> <button type="button" hidden data-copy="en-invoke-codex">Copy<span class="sr-only"> Codex invocation</span></button></div>
+      <div class="codebox"><strong>Claude Code</strong> <code id="en-invoke-claude">/spsuwi8:spsuwi8</code> <button type="button" hidden data-copy="en-invoke-claude">Copy<span class="sr-only"> Claude Code invocation</span></button></div>
+      <p>On first use, follow <a href="#first-use">the connection check guide</a> to confirm the live connection.</p>
+      <p>After invoking spsuwi8, describe what you want to do as in an ordinary AI chat. You do not need to invoke it for every message while it is active in the same conversation. Invoke it again when starting a new conversation or if its guidance is no longer active.</p>
       <div class="grid">
         <div class="card">
           <h4>If you have finished planning (recommended)</h4>
           <p>Give your coding agent the materials and first request prepared during planning with AI.</p>
-          <p>Review the restored design, decisions and unfinished planning. Check the restoration report, then ask to continue.</p>
+          <p>The coding agent can check the files you provided and continue with the next task. Review its findings, then ask to continue.</p>
         </div>
         <div class="card">
           <h4>If you want to start directly</h4>
-          <p>Tell the coding agent what you want to make. You can plan and build in the same environment.</p>
-          <div class="codebox"><pre class="short" id="en-first">I want to make a simple household budget web app. Start by checking with me how I want to use it.</pre><button hidden data-copy="en-first">Copy example request</button></div>
+          <p>Describe what you want to make. You can plan and build in the same environment.</p>
+          <div class="codebox"><pre class="short" id="en-first">I want to make a simple household budget web app. Start by checking with me how I want to use it.</pre></div>
           <p class="note">If you already have a project in progress, open it and ask the coding agent to check its current state.</p>
         </div>
       </div>
@@ -523,12 +527,12 @@ codex plugin list --json</pre><button hidden data-copy="en-codex-add"></button><
     <details class="install-stage" id="first-use">
       <summary><h3>Check the app connection</h3></summary>
     <ol class="steps">
-      <li><h4>Quit and reopen the app</h4><p>Quit the app rather than just closing the window, then start it again. In Claude desktop, open the <strong>Code</strong> tab and use a session on your computer (local), not a cloud session.</p></li>
+      <li><h4>Quit and reopen the app</h4><p>Quit the app completely, then reopen it. On Windows, also check the system tray. In Claude desktop, select your computer (local) in the <strong>Code</strong> tab and start a new session.</p></li>
       <li><h4>Check plugin status</h4><p>Codex: the app's <strong>Plugins</strong> screen. Claude Code tab: <strong>+ → Plugins</strong> (or Manage plugins). You should see spsuwi8 once, enabled.</p></li>
-      <li><h4>Open your workspace</h4><p>Prepare a workspace for your projects. If you are unsure where to put it, ask your AI: "I'm new to development. Recommend a workspace folder for my computer and coding agent, and show me how to create and open it." For a first project, use an empty folder such as <code>ai-projects</code> in Documents. For an existing project, choose its actual folder. Open the selected folder in your app and start a new conversation. Do not use the <code>spsuwi8-0.1.0-beta.6</code> installation folder as your workspace.</p></li>
+      <li><h4>Open your workspace</h4><p>Prepare a workspace for your projects. If you are unsure where to put it or have not created a folder yet, ask your AI: "I'm new to development. Recommend a workspace folder for my computer and coding agent, and help me create and open it." For a first project, use an empty folder such as <code>ai-projects</code> in Documents. For an existing project, choose its actual folder. Open the selected folder in your app and start a new conversation. Do not use the <code>spsuwi8-0.1.0-beta.6</code> installation folder as your workspace.</p></li>
       <li><h4>Check the spsuwi8 connection</h4><p>In Codex type <code>$spsuwi8</code> in a new conversation; in Claude Code type <code>/spsuwi8:spsuwi8</code> in a new session. Then send:</p>
-        <div class="codebox"><pre class="short" id="en-ready">Without changing files, call the app’s connected source_doctor and report the plugin version, Release ID and source checks from its response. Identify the open folder from the app workspace.</pre><button hidden data-copy="en-ready">Copy check request</button></div>
-        <p>If you installed the version offered on this page, check that the tool response shows version <code>0.1.0-beta.6</code>, the Release ID from the <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">official release</a>, and <strong>21 verified sources</strong>. If the AI installed a newer official release or you reuse an existing verified installation, check the official release and source inventory for the supported version actually installed. Confirm that the open workspace is the intended folder. If anything differs or cannot be confirmed, stop before developing and see <a href="#help">Help</a>. Repeat checks are unnecessary while the evidence remains valid for the connection, release and workspace.</p></li>
+        <div class="codebox"><pre class="short" id="en-ready">Without changing files, call the app’s connected source_doctor and report the plugin version, Release ID and source checks from its response. Identify the open folder from the app workspace.</pre><button hidden data-copy="en-ready">Copy</button></div>
+        <p>Check the live connection, the installed version against its official release, the source checks, and the open workspace. <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">The release on this page</a> checks 21 originals. If anything is wrong or unclear, see <a href="#help">Help</a> before developing, or screenshot the coding agent’s response and ask AI for help. Hide sensitive information before sharing. Repeat checks are unnecessary while the earlier evidence remains valid.</p></li>
     </ol>
 
 <p class="note">Installation or invocation alone does not start development or grant permissions.</p>
@@ -541,7 +545,7 @@ codex plugin list --json</pre><button hidden data-copy="en-codex-add"></button><
       <li><h4>Project name and storage</h4><p>spsuwi8 suggests a project name and location (a new folder in your workspace) and explains the storage options:</p>
         <ul class="check"><li><strong>Ordinary folder</strong>: the simplest option, with file editing, building, testing and resuming supported.</li><li><strong>Local Git (recommended)</strong>: keeps a history of changes on your computer so you can go back. No account or internet needed.</li><li><strong>GitHub</strong>: an online repository for sharing with other devices or people. Its visibility is confirmed first.</li></ul>
         <p>Confirm the suggestion if it suits you. If the app allows it, spsuwi8 creates the folder; otherwise it guides you through the steps on your screen. Do not overwrite existing files without checking; make necessary edits only within the authorized project scope.</p></li>
-      <li><h4>When the app asks for permission</h4><p>Depending on its permission settings, the app may ask before editing files or running commands. spsuwi8 guides the AI to explain the purpose and impact of important actions. Allow only what matches the explanation. A denied action should be respected; look for an authorized alternative or stop. Choose broad options such as "always allow" only after understanding their scope.</p></li>
+      <li><h4>When the app asks for permission</h4><p>Depending on its permission settings, the app may ask before editing files or running commands. spsuwi8 guides the AI to explain the purpose and impact of important actions. Allow only what matches the explanation. A denied action should be respected; look for an authorized alternative or stop. Choose broad options such as "always allow" only after understanding their scope.</p><p class="note">If you run into a problem, you can screenshot the coding agent’s response and ask AI for help. Hide sensitive information before sharing.</p></li>
       <li><h4>Check the result</h4><p>spsuwi8 reports the changed files, what it checked and what remains. Open what was built yourself, or ask "How can I check this?". If something looks wrong, just say so.</p></li>
       </ol>
     </details>
