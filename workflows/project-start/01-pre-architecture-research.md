@@ -144,7 +144,7 @@ Distinguish Skills/Plugins actually available in the present environment, those 
 
 Do not generalize Reddit/community experience from one post or popularity votes. Check whether independently reported cases repeat and cross-compare with official material or real implementation. Apply Operating Model §7 to each material source claim: exact applicable document/page, provision or section where relevant, date/version, conditions and exceptions; a portal homepage or unsupported citation is not enough.
 
-### 5. Investigate delivery/execution surfaces, runtimes and user cost
+### 5. Investigate delivery/execution surfaces, runtimes and lifecycle costs
 
 Research suitable product delivery/execution surfaces and runtime models from **where the user actually encounters the problem and performs the action**.
 
@@ -177,7 +177,8 @@ For each relevant candidate, investigate:
 - Platform/store/provider lock-in and deprecation/policy risks.
 - Provider/runtime-specific capabilities and fallbacks where multiple permitted.
 - Necessary combinations of surfaces/runtimes.
-- Maintenance and operating costs.
+- Development and setup costs: required tools, AI development accounts/API usage, libraries, equipment and services; distinguish already-owned or included usage from additional expenditure.
+- One-time distribution/deployment and recurring operation/maintenance costs: domain/store fees, hosting/server/database/storage/traffic, external APIs and other necessary services. State whether a backend or hosted service is actually required, can run locally, or is optional, and why. Distinguish the developer/operator's costs from the product user's costs.
 - Which actual user operations incur cost.
 - Payer: user account/API/credits, product-run service, subscription entitlement or mixture.
 - Baseline usage without added payment and its limits.
@@ -186,13 +187,13 @@ For each relevant candidate, investigate:
 
 Do **not** force a "free baseline + optional paid expansion" design. Compare its merits and functional complexity/provider dependencies where supported by evidence, including use of local/deterministic or user-owned entitlement paths.
 
-Current prices, subscription allowances, credits and entitlement rules are mutable: check primary official sources. A subscription being marketed does not imply an independent third-party product can consume it.
+Current prices, subscription allowances, credits and entitlement rules are mutable: check primary official sources. State the applicable currency, billing period, payer, workload assumptions, included limits and material uncertainty for any estimate. If no incremental cost is expected, explain the evidence and conditions; do not imply that free tools or a free tier guarantee cost-free development or operation. Identify unverified prices or unknown usage rather than inventing numbers. A subscription being marketed does not imply an independent third-party product can consume it.
 
 A user-owned subscription login is a candidate only when the provider **officially supports** its third-party product use. If not supported/unclear, separately consider permitted user API keys, cloud credentials or product-managed accounts.
 
 Separate a requirement such as "use on mobile" from a delivery decision (PWA/native) and a distinct framework/library/runtime/provider choice.
 
-Do not settle primary/supporting surfaces, execution engine, provider/runtime selection owner or cost model in PS01. Return alternatives, trade-offs, evidenced recommendation and any genuine user decision for Architecture authoring.
+Do not settle primary/supporting surfaces, execution engine, provider/runtime selection owner or cost model in PS01. Return alternatives, trade-offs, evidenced recommendation and the lifecycle-cost/dependency evidence needed for PS02's required user consultation, including where a single option is justified. Preserve prior actual user choices and any unresolved budget or cost constraints; research conclusions are not user consent.
 
 ### 6. Development and validation infrastructure research
 
@@ -283,7 +284,7 @@ At the close of the applicable research, before PS02 Architecture authoring, exp
 - The problem, intended outcome, users, stakeholders and the value the product offers each relevant role.
 - The representative user journey and intended access/usage context or surface needs.
 - The initial main functions and exclusions.
-- Material cost, data/privacy and other user-facing constraints.
+- Material development, deployment and operating cost constraints, including whether a required server or external service changes feasibility or affordability, and material data/privacy and other user-facing constraints.
 - Any changed assumption, material contradiction or recommended adjustment revealed by research.
 
 Make the research-informed concept inspectable: walk through a representative task from each relevant role, sketch the flow or screen sequence, compare alternative service structures, or use another representation suited to this product. Show what happens, who acts and what is outside scope. Explain consequential assumptions and interpretations so the user can correct the product or say the plan is sufficiently concrete. A correction changes the relevant scenario or representation: revise it and show the result. Reuse prior confirmation where the meaning is unchanged. Record the resulting product direction, material decisions and evidence in the existing PS01 report (§§8–10 below). Choose only representations that help; images, a UI implementation and a Blueprint are optional.
@@ -297,7 +298,7 @@ Stop research once all applicable conditions close:
 - Enough evidence to decide each material requirement.
 - Official or primary support for major recommendations.
 - Actual implementation/operation and significant failures investigated.
-- Realistic product surface, execution runtime and cost choices narrowed where appropriate, with Architecture-resolvable trade-offs.
+- Realistic product surface, execution runtime, principal development-stack and lifecycle-cost choices narrowed with evidence, alternatives (or evidence that only one is suitable), recommendation and constraints sufficient for PS02's user consultation.
 - Reference evidence is qualified to the **actual** scope used; applicable Full Teardown follows its staged acceptance, and a claimed BASE has the required complete Stage 3 and verified source reuse boundary.
 - If BASE selected, exact materially reusable source identity and reuse boundary established.
 - Where §2.2 applies, each material source item has a disposition, without unexplained loss of capability/authority/chain/failure/human-decision meaning.
@@ -387,7 +388,7 @@ Per material candidate record:
 - Recommended approach.
 - Recommended primary product surface/execution runtime and any supporting surface.
 - Recommended provider/runtime selection ownership, if applicable.
-- Recommended user cost model and operations incurring costs.
+- Recommended cost model, development/setup/deployment/operating commitments and product-user operations incurring costs, with payer, evidence, assumptions and uncertainties.
 - Why it advances the final goal.
 - Minimum necessary components.
 - Excluded/deferred components.
@@ -418,7 +419,7 @@ Make these recoverable for Project Start 02:
 - Delivery/execution surface candidates and trade-offs.
 - Execution runtime/engine, auth/entitlement/provider boundaries.
 - Provider/runtime selection ownership and credential/data boundaries where applicable.
-- User runtime costs: free baseline, cost-generating operations, payer, included entitlements, quota exhaustion and paid alternatives.
+- Lifecycle costs and dependencies for each material direction: development/setup, deployment, ongoing operation/maintenance and user execution; payer, free/included baseline or absence, cost-generating operations, quota exhaustion, paid alternatives, estimates/assumptions and unknowns; actual cost constraints and any still-unconfirmed decisions.
 - Applicability/nonapplicability and reasons for using the LLM-centered deterministic-execution pattern, including material design trade-offs where relevant.
 - Each reference candidate's qualification and REFERENCE/BASE/NO_USE.
 - Selected BASE's reconstructed Architecture, exact source repository/tag/commit, reusable scope and SOURCE_CODE_REUSE_BOUNDARY.
@@ -443,7 +444,7 @@ The report MUST:
 - Reflect recent evidence and actual implementation status.
 - Include material counterexamples and failure reports.
 - Connect recommended direction to the final user goal.
-- Present viable product surfaces, runtimes and costs with trade-offs sufficient for Architecture decision.
+- Present viable product surfaces, runtimes, principal development-stack alternatives and lifecycle costs with trade-offs sufficient for PS02's required user consultation and Architecture decision (or justify a single viable option).
 - Fully qualify any reference candidates and record REFERENCE/BASE/NO_USE as Architecture input.
 - For BASE, establish actual reusable code/source identity and reuse boundaries **in addition to** reconstructed Architecture.
 - Provide clear Architecture-authoring inputs, including the confirmed research-informed product direction and material decisions; if it remains unconfirmed, preserve the partial/complete research and report the stop without PS02 admission.

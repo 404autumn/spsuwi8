@@ -545,10 +545,19 @@ if (process.argv[2] === '--export-candidate') {
   await writeFile(join(snapshot, 'package.json'), JSON.stringify({ ...packageInfo, license: 'MIT', scripts }, null, 2) + '\n');
   await writeFile(join(snapshot, 'package-lock.json'), JSON.stringify(lock, null, 2) + '\n');
 
+  const releaseFields = {
+    VERSION: packageVersion, RELEASE: releasePage, DOCS: releaseDocs,
+    DOWNLOAD: 'https://github.com/404autumn/spsuwi8/releases/download/v' + packageVersion,
+  };
+  const renderReleaseText = template => template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
+    if (!Object.hasOwn(releaseFields, key)) throw new Error('Unknown public release field: ' + key);
+    return releaseFields[key];
+  });
+  const publicReadme = renderReleaseText(await readFile(join(root, 'packaging/public/README.md'), 'utf8'));
   for (const directory of [snapshot, planning]) {
     await copyLegalFiles(directory);
     await copyBrandAsset(directory);
-    await copyFile(join(root, 'packaging/public/README.md'), join(directory, 'README.md'));
+    await writeFile(join(directory, 'README.md'), publicReadme);
     await copyFile(join(bundleRoot, 'manifest.json'), join(directory, 'release-manifest.json'));
     for (const { path } of entries) {
       await mkdir(dirname(join(directory, path)), { recursive: true });
@@ -585,13 +594,12 @@ if (process.argv[2] === '--export-candidate') {
   const [codexRegister, codexCli] = commandBlocks('### Codex — App and CLI', '## 4. Confirm actual readiness and first use', 2);
   // One guide-owned source for the integrated desktop install, for every page language.
   const [quickWindows, quickUnix] = commandBlocks('## Quick install for Codex App or Claude Desktop Code', '## 1. Choose the matching release', 2);
-  const installRequest = /^> (Help me install spsuwi8 [^\r\n]*)$/m.exec(installation)?.[1];
-  if (!installRequest) throw new Error('Missing common AI installation request');
+  // The short request discovers the public agent entry; detailed commands remain guide-owned.
+  const installRequest = 'https://github.com/404autumn/spsuwi8\n\nInstall this for me.';
   const prompt = /^> (Use the attached spsuwi8 planning materials[^\r\n]*)$/m.exec(gettingStarted)?.[1];
   if (!prompt) throw new Error('Missing common public planning request');
   const values = {
-    VERSION: packageVersion, RELEASE: releasePage, DOCS: releaseDocs,
-    DOWNLOAD: 'https://github.com/404autumn/spsuwi8/releases/download/v' + packageVersion,
+    ...releaseFields,
     PLAN_PROMPT: prompt, WINDOWS_HASH: windowsHash, UNIX_HASH: unixHash,
     WINDOWS_EXTRACT: windowsExtract, UNIX_EXTRACT: unixExtract,
     DOCTOR: doctor, CLAUDE: claude, CODEX_REGISTER: codexRegister,
@@ -608,25 +616,34 @@ if (process.argv[2] === '--export-candidate') {
     CLAUDE_CLI_INSTALL_WIN: 'irm https://claude.ai/install.ps1 | iex',
     CLAUDE_CLI_INSTALL_UNIX: 'curl -fsSL https://claude.ai/install.sh | bash',
   };
-  // Korean is the default page and English its equal; both render the same
-  // release values, so they must use exactly the same fields.
+  // Korean display translations of the guide-owned natural-language requests.
+  // Keep their meaning aligned with the canonical English requests; shell commands stay identical.
+  const koreanRequests = {
+    PLAN_PROMPT: "첨부한 spsuwi8 기획 자료를 사용해 프로젝트를 함께 기획해 줘. 해당 릴리스의 Getting started 기획 안내, Operating Model, 현재 작업에 적용되는 워크플로 전체를 따라 줘. 먼저 첨부 자료의 릴리스와 필요한 원문에 실제로 접근할 수 있는지 확인해 줘. 새 프로젝트라면 https://github.com/404autumn/spsuwi8/releases 에 접근할 수 있을 때 프리릴리스를 포함한 최신 공개판을 확인해 줘. 첨부 자료가 이전 버전임을 확인했다면 새 설계를 확정하기 전에 최신 자료로 교체하도록 안내해 줘. 최신성을 확인할 수 없다면 그 사실을 알리고 최신판이라고 주장하지 않으면서 같은 릴리스의 완전한 첨부 자료로 진행해 줘. 접근할 수 없는 필수 원문이 있다면 어떤 문서인지, 무엇이 필요한지 알려 줘. 이어서 내가 다음 메시지에서 내 말로 아이디어를 설명하도록 요청해 줘. 내가 아이디어를 말하기 전에는 임의로 가정하지 마. 나와 논의하며 아이디어를 구체화하고, 필요하면 관련 조사와 사례를 활용해 설계를 함께 검토한 뒤 적절한 단계에서 개발 환경으로 옮기는 것을 추천해 줘. 내 언어로 답해 줘. 이 채팅에서는 기획만 진행하고 프로젝트 파일에 저장하거나 Core를 실행했다고 주장하지 마.",
+    INSTALL_REQUEST: 'https://github.com/404autumn/spsuwi8\n\n이거 설치해 줘.',
+  };
+  // Both pages use the same release fields; only these human requests are localized.
   const pages = [['index.html', 'docs/index.html'], ['en/index.html', 'docs/en/index.html']];
   const fieldSets = [];
   for (const [source, target] of pages) {
     const template = await readFile(join(root, 'packaging/public/site', source), 'utf8');
     fieldSets.push([...new Set([...template.matchAll(/@@([A-Z_]+)@@/g)].map(m => m[1]))].sort().join(','));
+    const pageValues = source === 'index.html' ? { ...values, ...koreanRequests } : values;
     const page = template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
-      if (!Object.hasOwn(values, key)) throw new Error('Unknown public page field: ' + key);
-      return values[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      if (!Object.hasOwn(pageValues, key)) throw new Error('Unknown public page field: ' + key);
+      return pageValues[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     });
     await mkdir(dirname(join(snapshot, target)), { recursive: true });
     await writeFile(join(snapshot, target), page);
   }
   if (fieldSets[0] !== fieldSets[1]) throw new Error('Public pages use different release fields');
+  // The public pre-install entry is a derived, plain Markdown route to the matching guide.
+  const installEntry = await readFile(join(root, 'packaging/public/site/install.md'), 'utf8');
+  await writeFile(join(snapshot, 'docs/install.md'), renderReleaseText(installEntry));
   await writeFile(join(snapshot, 'docs/.nojekyll'), '');
   await copyBrandAsset(join(snapshot, 'docs'));
-  for (const name of ['site.css', 'site.js']) {
+  for (const name of ['site.css', 'site.js', 'share-ko.png', 'share-en.png']) {
     await copyFile(join(root, 'packaging/public/site/assets', name), join(snapshot, 'docs/assets', name));
   }
 }

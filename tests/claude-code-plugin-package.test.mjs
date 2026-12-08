@@ -47,7 +47,7 @@ test('derived Claude Code manifest carries one version and one real native Skill
   assert.match(skill, /^---\nname: spsuwi8\n/);
   assert.match(skill, /runtime\/source-bundle\/sources\/OPERATING_MODEL\.md/);
   assert.match(skill, /entire.*workflow/i);
-  assert.match(skill, /\*\*no Core\/Host permission context\*\*/);
+  assert.match(skill, /no Core\/Host permission context/i);
   assert.match(skill, /Within an invoked Core Mission, authorized Claude Code-native file, Git and test tools can satisfy/);
   assert.match(skill, /No special checkpoint is required for unrelated authorized native work/);
   assert.match(skill, /verified scope \(read-only or authorized native effects\)/);
@@ -103,15 +103,15 @@ test('preview Plugin registers only a self-contained on-demand diagnostic MCP, n
       assert.ok((await stat(join(plugin, 'runtime/node_modules', module, 'package.json'))).isFile());
     }
     assert.equal((await stat(join(plugin, 'runtime/mcp.mjs'))).isFile(), true);
-    assert.match(skill, /automatically registered diagnostic MCP server and one optional \*\*native Local Git checkpoint route\*\*/);
+    assert.match(skill, /registers (?:its |the )?local diagnostic MCP server/i);
+    assert.match(skill, /optional (?:protected |native )?Local Git checkpoint/i);
     // Ordinary work is native by default; the protected checkpoint is explicit opt-in.
-    assert.ok(skill.indexOf('**Ordinary development (default).**') > 0 &&
-      skill.indexOf('**Ordinary development (default).**') <
-        skill.indexOf('**Optional protected Local Git checkpoint'));
+    assert.ok(skill.indexOf('Ordinary development (default)') > 0 &&
+      skill.indexOf('Ordinary development (default)') <
+        skill.indexOf('Optional protected Local Git checkpoint'));
     assert.match(skill, /do not route ordinary file changes or Git commits through the checkpoint route/);
     assert.match(skill, /Call `local_git_checkpoint_observe` only when the command failed, was refused or its outcome is uncertain/);
     assert.match(skill, /Admission is \*\*not\*\* permission: Claude Code's own allow\/deny\/prompt then decides/);
-    assert.match(skill, /\*\*no Core\/Host permission context\*\*/);
     // The thin Skill routes an explicit Core Mission through Core's own
     // invocation/return tools without granting permission.
     assert.match(skill, /`core_mission_invoke`[\s\S]*`core_mission_return`[\s\S]*follow `continuation` exactly/);

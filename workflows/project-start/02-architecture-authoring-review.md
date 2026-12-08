@@ -24,7 +24,7 @@ Use:
 - Every reference candidate's final `REFERENCE / BASE / NO_USE` qualification and supporting evidence.
 - Completed Stage 3 with `CROSS_SYSTEM_SYNTHESIS_READY: YES` for a selected BASE, or for a REFERENCE whose claimed product-wide coverage actually depends on Full Teardown. Otherwise supply scope-bounded reference evidence.
 - If BASE selected: exact source repository/tag/commit/identity and `SOURCE_CODE_REUSE_BOUNDARY`.
-- PS01's product delivery, execution runtime, provider/runtime selection-owner and user-cost alternatives, evidence and trade-offs.
+- PS01's product delivery, execution runtime, provider/runtime selection-owner, principal development-stack alternatives and lifecycle-cost/dependency evidence, trade-offs, and existing user choices.
 - Existing project authoritative design documents.
 - Already-confirmed user decisions.
 - Existing Architecture draft, if any.
@@ -61,7 +61,7 @@ Verify:
 - Sufficient inputs to author Architecture.
 - The purpose, roles, core scope and representative journeys confirmed in PS01 match the user's goal and the available research; recover the selected project and actual PS01 report location/identity for bound work, or actual accessible portable PS01 evidence for expressly unbound planning, under Operating Model §§2.4, 6. Retain confirmed decisions; distinguish an actual missing PS02 prerequisite from a choice needed only for a later effect.
 - PS01 identified fixed/open usage/distribution, target environments, material data/regulation, scale and quality dimensions to the level needed for Architecture.
-- Delivery/runtime/provider-selection/cost candidates, trade-offs and recommendation are sufficient for decision.
+- Delivery/runtime/provider-selection, principal stack and lifecycle-cost/dependency candidates, trade-offs and recommendation are sufficient for the required user consultation below.
 - Any PS01 synthesis-preservation map has dispositions for material items, recoverable obligations and required downstream evidence pointers.
 - PS02-required evidence is accessible at current identity and its applicability clear.
 - Every reference candidate has a final REFERENCE/BASE/NO_USE qualification.
@@ -70,13 +70,13 @@ Verify:
 - Any evidence gaps or conflicting major decisions.
 - Existing authoritative document references that will require synchronization.
 
-If the current PS01 product direction is not confirmed, differs materially from the user's actual intent, or lacks recoverable confirmation evidence, resolve that exact gap under PS01's product-direction reconciliation. Reuse still-valid original research and explicit unchanged user decisions, including in an older report or transferred input; do not repeat research or create a new approval merely to match a report format. If a materially changed direction remains unconfirmed or requires additional PS01 evidence, stop before authoring and return the exact prerequisite. Technical choices legitimately due within PS02 are not missing product approval.
+If the current PS01 product direction is not confirmed, differs materially from the user's actual intent, or lacks recoverable confirmation evidence, resolve that exact gap under PS01's product-direction reconciliation. Reuse still-valid original research and explicit unchanged user decisions, including in an older report or transferred input; do not repeat research or create a new approval merely to match a report format. If a materially changed direction remains unconfirmed or requires additional PS01 evidence, stop before authoring and return the exact prerequisite. Technical choices legitimately due within PS02 are not missing product approval; reconcile them under Conditions requiring a user decision before adopting the technical direction.
 
 If PS01 required synthesis reconciliation but material disposition is unresolved, or a required PS02 input artifact cannot be read sufficiently to verify Architecture coverage, **stop** and return the exact PS01 input gap; do not conceal it through PS02 authoring.
 
 If a proposed BASE lacks qualified Stage 3/reusable code evidence, do not adopt it into Architecture; return only the missing prerequisite. For a REFERENCE, exclude unsupported product-wide claims and use relevant verified mechanisms within their explicit coverage. No BASE is a valid choice.
 
-Ask the user only when missing information materially changes the result. Otherwise continue with explicit assumptions or legitimate deferral.
+For input gaps, ask the user only when missing information materially changes the result; otherwise continue with explicit assumptions or legitimate deferral. This does not waive the required principal technical-direction consultation below.
 
 ### 1.1 Reconcile upstream meaning into Architecture — only if applicable
 
@@ -106,7 +106,7 @@ Use the applicable `templates/architecture.md` starting structure, organizing it
 - Mission/scope/non-scope.
 - Build Foundation: greenfield, REFERENCE evidence, selected BASE codebase.
 - Product delivery/execution surface, runtime, provider/runtime selection and user access.
-- User execution cost model and charge boundaries.
+- Development, deployment, operating and product-user cost model and charge boundaries.
 - System boundaries and major components/responsibilities.
 - Data/state/control flow.
 - Interfaces and contracts.
@@ -116,7 +116,7 @@ Use the applicable `templates/architecture.md` starting structure, organizing it
 - Implementation sequence and Work Units.
 - User-facing Architecture maps and, when needed, structure of an optional derived Blueprint.
 
-Present the overall plan, then continue without extra approval unless a genuine user decision is necessary.
+Present the overall plan. Before authoring settled Architecture contracts, complete the principal technical-direction consultation under Conditions requiring a user decision. Continue without additional approval for unchanged confirmed decisions and other evidence-settled details; preparatory analysis or clearly provisional options may be developed without treating them as approved design.
 
 ### 3. Incremental authoring and cumulative review
 
@@ -129,7 +129,7 @@ For each domain:
 5. Correct conflicts, omissions, duplication and needless complexity.
 6. Advance only after review is satisfied.
 
-Prefer correcting the root existing contract/owner/structure to adding an exception. Show the user how the proposed design handles a representative journey: who starts it, the actions and results they experience, and what the product leaves outside scope. If design changes the agreed purpose, main users, core scope or journey, show the difference and reconfirm that meaning before finalizing review. Carry unchanged PS01 decisions forward.
+Prefer correcting the root existing contract/owner/structure to adding an exception. Show the user how the proposed design handles a representative journey: who starts it, the actions and results they experience, and what the product leaves outside scope. If design changes the agreed purpose, main users, core scope, journey or confirmed principal technical direction/cost commitments, show the difference and reconcile the affected choice under Conditions requiring a user decision before adopting the changed contract or finalizing review. Carry unchanged PS01 and PS02 decisions forward.
 
 Only after **final Architecture review** passes, derive Blueprint **from that exact final content**. If authoring Blueprint reveals needed contract meaning, change/review Architecture first and regenerate Blueprint; do not add normative decisions in Blueprint.
 
@@ -228,7 +228,7 @@ Do not assume a third-party distributed product can consume a personal subscript
 
 Use of Codex/Claude as **development tooling** does not select it as product runtime. Conversely, a real selected runtime dependency belongs explicitly in Architecture.
 
-Define product user execution cost where it affects behavior:
+Establish the developer/operator's material development, setup, distribution, deployment and ongoing operation/maintenance cost responsibilities and required infrastructure using PS01 evidence and the confirmed direction. Define product user execution cost where it affects behavior:
 
 - Cost-incurring operations.
 - Payer: user account/API/credits, product service, existing subscription allowance or combination.
@@ -241,9 +241,9 @@ Choose "free baseline + optional paid expansion" **only where** goal and evidenc
 
 Keep volatile price numbers, plan titles and quota values in their actual up-to-date provider owner unless proven necessary as stable Architecture invariants. Put stable responsibility, cost mechanism and fallback in Architecture.
 
-Separate user requirements, delivery surfaces, execution runtimes and specific frameworks/libraries/providers. Select and recommend the programming language, framework, runtime and other material development stack choices using PS01's evidence, current official support/compatibility and project constraints. Retain an adequate existing stack unless a change is justified. Resolve evidence-settled choices autonomously; ask only when a consequential scope, preference, cost, security or other genuine human decision remains. Record chosen stack and rationale in the PS02 report; Architecture owns only stable constraints and decisions that materially bind its design, while exact replaceable package/tool versions belong to their actual manifests/config owners. Do not mandate a language simply because it is trendy or force a second comparison when evidence already resolves the choice.
+Separate user requirements, delivery surfaces, execution runtimes and specific frameworks/libraries/providers. Select and recommend the programming language, framework, runtime and other material development stack choices using PS01's evidence, current official support/compatibility and project constraints. Retain an adequate existing stack unless a change is justified. Apply Conditions requiring a user decision to the principal stack and other material technical direction, even if evidence favors one candidate. Resolve interchangeable implementation details within the confirmed direction autonomously. Record chosen stack, decision evidence and rationale in the PS02 report; Architecture owns only stable constraints and decisions that materially bind its design, while exact replaceable package/tool versions belong to their actual manifests/config owners. Do not mandate a language simply because it is trendy or force a second comparison when evidence already resolves the choice.
 
-After authorizing surface/runtime/selection/cost choices, do not silently replace them for implementation convenience; use the Architecture change boundary.
+After confirming principal stack/surface/runtime/selection/cost choices, do not silently replace them for implementation convenience; reconcile material changes under the user-decision contract below and, after authoritative adoption, the Architecture change boundary.
 
 ### Architecture navigation and optional Project Blueprint
 
@@ -445,7 +445,7 @@ Define only what this project actually needs:
 - Execution engine/runtime and local/browser/cloud/agent/provider boundaries.
 - Selection ownership and credential/data boundary where applicable.
 - Authentication, entitlement and account owner.
-- Runtime user cost: chargeable actions, payer, free/included baseline, quota exhaustion and optional paid extension/fallback.
+- Stable development/deployment/operating cost and infrastructure constraints, responsibilities and runtime user cost: chargeable actions, payer, free/included baseline, quota exhaustion and optional paid extension/fallback.
 - User/system/external dependency boundaries.
 - Authorization, deployment and data responsibility imposed by surfaces/runtimes.
 - Major components and owners.
@@ -465,9 +465,16 @@ Do not fill in irrelevant categories for formality.
 
 ## Conditions requiring a user decision
 
-Before stopping with `USER DECISION REQUIRED`, determine whether current authority, already known PS01 evidence and applicable project-local existing evidence objectively resolve the choice. Missing **unread** relevant evidence is not itself human preference.
+For a new or materially reopened project design, before adopting a principal technical direction, the model MUST complete the following consultation in the user's language, using PS01 evidence. Reuse actual earlier informed choices where their meaning and cost/dependency assumptions remain unchanged; consult only the missing or changed scope. The model MUST:
 
-Stop and ask the user only where:
+- Present the proposed programming language and major technology stack (for executable software), delivery surface, execution/runtime and deployment model, necessary backend/hosted or local services and material external dependencies. Explain practical differences for use, installation, maintenance, data/security and cost. Show materially suitable alternatives, their trade-offs and an evidence-backed recommendation; if only one is suitable, explain why without inventing alternatives.
+- Explain material development/setup, one-time distribution/deployment, recurring operation/maintenance and product-user execution costs separately, including payer, existing/included versus additional expense, mandatory versus optional services, estimated ranges or conditions with source-backed assumptions and unresolved cost uncertainties. Explicitly state whether a separate server, database, paid API or always-on process is needed or can be avoided; identify inapplicable categories rather than imply zero cost. Use PS01's cost-evidence rules and §4 for any material updated evidence. Do not promise that a free tier or existing subscription covers unsupported use.
+- Obtain the user's actual selection or explicit informed delegation within the explained direction and cost/dependency bounds. The answer may cover several choices together and may reuse a still-valid prior decision. A general request to plan, proceed, create Architecture or use the best technology, silence, the model's recommendation or a written report alone is not evidence of informed choice/delegation. A single evidence-preferred option still requires the user's understanding and choice/delegation of its material implications. Delegation to select design does not authorize actual purchases, credentials or later unrelated effects.
+- If material direction, cost/dependency assumptions or user choice remain unresolved, MUST stop affected settled authoring and return the exact decision or evidence needed; preserve available work as provisional and do not mark PS02 reviewed/complete or ready for normal transfer/adoption. Resume the affected scope after reconciliation. If the design subsequently changes a confirmed material choice or introduces a new cost or required service outside those bounds, explain the change and obtain the affected decision before proceeding. Do not require approval of interchangeable implementation details, or repeat valid earlier decisions.
+
+Before stopping with `USER DECISION REQUIRED` for other choices, determine whether current authority, already known PS01 evidence and applicable project-local existing evidence objectively resolve the choice. Missing **unread** relevant evidence is not itself human preference; evidence can establish the technical recommendation but cannot waive the required consultation above.
+
+Beyond that consultation, stop and ask the user only where:
 
 - Alternatives materially change core behavior or scope.
 - Surface/runtime choice materially changes usage, cost, security, authority, data processing or deployment dependency.
@@ -479,7 +486,7 @@ Stop and ask the user only where:
 - User-specific operating preference/priority is indispensable.
 - Decision is effectively irreversible.
 
-Present the decision, concrete alternatives, impact of each, evidence-based recommendation and consequence of deferral. Keep the option meaning identical in the report and conversation; resolve the user's semantic choice rather than an isolated A/B label. Offer a second opinion under Operating Model §7 when materially useful, without making it a mandatory gate; the final genuine user choice stays with the user. Resolve all other evidence-settled details directly and proceed.
+Present the decision, concrete alternatives, impact of each, evidence-based recommendation and consequence of deferral. Keep the option meaning identical in the report and conversation; resolve the user's semantic choice rather than an isolated A/B label. Offer a second opinion under Operating Model §7 when materially useful, without making it a mandatory gate; the final genuine user choice stays with the user. Resolve all other evidence-settled details directly and proceed within the confirmed technical direction.
 
 ## Final deliverables
 
@@ -497,7 +504,7 @@ Present or link the relevant product surface, representative workflow, owner/sta
 
 For material decisions record: decision, rationale, supporting evidence, alternatives considered, reasons rejected and revisit conditions. Include how the design delivers the confirmed user experience and the disposition of any material departure from PS01.
 
-Especially record materially decisive BASE/REFERENCE, foundation, product surface/runtime, selection ownership and cost choices, but do not copy full teardown or volatile pricing tables into Architecture. Do not log every trivial choice.
+Especially record materially decisive BASE/REFERENCE, foundation, principal stack, product surface/runtime, selection ownership and lifecycle-cost choices, including the alternatives and costs explained, actual user response or bounded delegation, its scope and any unresolved assumptions. Use the existing PS02 report and evidence pointers; do not copy full teardown or volatile pricing tables into Architecture, create a separate decision ledger, or log every trivial choice.
 
 ### 4. Unresolved/user decisions
 
@@ -525,7 +532,7 @@ Before final delivery, inspect the **Architecture and any actually produced/requ
 - **User outcome and scope:** the representative journey delivers the confirmed PS01 product direction and user goal; material changes are reconciled with the user. Connect major decisions to their actual evidence; distinguish facts, inference, proposals and unknowns.
 - **Inputs and foundation:** apply Inputs, Review inputs and Build Foundation — the new-Architecture starter is used without irrelevant sections; REFERENCE claims remain evidence-bounded, not an unapproved code foundation; each BASE has required Stage 3 `CROSS_SYSTEM_SYNTHESIS_READY: YES`, exact reusable source identity and `SOURCE_CODE_REUSE_BOUNDARY`. Ground KEEP/REMOVE/REPLACE/ADD in present needs; upstream products and repositories remain evidence rather than competing authority.
 - **Upstream coverage:** where §1.1 applies, every material item has its applicable Architecture owner or explicit disposition; required source evidence was read and material owner, authority, dependency/chain, failure/recovery and human-decision meaning is retained. Keep supporting detail with its evidence owner rather than auto-retaining old implementation.
-- **Delivery and cost:** apply Product delivery, execution and cost model — distinct primary/supporting surface, execution runtime, provider/selection owner, actual credential/data/authentication/entitlement/capability/failure boundaries and dependencies. Identify charged operations, payer, free baseline or absence, post-quota behavior and applicable paid extension/fallback. Separate stable contract from replaceable frameworks/libraries/providers and volatile pricing/plan values.
+- **Technical direction, delivery and cost:** apply Product delivery, execution and cost model and Conditions requiring a user decision — distinct primary/supporting surface, runtime, provider/selection owner, actual credential/data/authentication/entitlement/capability/failure boundaries and dependencies. Verify the lifecycle-cost/dependency evidence and the actual informed user choice/delegation for each applicable principal direction, including any materially changed choice, against the design and PS02 report. Identify charged operations, payer, free baseline or absence, post-quota behavior and applicable paid extension/fallback. Separate stable contract from replaceable frameworks/libraries/providers and volatile pricing/plan values. If required decision evidence is absent or the design exceeds confirmed bounds, final inspection MUST NOT pass; return the missing choice/evidence, not a completed reviewed Architecture.
 - **Design quality:** apply Minimum sufficient design through Minimize document content — unambiguous responsibility/data ownership, necessary implementation/verification contracts, no contradictions/duplicates/circular dependencies; separate user-facing and internal meaning. Justify safeguards and each new/promoted concept by real need, not speculative convenience; prefer deletion/consolidation/reuse over compensating rules, unnecessary documents or gratuitous complexity.
 - **Continuity and authority:** where the common Operating Model applies, preserve the separate stable contract, actual evidence, issue, Handoff and Memory owners. Keep their procedural details in existing workflows, without parallel live-state owners. The opening contract preserves behavior, authority, security and acceptance while allowing better implementations without compulsory unnecessary phases.
 - **Validation and sequence:** for executable software, the opening contract identifies early repeatable validation and applicable CI; the owning validation section states actual triggers, candidate identity, checks and acceptance, or justified CI absence. After verified authoritative adoption, the active Architecture supports selection of the first required implementation dependency.
@@ -535,7 +542,7 @@ If review finds a problem, correct the **owning Architecture contract**, reinspe
 
 ## Completion and authoritative-materialization boundary
 
-Final inspection passing means the **Architecture and applicable derived view contents were reviewed**, **not** that repository write or authoritative adoption occurred.
+Final inspection passing means the **Architecture and applicable derived view contents were reviewed**, including the required user-decision evidence, **not** that repository write or authoritative adoption occurred. An incomplete consultation permits only the existing truthful partial/early-transfer path, not reviewed-Architecture adoption or normal completion.
 
 For the Architecture §2.2 general-chat planning profile, follow Operating Model §8.3: recommend transfer after review and explain the next development step. On request or assent, the caller uses Handoff's existing receiving-environment selection and complete portable-output contract. Without assent, return the reviewed planning result and stop at the recommendation. This profile does not fabricate a target, invoke Core or perform authoritative update; the following target/materialization clauses govern receiving or already bound execution. Direct bound coding-agent start continues under those clauses without preliminary Handoff.
 

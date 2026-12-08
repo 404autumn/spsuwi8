@@ -92,7 +92,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #what .feature-note{margin:24px 0 0}
 .install-stage{margin:20px 0;padding:20px 24px}
 .install-stage>summary{min-height:44px;padding-block:8px}
-.install-stage>summary h3{display:inline;margin:0}
+summary>h3{display:inline;margin:0}
 .stage-number{display:inline-block;font-size:.95rem;margin-inline-end:6px;color:var(--primary-dark)}
 .install-stage[open]>summary{border-bottom:1px solid var(--line);padding-bottom:16px}
 .guide-detail{background:transparent}

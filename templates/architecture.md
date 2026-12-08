@@ -255,11 +255,11 @@ Use only when runtime/deployment constraints materially affect the Architecture.
 
 ### 10.1 Runtime boundary
 
-[Supported runtime environments and architectural assumptions. Do not duplicate the user-facing delivery surface contract from §2.6. Record the selected programming language and material stack constraints when architecturally binding, with a reference to PS02's evidence/decision rationale. Keep replaceable library/tool versions in the actual manifests/config owners; do not freeze an entire dependency list.]
+[Supported runtime environments and architectural assumptions. Do not duplicate the user-facing delivery surface contract from §2.6. Record the principal programming language and major stack constraints when architecturally binding, consistently with the informed technical direction under PS02. Reference the existing PS02 decision evidence and rationale; do not claim an unconfirmed choice as settled. Keep replaceable library/tool versions in the actual manifests/config owners; do not freeze an entire dependency list.]
 
 ### 10.2 Deployment model
 
-[Stable deployment topology or lifecycle constraints.]
+[Stable deployment topology and required local/hosted services, ownership and lifecycle constraints; material confirmed development/deployment/operating cost boundaries, including payer and required versus optional services where they bind design. Refer to PS02 for cost estimates, assumptions and decisions; keep volatile prices and exact versions with their actual owners.]
 
 ### 10.3 Environment/config ownership
 

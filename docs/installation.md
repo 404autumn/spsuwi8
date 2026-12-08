@@ -15,9 +15,11 @@ Choose one of the two supported development environments: **Codex App** or **Cla
 
 ## Quick install for Codex App or Claude Desktop Code
 
+For a fresh installation or requested update, start from the [official homepage](https://404autumn.github.io/spsuwi8/) or its agent installation entry for the newest actually published release, including prereleases. The commands below belong to this guide's exact release; do not use an older saved guide to install the latest package. Earlier release guides are for matching recovery or explicitly agreed compatibility needs.
+
 This is the recommended first installation for the two officially supported desktop surfaces. One command block downloads this exact release, verifies it, extracts it once and registers it with the selected client. Sections 1–3 below are the same procedure step by step, for recovery or other clients.
 
-**Before you start.** Use a normal (not administrator) terminal. The block reads your current registration before it adds anything.
+**Before you start.** Use a normal (not administrator) terminal. Choose the block for your operating system and set the client on its first line. It checks the prerequisites and existing registrations. Manual version checks are optional unless it reports a problem.
 
 - Node.js 22 or later and `tar` (built into Windows 10/11 and macOS; the Windows block uses the built-in one).
 - The selected provider's own command, because neither desktop app adds an spsuwi8-usable command to your terminal:
@@ -25,12 +27,14 @@ This is the recommended first installation for the two officially supported desk
   - **Claude Desktop Code tab:** the `claude` CLI, version 2.1.295 or later. Desktop's own Claude Code is not added to your terminal; install it with the official [Claude Code setup](https://code.claude.com/docs/en/setup) if `claude --version` fails. The Desktop Code tab's local sessions and the CLI share the same user-scope plugins.
 - The block never installs software, signs in, uses administrator rights or removes an existing registration. If something is missing it names it and stops.
 
+**Adding the other app on the same computer?** If the first app already uses the verified `package/` folder from this exact release, keep it in place. Follow [Register in your selected client](#3-register-in-your-selected-client) for the second app, starting with its existing registrations and using the same absolute package path. An unknown or partially extracted folder needs inspection before reuse.
+
 **What it does, in order.** It stops at the first problem:
 
 1. Check the selected client, Node.js, `tar` and (for Claude) the client version.
-2. Stop if `~/spsuwi8-0.1.0-beta.5` already exists, or if this client already has a `spsuwi8` marketplace, a `spsuwi8@…` Plugin or the beta.4 names `spsuwi8-dev-local` / `spsuwi8-local`. Claude Code's `marketplace add` would silently repoint an existing same-named marketplace, so this check runs before anything is added. To reuse, update or migrate, use [Update and remove](#5-update-and-remove).
-3. Download `spsuwi8-0.1.0-beta.5.tgz` and `SHA256SUMS.txt` from this version's GitHub Release, require exactly one well-formed checksum line for that archive and compare the full SHA-256. A mismatch stops before extraction.
-4. Extract once into the new `~/spsuwi8-0.1.0-beta.5` folder, run the offline `doctor` (matching version, verified integrity, 21 sources) and confirm the package's marketplace is named `spsuwi8`.
+2. Stop if `~/spsuwi8-0.1.0-beta.6` already exists, or if this client already has a `spsuwi8` marketplace, a `spsuwi8@…` Plugin or the beta.4 names `spsuwi8-dev-local` / `spsuwi8-local`. Claude Code's `marketplace add` would silently repoint an existing same-named marketplace, so this check runs before anything is added. To reuse, update or migrate, use [Update and remove](#5-update-and-remove).
+3. Download `spsuwi8-0.1.0-beta.6.tgz` and `SHA256SUMS.txt` from this version's GitHub Release, require exactly one well-formed checksum line for that archive and compare the full SHA-256. A mismatch stops before extraction.
+4. Extract once into the new `~/spsuwi8-0.1.0-beta.6` folder, run the offline `doctor` (matching version, verified integrity, 21 sources) and confirm the package's marketplace is named `spsuwi8`.
 5. Register that exact folder with the client's own commands, install `spsuwi8@spsuwi8` at user scope and read back exactly one enabled spsuwi8 Plugin from that folder.
 
 Keep the extracted folder: the client keeps using it. A stop after extraction leaves the folder for you to inspect; delete it only after confirming no registration uses it.
@@ -39,7 +43,7 @@ Windows PowerShell (set `$client` on the first line to `'codex'` or `'claude'`, 
 
 ```powershell
 & { $client = 'codex'
-  $version = '0.1.0-beta.5'
+  $version = '0.1.0-beta.6'
   $base = "https://github.com/404autumn/spsuwi8/releases/download/v$version"
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -115,7 +119,7 @@ macOS or Linux shell (bash or zsh; set `client=` on the first line to `codex` or
 
 ```sh
 ( client=codex
-version='0.1.0-beta.5'
+version='0.1.0-beta.6'
 base="https://github.com/404autumn/spsuwi8/releases/download/v$version"
 set -eu
 stop() { printf 'spsuwi8 install stopped: %s\n' "$*" >&2; exit 1; }
@@ -174,30 +178,32 @@ echo "Release $(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"
 rm -rf "$work" )
 ```
 
-**First use.** Installation is not yet a working session; check each step in the desktop app:
+### First use
+
+Check the installed plugin in your desktop app:
 
 1. Fully quit and reopen the app: Codex App (the ChatGPT desktop app's Codex) or Claude Desktop. Use the Code tab's local session in Claude Desktop, not conversational Chat or a cloud session.
 2. Confirm spsuwi8 appears once, enabled: Codex App **Plugins**; Claude Desktop Code tab **+ → Plugins** (or Manage plugins).
-3. Open the project folder you want to work on (a new empty folder is fine), not the `spsuwi8-0.1.0-beta.5` installation folder.
-4. Invoke the Skill. Codex: mention `$spsuwi8` in a new thread. Claude Code: run `/spsuwi8:spsuwi8` in a new session. Ask: "Report the spsuwi8 version, the connected source doctor result and the selected project without changing files."
-5. Ready means the client-launched spsuwi8 tool reports this version and Release ID with 21 verified sources, and the project you opened. An offline doctor or install success alone is not readiness, and the client still asks for your permission before changes.
+3. Open the project folder you want to work on (a new empty folder is fine), not the `spsuwi8-0.1.0-beta.6` installation folder.
+4. Invoke the Skill with `$spsuwi8` in a new Codex conversation or `/spsuwi8:spsuwi8` in a new Claude Code session. Ask once: “Without changing files, report the plugin version and source checks from the connected `source_doctor`, then identify the open folder from the app workspace.”
+5. Look for the matching version, release identity and 21 verified sources in the tool response. Confirm the current workspace path matches your project. The client decides permission for each requested effect, and only actual execution and readback establish a Mission result. Reuse a current diagnostic for menus and subsequent work.
 6. Then describe what you want to build in plain language, for example: "간단한 가계부 웹앱을 만들고 싶어. 내가 원하는 사용 방법부터 함께 확인해줘." See [Getting started](getting-started.md#start-directly-in-a-coding-agent).
 
 If a step fails, stop and see [Troubleshooting](troubleshooting.md); do not install a second copy.
 
 **Ask an AI to help with installation.** You can give this request to a coding assistant that can run commands on your computer, or to a chat assistant that will guide you step by step:
 
-> Help me install spsuwi8 version 0.1.0-beta.5 for [Codex App / Claude Desktop Code tab] on [Windows / macOS / Linux]. Read the "Quick install" section of https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.5/docs/installation.md and use its command block for my shell unchanged, apart from setting the client on its first line. Before running it, explain what it will check, download and register. Do not skip its checksum or existing-registration checks, install other software, use administrator rights, or remove or overwrite an existing registration without asking me. If it stops, explain the message and the guide's next step. If you cannot run commands on my computer, tell me exactly what to run and what to check instead. Afterwards, help me complete "First use" and report the actual results.
+> Help me install spsuwi8 version 0.1.0-beta.6 for [Codex App / Claude Desktop Code tab] on [Windows / macOS / Linux]. Read the "Quick install" section of https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md and use its command block for my shell unchanged, apart from setting the client on its first line. Before running it, explain what it will check, download and register. Do not skip its checksum or existing-registration checks, install other software, use administrator rights, or remove or overwrite an existing registration without asking me. If it stops, explain the message and the guide's next step. If you cannot run commands on my computer, tell me exactly what to run and what to check instead. Afterwards, help me complete "First use" and report the actual results.
 
-If you are new to these tools, ask the AI you already use to help check and install Node.js 22 or later, the CLI for your selected development app (Claude Code 2.1.295 or later), and Git. Git is recommended for change history and recovery, not required for an ordinary folder. Use official sources for the selected operating system and ask the AI to explain how to open your terminal (PowerShell on Windows), what to enter, and how to verify the result. If the AI cannot access your computer, follow its guidance yourself; require an explanation and permission before any actual installation. See [Git downloads](https://git-scm.com/downloads).
+If you are new to these tools, ask the AI you already use to help check and install Node.js 22 or later, the CLI for your selected development app (Claude Code 2.1.295 or later), and, if you choose local change history and recovery, Git. An ordinary folder needs no Git. Use official sources for the selected operating system and ask the AI to explain how to open your terminal (PowerShell on Windows), what to enter, and how to verify the result. If the AI cannot access your computer, follow its guidance yourself; require an explanation and permission before any actual installation. See [Git downloads](https://git-scm.com/downloads).
 
 ## 1. Choose the matching release
 
-Planning in ChatGPT, Claude Chat or Gemini Chat starts with the matching TXT attachment (or the complete original-file bundle if needed), not the installed Plugin. See [Getting started](getting-started.md).
+New planning in ChatGPT, Claude Chat or Gemini Chat starts with the latest published TXT attachment (or the complete original-file bundle if needed), not the installed Plugin. See [Getting started](getting-started.md).
 
-For a coding agent, open [GitHub Releases](https://github.com/404autumn/spsuwi8/releases) and select the exact published prerelease. Download `spsuwi8-0.1.0-beta.5.tgz` and `SHA256SUMS.txt` from that same release. Do not substitute a GitHub-generated source archive, a different version or a locally rebuilt file. The public tag and guide must match the chosen package.
+For a new coding-agent installation, the official homepage supplies the newest published release's direct downloads; confirm that release from the [official Releases list](https://github.com/404autumn/spsuwi8/releases), including prereleases, when currentness is in doubt. Do not use the latest-stable shortcut alone or require a routine version choice. Download `spsuwi8-0.1.0-beta.6.tgz` and `SHA256SUMS.txt` from the exact release described by its matching guide. For an explicitly needed historical release, use its own guide and assets. Do not substitute a GitHub-generated source archive, a different version or a locally rebuilt file. The public tag and guide must match the chosen package.
 
-Prerequisites: an installed supported client with local Plugin imports allowed, its applicable account/permissions, Node.js 22 or later on the runtime path, and Git for Local Git operations. Check `node --version`, the actual client version and `git --version` if Git is needed. On Windows use the actual terminal and executable provided by the client; confirm PATH/command availability before running commands. Claude Code's guarded command hook requires v2.1.295+; see its section below.
+Prerequisites: an installed supported client with local Plugin imports allowed, its applicable account/permissions, Node.js 22 or later on the runtime path, and Git for Local Git operations. For manual setup or troubleshooting, check `node --version`, the selected CLI version and, only for Local Git, `git --version`. On Windows use the actual terminal and executable provided by the client; confirm PATH/command availability before running commands. Claude Code's guarded command hook requires v2.1.295+; see its section below.
 
 ## 2. Verify and extract once
 
@@ -206,14 +212,14 @@ In the download folder, set the filename to the exact downloaded archive (replac
 Windows PowerShell:
 
 ```powershell
-$archive = 'spsuwi8-0.1.0-beta.5.tgz'
+$archive = 'spsuwi8-0.1.0-beta.6.tgz'
 Get-FileHash -Algorithm SHA256 -LiteralPath $archive
 ```
 
 Linux or macOS shell:
 
 ```sh
-archive='spsuwi8-0.1.0-beta.5.tgz'
+archive='spsuwi8-0.1.0-beta.6.tgz'
 if command -v sha256sum >/dev/null 2>&1; then
   sha256sum "$archive"
 else
@@ -221,14 +227,14 @@ else
 fi
 ```
 
-After matching the hash, use the following commands from the download folder with the corresponding shell. Use the actual downloaded version in place of `0.1.0-beta.5`. They create a new stable version-specific directory in your home folder. If that destination already exists, stop and inspect it; do not merge or overwrite an existing installation. Use an available tar implementation or a compatible archive utility preserving paths.
+After matching the hash, use the following commands from the download folder with the corresponding shell. Use the actual downloaded version in place of `0.1.0-beta.6`. They create a new stable version-specific directory in your home folder. If that destination already exists, stop and inspect it; do not merge or overwrite an existing installation. Use an available tar implementation or a compatible archive utility preserving paths.
 
 Windows PowerShell:
 
 ```powershell
 & {
-    $archive = 'spsuwi8-0.1.0-beta.5.tgz'
-    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.5'
+    $archive = 'spsuwi8-0.1.0-beta.6.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.6'
     Get-Command tar -ErrorAction Stop | Out-Null
     New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
     tar -xzf $archive -C $dest
@@ -240,8 +246,8 @@ Windows PowerShell:
 macOS or Linux shell:
 
 ```sh
-archive='spsuwi8-0.1.0-beta.5.tgz'
-dest="$HOME/spsuwi8-0.1.0-beta.5"
+archive='spsuwi8-0.1.0-beta.6.tgz'
+dest="$HOME/spsuwi8-0.1.0-beta.6"
 mkdir "$dest" && tar -xzf "$archive" -C "$dest" && cd "$dest"
 ```
 
@@ -280,7 +286,7 @@ Use the same authorized profile for the Desktop Code tab if that is your selecte
 
 Use `codex-plugin/`, which contains the portable Agent Plugin manifest. The package root includes the generated native Codex marketplace catalog at `.agents/plugins/marketplace.json`. Register that root directly.
 
-The catalog points to the existing packaged Plugin; exact public-candidate registration remains to be qualified. The current App route also starts in a terminal. Use the existing `codex` command if available; otherwise follow the [Codex CLI installation instructions](https://github.com/openai/codex). Register the package root with the actual Codex CLI:
+The catalog points to the existing packaged Plugin; see the selected release notes for its registration evidence. The current App route also starts in a terminal. Use the existing `codex` command if available; otherwise follow the [Codex CLI installation instructions](https://github.com/openai/codex). Register the package root with the actual Codex CLI:
 
 ```sh
 codex --version
@@ -300,7 +306,7 @@ The earlier CLI canary used 0.167.0; if the commands are absent, use the client'
 
 ## 4. Confirm actual readiness and first use
 
-Open the **intended project**, not the installation folder. Discover the spsuwi8 Skill in that client and invoke it explicitly. Ask the assistant to report the effective Plugin version, selected project and connected spsuwi8 source doctor result without changing files. Check that the actual client-launched MCP returns the matching source release identity and verifies 21 authored sources (and applicable Skill identity), not merely the offline result. A missing Skill, stale identity, unavailable tool or wrong target is not ready; follow [Troubleshooting](troubleshooting.md).
+Use the quick guide’s [first-use steps](#first-use) after manual registration too. If the Skill is missing, the connected tool is unavailable, its release or Skill identity is stale, or the workspace is wrong, follow [Troubleshooting](troubleshooting.md).
 
 Once ready, follow [Getting started](getting-started.md#start-directly-in-a-coding-agent) for a new project, continuation or Handoff. Native authorization is separate from installation, and a real bounded Mission requires actual effect/readback.
 

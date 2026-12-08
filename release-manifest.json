@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.1.0-beta.5",
-  "releaseId": "0.1.0-beta.5+source.89e287d6aa013da87d615d7f7e4bc8d187aec2bc8121bc8b08beedbe9aaa14c8",
+  "packageVersion": "0.1.0-beta.6",
+  "releaseId": "0.1.0-beta.6+source.62bf538d0e0849006fc1ff79aefc093951e6a073558f7c41f31c46b160eac156",
   "entries": [
     {
       "path": "OPERATING_MODEL.md",
       "role": "operating-model",
-      "sha256": "f3735964c44054aede0ad08924b75699b852958b6c457e65fca2bae637393db2",
-      "byteLength": 61048
+      "sha256": "8ab46a0bff01586a2f077f58dcc9f8f6b997bde221e7c4421e0f9b9d6abc8215",
+      "byteLength": 62429
     },
     {
       "path": "templates/architecture.md",
       "role": "starter-template",
-      "sha256": "7cc0681b18e779fd97ab7d61b40eea4c62619c658ac94bc6edd78ad64cd521ec",
-      "byteLength": 20408
+      "sha256": "f1e2157ee57adb6289c04ee3f06c9a0dfdfda982003fa9a5518e78f726555ef8",
+      "byteLength": 20842
     },
     {
       "path": "workflows/architecture-rebuild.md",
@@ -60,8 +60,8 @@
     {
       "path": "workflows/handoff.md",
       "role": "core",
-      "sha256": "fff04b063f930b490b28cce4c69f3a0eb464df9209be8af58e65e7717e89c5f5",
-      "byteLength": 36048
+      "sha256": "d77f681c12d60bab88ffdfd4113f4756cbb16d90078b36382ad87a6fb648e25d",
+      "byteLength": 37064
     },
     {
       "path": "workflows/mid-project-audit.md",
@@ -72,8 +72,8 @@
     {
       "path": "workflows/next-task.md",
       "role": "core",
-      "sha256": "46f5a6e11ec764582f17f4f2d9444f2701cfba85639b62930f99f9044be50427",
-      "byteLength": 26665
+      "sha256": "0e9cea32db1f49a780799d6323faf3cf5bd0fdd34cb149acfb2eea5f632e2a56",
+      "byteLength": 26083
     },
     {
       "path": "workflows/pre-test-code-inspection.md",
@@ -90,14 +90,14 @@
     {
       "path": "workflows/project-start/01-pre-architecture-research.md",
       "role": "core",
-      "sha256": "c3653179f4203cb4af2082f75ceb91707ce64c19936423514f0a01b54b3ef344",
-      "byteLength": 35473
+      "sha256": "7841621dd9e0832f02179b3ce5f9b1fdcbf11e181bcc3759faded6d4e1ce7edb",
+      "byteLength": 37301
     },
     {
       "path": "workflows/project-start/02-architecture-authoring-review.md",
       "role": "core",
-      "sha256": "bfb97ad3f29065b73fd20e95c1fb316698a7e7a1d3b4d155808c62b1f8c78e5c",
-      "byteLength": 46944
+      "sha256": "a5861e85c626d57e4d54fc90eb8dd84a18a589605d31f2a9727b848e2b66d23f",
+      "byteLength": 52171
     },
     {
       "path": "workflows/project-start/03-ai-development-environment-configuration.md",
@@ -126,8 +126,8 @@
     {
       "path": "workflows/session-start.md",
       "role": "core",
-      "sha256": "bcb15a38ad5b1f30034a4026e735cdafab60f71d46b8fd9d9ef6d77f61c561f6",
-      "byteLength": 29069
+      "sha256": "15d8929a846d315e7c0b2a0aa6e79103dd7175dfd8f43281240c3210fc5a9e23",
+      "byteLength": 30413
     }
   ]
 }

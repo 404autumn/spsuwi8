@@ -1,6 +1,6 @@
 # User guide — eight spsuwi8 actions
 
-Attach the matching planning TXT (or use the complete matching originals if needed) in general chat, or invoke the installed spsuwi8 Skill in your selected coding client. For first use, follow [Getting started](getting-started.md); for an installed client first confirm [installation and live source identity](installation.md#4-confirm-actual-readiness-and-first-use). Confirm the project and permissions before requesting any change.
+For a new project in general chat, attach the latest planning TXT from the [official homepage](https://404autumn.github.io/spsuwi8/) (or the complete matching originals if needed). To continue prior work, preserve its original evidence and use the applicable release's complete contracts; do not mix versions. For coding-agent work, invoke the installed spsuwi8 Skill in your selected client. For first use, follow [Getting started](getting-started.md); for an installed client first confirm [installation and live source identity](installation.md#4-confirm-actual-readiness-and-first-use). Confirm the project and permissions before requesting any change.
 
 spsuwi8 is driven by **natural-language Missions**. A client that supports action cards can show the eight main intentions; another supported client can use an equivalent text request. Selecting a card is navigation, **not** consent to mutate a repository or proof of execution.
 

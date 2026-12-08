@@ -8,6 +8,18 @@ Pronounced “swee-eight” (스위에잇).
 
 spsuwi8 is a free, MIT-licensed AI development system for people starting their first software project and for developers who want a consistent way to plan, implement, inspect, test and resume work. It is not a new AI model, a hosted development service or a replacement for your coding agent. It uses the selected client's tools, account and native permissions.
 
+## Install with your coding agent
+
+**Recommended release: [v0.1.0-beta.6](https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6).** This recommendation is versioned at publication. New planning, installation and updates use the newest official published release, including prereleases, with no routine version choice. Use the [official homepage](https://404autumn.github.io/spsuwi8/) for current direct downloads; verify currentness using the [official Releases list](https://github.com/404autumn/spsuwi8/releases), not cached search results or GitHub's latest stable-release shortcut alone. [Matching installation guide](https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md).
+
+In your local Codex App or Claude Desktop Code session, send:
+
+> https://github.com/404autumn/spsuwi8
+>
+> Install this for me.
+
+Follow the [agent installation entry](https://github.com/404autumn/spsuwi8/blob/main/docs/install.md) to inspect the actual environment, prepare missing requirements with your approval, install the matching published release, and verify the live Plugin, Skill and MCP connection. The agent should do the work it can on your computer and guide you through any required approvals or manual steps. For manual installation use the matching guide. Earlier releases are retained for continuity, recovery or an explicitly agreed compatibility need; their commands and artifacts remain version-specific.
+
 ## What you can do
 
 - Plan a project in ChatGPT, Claude Chat or Gemini Chat: research the problem, confirm the intended experience, review the Architecture and transfer the actual planning files when ready.
@@ -27,13 +39,13 @@ You choose the project, environment and material decisions. Native client approv
 
 ## Official downloads
 
-From this public GitHub repository, select [Releases](https://github.com/404autumn/spsuwi8/releases), open the exact published version you want (including prereleases), and expand **Assets** to download the files below. GitHub's latest stable release shortcut may omit prereleases. The [official homepage](https://404autumn.github.io/spsuwi8/) (Korean by default, with an equal [English page](https://404autumn.github.io/spsuwi8/en/)) provides the same release assets and installation guidance; you can download and follow the guides directly from GitHub without visiting the homepage. For installation, do not choose GitHub's automatically generated Source code ZIP or tar.gz.
+For new use, download the current official files directly from the [official homepage](https://404autumn.github.io/spsuwi8/) (Korean by default, with an equal [English page](https://404autumn.github.io/spsuwi8/en/)) or the matching direct links below. These links are fixed to this README's release. If reading an older tagged README, return to the current homepage rather than using its outdated links for new work. For installation, do not choose GitHub's automatically generated Source code ZIP or tar.gz.
 
-- Planning only: download the published versioned `spsuwi8-*-planning.txt`, attach it to ChatGPT, Claude Chat or Gemini Chat and use the common request in [Getting started](docs/getting-started.md#start-with-planning-recommended). If TXT is not available or cannot expose the complete required sections, use the matching `spsuwi8-*-planning-materials.zip` and attach the needed original files. No native installation is required.
-- Coding agent: download the versioned `spsuwi8-*.tgz`, and `SHA256SUMS.txt` from the **same release**. Verify the archive before extraction and follow the client-specific installation guide.
+- Planning only: [Download planning TXT](https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning.txt), attach it to ChatGPT, Claude Chat or Gemini Chat and use the common request in [Getting started](docs/getting-started.md#start-with-planning-recommended). If the TXT cannot expose the complete required sections, use the [matching original-file ZIP](https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning-materials.zip) and attach the needed originals. No native installation is required.
+- Coding agent: [Download development TGZ](https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6.tgz) and [SHA256SUMS.txt](https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/SHA256SUMS.txt) from the **same release**. Verify downloads and follow the matching installation guide.
 - Source builders: the matching tag contains the public source and tests. Normal users should use the published archives, not rebuild from source.
 
-Choose one of the [two development environments](docs/installation.md#choose-your-development-environment) yourself: Codex App or Claude Desktop Code. Their CLIs are used in a terminal to install and manage the Plugin. From beta.5 releases contain only the Codex and Claude Code Plugins; Cursor and Antigravity Plugins remain only in beta.4 and earlier releases. The guide covers provider requirements and actual spsuwi8 verification. Follow only the selected native installation path; no automatic environment detection or GitHub access from general chat is required. An assistant may help with the matching files or guides it can actually read.
+Use one of the [two development environments](docs/installation.md#choose-your-development-environment): Codex App or Claude Desktop Code. Their CLIs are used in a terminal to install and manage the Plugin. From beta.5 releases contain only the Codex and Claude Code Plugins; Cursor and Antigravity Plugins remain only in beta.4 and earlier releases. The guide covers provider requirements and actual spsuwi8 verification. Follow only the selected native installation path. For agent-led installation, let the agent inspect the actual environment and prepare missing prerequisites with approval; for manual installation, follow the matching guide. General-chat planning does not require local environment detection or GitHub access.
 
 ## Compatibility, cost and beta limits
 

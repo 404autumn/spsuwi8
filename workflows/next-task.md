@@ -80,9 +80,7 @@ If a row is stale/conflicts with present sources or cannot recover supporting ev
 
 ### Pending or unavailable external CI
 
-Apply Operating Model §§5.2–5.3 to due or pending CI; §7 owns this workflow's mode-specific return.
-
-Reuse the existing project-local pending disposition.
+Apply Operating Model §§5.2–5.4 to validation and pending CI. Reuse the project-local pending disposition and follow §7 for this workflow's mode-specific return.
 
 ### Confirmed contracts, minimal scope
 
@@ -219,8 +217,6 @@ The five-backtick form is a **copyable transport rule**, not a new acceptance/PA
 
 Execute a DIRECT segment now, then immediately inspect its actual result/side effects. If build/test/validation acceptance of the **same dependency** requires a different runtime, do not declare the dependency complete or advance Verified Frontier; reselect the subject for the remaining segment.
 
-Before choosing external CI, publishing a PR or selecting another dependency, apply Operating Model §§5.2–5.3 and the return boundary in §7.
-
 When due acceptance closes, update verified state/Verified Frontier with **actual effects and evidence**. If current work materially changes relevant project-owned Implementation Traceability Checklist entries, update their affected statuses, evidence, baselines and, when authority/implementation coverage changes, add/remove/split/merge/remap **only affected rows** under Operating Model §8.1. Do not create new normative meaning in that derived checklist. A commit alone does not trigger a full checklist reconciliation.
 
 Supporting review, audit, inspection, document sync or checklist maintenance is **not automatically a new Mission or a dependency source**. After supporting work closes, re-anchor to the still-applicable Mission and select only an evidenced next Required Dependency. Do not create work because an artifact exists/changed status or additional checks are merely possible. Open further supporting work only for a new material contract gap, defect, stale/invalid evidence or real blocker. Human-only credential/OAuth/payment/TOS/admin/physical access must not be circumvented by endlessly substituting document checks.
@@ -239,9 +235,7 @@ Reread actual source-system/repository evidence when it may be stale because:
 
 Do not stop solely to ask permission for a read-only recheck where no human choice is needed.
 
-Apply Operating Model §§5.2 and 10.2 and project-local requirements for affected diff inspection, repeatable local testing, due external CI and exact candidate evidence. If the current Host cannot run a required validation segment, use an existing authorized capable runtime **for that segment** without shrinking acceptance. Do not rerun earlier-revision CI if the applicable latest candidate demonstrably covers it and no separate exact-revision checkpoint is due; do not substitute local PASS for an independently required external result.
-
-Do not rerun validation, repair or research for the sake of self-review when no new failure or contract mismatch exists.
+Use Operating Model §§5.2–5.4 and 10.2 and project-local requirements to select and reuse validation evidence. Before choosing external CI, publishing a PR or advancing, apply §2 and this workflow's §7 return boundary.
 
 Each cycle requires an evidenced outstanding dependency of the **final Mission**. Remaining acceptance within a unit is ordinarily continuation, not a new dependency; only valid §2 external-CI deferral permits choosing another bounded dependency while preserving unresolved checkpoint. In Core mode Core chooses next; in standalone this workflow chooses next. When the `MISSION COMPLETE` condition in §1 is satisfied, return it without inventing more work.
 

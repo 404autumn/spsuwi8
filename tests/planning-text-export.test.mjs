@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { writePlanningText } from '../scripts/write-planning-text.mjs';
+import { renderPlanningText, writePlanningText } from '../scripts/write-planning-text.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 
@@ -40,6 +40,7 @@ test('planning text preserves the matching manifest, guidance, legal text and al
     await writePlanningText(planning, second);
     const actual = await readFile(first);
     assert.deepEqual(actual, await readFile(second));
+    assert.deepEqual(actual, await renderPlanningText(planning));
     assert.deepEqual(Buffer.from(new TextDecoder('utf-8', { fatal: true }).decode(actual)), actual);
     const marker = Buffer.from('===== BEGIN FILE ');
     const start = actual.indexOf(marker);
@@ -48,6 +49,8 @@ test('planning text preserves the matching manifest, guidance, legal text and al
     assert.ok(header.includes('Version: ' + manifest.packageVersion));
     assert.ok(header.includes('Release ID: ' + manifest.releaseId));
     assert.ok(header.includes('https://github.com/404autumn/spsuwi8/releases/tag/v' + manifest.packageVersion));
+    assert.ok(header.includes('This embedded version is not proof of the latest release.'));
+    assert.ok(header.includes('https://404autumn.github.io/spsuwi8/'));
     const expected = ['release-manifest.json', ...guideNames.map(name => 'docs/' + name + '.md'),
       'LICENSE', 'THIRD_PARTY_NOTICES.md', ...manifest.entries.map(entry => entry.path)];
     let offset = start;

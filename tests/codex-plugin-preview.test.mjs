@@ -57,7 +57,7 @@ test('portable Codex manifest and Skill bind one pinned no-credential local MCP'
   assert.equal(skill, await readFile(join(root, 'packaging/codex/skills/spsuwi8/SKILL.md'), 'utf8'));
   assert.match(skill, /^---\nname: spsuwi8\n/);
   assert.match(skill, /entire.*OPERATING_MODEL\.md/);
-  assert.match(skill, /does \*\*not\*\* supply a trusted checkpoint provider/);
+  assert.match(skill.replaceAll('**', ''), /does not supply a trusted checkpoint provider or register protected Git write tools/i);
   assert.equal((await stat(join(built, 'runtime/mcp.mjs'))).isFile(), true);
   for (const dep of ['@modelcontextprotocol/core', '@modelcontextprotocol/server', 'zod']) {
     assert.equal((await stat(join(built, 'runtime/node_modules', dep, 'package.json'))).isFile(), true);
