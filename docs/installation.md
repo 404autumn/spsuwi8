@@ -32,9 +32,9 @@ This is the recommended first installation for the two officially supported desk
 **What it does, in order.** It stops at the first problem:
 
 1. Check the selected client, Node.js, `tar` and (for Claude) the client version.
-2. Stop if `~/spsuwi8-0.1.0-beta.6` already exists, or if this client already has a `spsuwi8` marketplace, a `spsuwi8@…` Plugin or the beta.4 names `spsuwi8-dev-local` / `spsuwi8-local`. Claude Code's `marketplace add` would silently repoint an existing same-named marketplace, so this check runs before anything is added. To reuse, update or migrate, use [Update and remove](#5-update-and-remove).
-3. Download `spsuwi8-0.1.0-beta.6.tgz` and `SHA256SUMS.txt` from this version's GitHub Release, require exactly one well-formed checksum line for that archive and compare the full SHA-256. A mismatch stops before extraction.
-4. Extract once into the new `~/spsuwi8-0.1.0-beta.6` folder, run the offline `doctor` (matching version, verified integrity, 21 sources) and confirm the package's marketplace is named `spsuwi8`.
+2. Stop if `~/spsuwi8-0.1.0-beta.7` already exists, or if this client already has a `spsuwi8` marketplace, a `spsuwi8@…` Plugin or the beta.4 names `spsuwi8-dev-local` / `spsuwi8-local`. Claude Code's `marketplace add` would silently repoint an existing same-named marketplace, so this check runs before anything is added. To reuse, update or migrate, use [Update and remove](#5-update-and-remove).
+3. Download `spsuwi8-0.1.0-beta.7.tgz` and `SHA256SUMS.txt` from this version's GitHub Release, require exactly one well-formed checksum line for that archive and compare the full SHA-256. A mismatch stops before extraction.
+4. Extract once into the new `~/spsuwi8-0.1.0-beta.7` folder, run the offline `doctor` (matching version, verified integrity, 21 sources) and confirm the package's marketplace is named `spsuwi8`.
 5. Register that exact folder with the client's own commands, install `spsuwi8@spsuwi8` at user scope and read back exactly one enabled spsuwi8 Plugin from that folder.
 
 Keep the extracted folder: the client keeps using it. A stop after extraction leaves the folder for you to inspect; delete it only after confirming no registration uses it.
@@ -43,7 +43,7 @@ Windows PowerShell (set `$client` on the first line to `'codex'` or `'claude'`, 
 
 ```powershell
 & { $client = 'codex'
-  $version = '0.1.0-beta.6'
+  $version = '0.1.0-beta.7'
   $base = "https://github.com/404autumn/spsuwi8/releases/download/v$version"
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -119,7 +119,7 @@ macOS or Linux shell (bash or zsh; set `client=` on the first line to `codex` or
 
 ```sh
 ( client=codex
-version='0.1.0-beta.6'
+version='0.1.0-beta.7'
 base="https://github.com/404autumn/spsuwi8/releases/download/v$version"
 set -eu
 stop() { printf 'spsuwi8 install stopped: %s\n' "$*" >&2; exit 1; }
@@ -184,7 +184,7 @@ Check the installed plugin in your desktop app:
 
 1. Fully quit and reopen the app: Codex App (the ChatGPT desktop app's Codex) or Claude Desktop. Use the Code tab's local session in Claude Desktop, not conversational Chat or a cloud session.
 2. Confirm spsuwi8 appears once, enabled: Codex App **Plugins**; Claude Desktop Code tab **+ → Plugins** (or Manage plugins).
-3. Open the project folder you want to work on (a new empty folder is fine), not the `spsuwi8-0.1.0-beta.6` installation folder.
+3. Open the project folder you want to work on (a new empty folder is fine), not the `spsuwi8-0.1.0-beta.7` installation folder.
 4. Invoke the Skill with `$spsuwi8` in a new Codex conversation or `/spsuwi8:spsuwi8` in a new Claude Code session. Ask once: “Without changing files, report the plugin version and source checks from the connected `source_doctor`, then identify the open folder from the app workspace.”
 5. Look for the matching version, release identity and 21 verified sources in the tool response. Confirm the current workspace path matches your project. The client decides permission for each requested effect, and only actual execution and readback establish a Mission result. Reuse a current diagnostic for menus and subsequent work.
 6. Then describe what you want to build in plain language, for example: "간단한 가계부 웹앱을 만들고 싶어. 내가 원하는 사용 방법부터 함께 확인해줘." See [Getting started](getting-started.md#start-directly-in-a-coding-agent).
@@ -193,15 +193,15 @@ If a step fails, stop and see [Troubleshooting](troubleshooting.md); do not inst
 
 **Ask an AI to help with installation.** You can give this request to a coding assistant that can run commands on your computer, or to a chat assistant that will guide you step by step:
 
-> Help me install spsuwi8 version 0.1.0-beta.6 for [Codex App / Claude Desktop Code tab] on [Windows / macOS / Linux]. Read the "Quick install" section of https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md and use its command block for my shell unchanged, apart from setting the client on its first line. Before running it, explain what it will check, download and register. Do not skip its checksum or existing-registration checks, install other software, use administrator rights, or remove or overwrite an existing registration without asking me. If it stops, explain the message and the guide's next step. If you cannot run commands on my computer, tell me exactly what to run and what to check instead. Afterwards, help me complete "First use" and report the actual results.
+> Help me install spsuwi8 version 0.1.0-beta.7 for [Codex App / Claude Desktop Code tab] on [Windows / macOS / Linux]. Read the "Quick install" section of https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md and use its command block for my shell unchanged, apart from setting the client on its first line. Before running it, explain what it will check, download and register. Do not skip its checksum or existing-registration checks, install other software, use administrator rights, or remove or overwrite an existing registration without asking me. If it stops, explain the message and the guide's next step. If you cannot run commands on my computer, tell me exactly what to run and what to check instead. Afterwards, help me complete "First use" and report the actual results.
 
 If you are new to these tools, ask the AI you already use to help check and install Node.js 22 or later, the CLI for your selected development app (Claude Code 2.1.295 or later), and, if you choose local change history and recovery, Git. An ordinary folder needs no Git. Use official sources for the selected operating system and ask the AI to explain how to open your terminal (PowerShell on Windows), what to enter, and how to verify the result. If the AI cannot access your computer, follow its guidance yourself; require an explanation and permission before any actual installation. See [Git downloads](https://git-scm.com/downloads).
 
 ## 1. Choose the matching release
 
-New planning in ChatGPT, Claude Chat or Gemini Chat starts with the latest published TXT attachment (or the complete original-file bundle if needed), not the installed Plugin. See [Getting started](getting-started.md).
+New planning in ChatGPT or Claude Chat starts with the latest published TXT attachment (or the complete original-file bundle if needed), not the installed Plugin. See [Getting started](getting-started.md).
 
-For a new coding-agent installation, the official homepage supplies the newest published release's direct downloads; confirm that release from the [official Releases list](https://github.com/404autumn/spsuwi8/releases), including prereleases, when currentness is in doubt. Do not use the latest-stable shortcut alone or require a routine version choice. Download `spsuwi8-0.1.0-beta.6.tgz` and `SHA256SUMS.txt` from the exact release described by its matching guide. For an explicitly needed historical release, use its own guide and assets. Do not substitute a GitHub-generated source archive, a different version or a locally rebuilt file. The public tag and guide must match the chosen package.
+For a new coding-agent installation, the official homepage supplies the newest published release's direct downloads; confirm that release from the [official Releases list](https://github.com/404autumn/spsuwi8/releases), including prereleases, when currentness is in doubt. Do not use the latest-stable shortcut alone or require a routine version choice. Download `spsuwi8-0.1.0-beta.7.tgz` and `SHA256SUMS.txt` from the exact release described by its matching guide. For an explicitly needed historical release, use its own guide and assets. Do not substitute a GitHub-generated source archive, a different version or a locally rebuilt file. The public tag and guide must match the chosen package.
 
 Prerequisites: an installed supported client with local Plugin imports allowed, its applicable account/permissions, Node.js 22 or later on the runtime path, and Git for Local Git operations. For manual setup or troubleshooting, check `node --version`, the selected CLI version and, only for Local Git, `git --version`. On Windows use the actual terminal and executable provided by the client; confirm PATH/command availability before running commands. Claude Code's guarded command hook requires v2.1.295+; see its section below.
 
@@ -212,14 +212,14 @@ In the download folder, set the filename to the exact downloaded archive (replac
 Windows PowerShell:
 
 ```powershell
-$archive = 'spsuwi8-0.1.0-beta.6.tgz'
+$archive = 'spsuwi8-0.1.0-beta.7.tgz'
 Get-FileHash -Algorithm SHA256 -LiteralPath $archive
 ```
 
 Linux or macOS shell:
 
 ```sh
-archive='spsuwi8-0.1.0-beta.6.tgz'
+archive='spsuwi8-0.1.0-beta.7.tgz'
 if command -v sha256sum >/dev/null 2>&1; then
   sha256sum "$archive"
 else
@@ -227,14 +227,14 @@ else
 fi
 ```
 
-After matching the hash, use the following commands from the download folder with the corresponding shell. Use the actual downloaded version in place of `0.1.0-beta.6`. They create a new stable version-specific directory in your home folder. If that destination already exists, stop and inspect it; do not merge or overwrite an existing installation. Use an available tar implementation or a compatible archive utility preserving paths.
+After matching the hash, use the following commands from the download folder with the corresponding shell. Use the actual downloaded version in place of `0.1.0-beta.7`. They create a new stable version-specific directory in your home folder. If that destination already exists, stop and inspect it; do not merge or overwrite an existing installation. Use an available tar implementation or a compatible archive utility preserving paths.
 
 Windows PowerShell:
 
 ```powershell
 & {
-    $archive = 'spsuwi8-0.1.0-beta.6.tgz'
-    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.6'
+    $archive = 'spsuwi8-0.1.0-beta.7.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.7'
     Get-Command tar -ErrorAction Stop | Out-Null
     New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
     tar -xzf $archive -C $dest
@@ -246,8 +246,8 @@ Windows PowerShell:
 macOS or Linux shell:
 
 ```sh
-archive='spsuwi8-0.1.0-beta.6.tgz'
-dest="$HOME/spsuwi8-0.1.0-beta.6"
+archive='spsuwi8-0.1.0-beta.7.tgz'
+dest="$HOME/spsuwi8-0.1.0-beta.7"
 mkdir "$dest" && tar -xzf "$archive" -C "$dest" && cd "$dest"
 ```
 

@@ -51,8 +51,24 @@ test('planning text preserves the matching manifest, guidance, legal text and al
     assert.ok(header.includes('https://github.com/404autumn/spsuwi8/releases/tag/v' + manifest.packageVersion));
     assert.ok(header.includes('This embedded version is not proof of the latest release.'));
     assert.ok(header.includes('https://404autumn.github.io/spsuwi8/'));
-    const expected = ['release-manifest.json', ...guideNames.map(name => 'docs/' + name + '.md'),
-      'LICENSE', 'THIRD_PARTY_NOTICES.md', ...manifest.entries.map(entry => entry.path)];
+    const priority = [
+      'OPERATING_MODEL.md',
+      'workflows/project-start/01-pre-architecture-research.md',
+      'workflows/project-start/02-architecture-authoring-review.md',
+      'templates/architecture.md',
+      'workflows/handoff.md',
+      'workflows/session-start.md',
+      'workflows/re-entry.md',
+      'workflows/project-restart.md',
+    ];
+    const expected = ['release-manifest.json', 'docs/getting-started.md', ...priority,
+      ...manifest.entries.map(entry => entry.path).filter(path => !priority.includes(path)),
+      'docs/installation.md', 'docs/user-guide.md', 'docs/troubleshooting.md',
+      'LICENSE', 'THIRD_PARTY_NOTICES.md'];
+    assert.equal(expected.length, 28);
+    assert.equal(new Set(expected).size, expected.length);
+    assert.ok(manifest.entries.every(entry => expected.includes(entry.path)));
+    assert.ok(priority.every(path => manifest.entries.some(entry => entry.path === path)));
     let offset = start;
     for (const path of expected) {
       const endHeader = actual.indexOf(10, offset);

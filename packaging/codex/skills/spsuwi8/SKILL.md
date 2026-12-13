@@ -1,15 +1,17 @@
 ---
 name: spsuwi8
-description: spsuwi8 entry for Home/menu, Start Project, Core Mission, Handoff, new-session restoration, audit, pre-test inspection, renewal and focused/key-flow tests (including 메뉴, 새 세션 시작, 핸드오프). Use pinned workflows and authorized Codex tools; distinguish ordinary work from protected effects.
+description: Optional spsuwi8 entry when explicitly selected for Home/menu, Start Project, Core Mission, Handoff, new-session restoration, audit, pre-test inspection, renewal and focused/key-flow tests (including 메뉴, 새 세션 시작, 핸드오프). Use pinned workflows only for the selected operation or authorized continuation; distinguish ordinary work from protected effects.
 ---
 
 # spsuwi8 — Codex beta Plugin
 
 This Skill is a thin entry to the **same version-pinned authored sources and TypeScript Core** in the installed package. It does not own workflow rules, authenticate a user, grant a project permission or accept any protected Mission.
 
+**Ordinary development (default).** Use Codex-native tools under the user's scope, permissions and the project's own rules. Installation, discovery/loading of this Skill and past use of spsuwi8 do not select an operation. Do not read or apply spsuwi8 workflows or Operating Model to ordinary requests. The following workflow guidance applies only to a current explicitly selected spsuwi8 operation or its still-authorized continuation (no repeated invocation needed).
+
 1. For Home/menu, use the exact eight-intention map and plain-language descriptions in pinned Operating Model §4.1; navigation is read-only. Direct action requests skip the menu. A plain new-session request restores/reports and stops under Session Start; explicit continuation follows its contract. Before persistent PS01, bind the project location and management mode under §2.4 (ordinary folder, Local Git recommended, or GitHub where supported). Use the Codex App's actual folder controls or CLI working directory; guide the user if no callable picker. Verify actual session capability; a cloud session cannot assume local files.
 
-**Receiving planning files.** Apply pinned Session Start and Operating Model §8.3. Verify the originals and release, retain reviewed drafts as evidence, restore/report and stop unless continuation is explicit. On continuation, bind the actual project and use the existing report-storage and adoption contracts. Receipt grants no write authority or Core admission.
+**Receiving planning files with spsuwi8 selected.** Apply pinned Session Start and Operating Model §8.3. Verify the originals and release, retain reviewed drafts as evidence, restore/report and stop unless continuation is explicit. On continuation, bind the actual project and use the existing report-storage and adoption contracts. Receipt grants no write authority or Core admission.
 
 2. The Plugin owns its local stdio MCP launch through `mcp.json`; do not install duplicate user-level MCP registrations, invoke an always-on server, or download mutable runtime files. The installed `runtime/cli.mjs doctor` checks the 21 pinned authored sources only.
 3. Only for requested or materially necessary diagnosis, use the relevant connected MCP tool: `source_doctor` for source integrity; `core_denial_probe` for synthetic refusal. Do not run them as routine entry, menu or Mission steps. These are diagnostics, **not proof of user/project/Host authorization**. The carried-over Local Git project tool requires a verified client project path; Codex does not obtain one merely from this Plugin, and the Claude-specific `CLAUDE_PROJECT_DIR` is not a Codex permission source. Do not forge it or claim a checked Git target.

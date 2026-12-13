@@ -300,11 +300,15 @@ export function createInstalledMcpServer({ projectContext } = {}) {
         return missionReply({ status: 'REFUSED', reason: 'LOCAL_GIT_TARGET_UNVERIFIED' }, true);
       }
     }
+    try { await inspectInstalledPluginIdentity(); }
+    catch { return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_PLUGIN_IDENTITY_UNVERIFIED' }, true); }
+    let activeLoop;
+    try { activeLoop = await loop(); }
+    catch { return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_INITIALIZATION_FAILED' }, true); }
     try {
-      await inspectInstalledPluginIdentity();
       const baseline = observedTarget && { provider: 'local-git', root: observedTarget.root,
         revision: observedTarget.revision };
-      const result = await (await loop()).invoke({ ...args, target }, baseline);
+      const result = await activeLoop.invoke({ ...args, target }, baseline);
       if (result.status !== 'INVOKED') return missionReply(result, true);
       return missionReply({
         ...result,
@@ -318,7 +322,7 @@ export function createInstalledMcpServer({ projectContext } = {}) {
         missionAccepted: false,
       });
     } catch {
-      return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_SOURCE_UNVERIFIED' }, true);
+      return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_PROCESSING_FAILED' }, true);
     }
   });
 
@@ -344,12 +348,16 @@ export function createInstalledMcpServer({ projectContext } = {}) {
       localVerdict: z.string().min(1).max(200).optional(),
     }).strict(),
   }, async args => {
+    try { await inspectInstalledPluginIdentity(); }
+    catch { return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_PLUGIN_IDENTITY_UNVERIFIED' }, true); }
+    let activeLoop;
+    try { activeLoop = await loop(); }
+    catch { return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_INITIALIZATION_FAILED' }, true); }
     try {
-      await inspectInstalledPluginIdentity();
-      const result = await (await loop()).return(args);
+      const result = await activeLoop.return(args);
       return missionReply(result, result.status !== 'RETURNED');
     } catch {
-      return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_SOURCE_UNVERIFIED' }, true);
+      return missionReply({ status: 'REFUSED', reason: 'CORE_MISSION_PROCESSING_FAILED' }, true);
     }
   });
 

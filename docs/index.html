@@ -80,14 +80,14 @@
       <li><strong>코딩 에이전트와 개발</strong><span>Codex나 Claude Code에서 프로젝트를 만들어요.</span></li>
       <li><strong>저장하고 이어가기</strong><span>진행 상황을 프로젝트에 저장하고 새 대화에서 검토한 뒤 이어가요.</span></li>
     </ol>
-    <p class="note">프로젝트는 사용자 소유예요. 파일과 작업 기록은 선택한 폴더나 저장소에 남으며 다른 도구로도 이어갈 수 있어요.</p>
+    <p class="note">프로젝트는 사용자 소유예요. 파일과 작업 기록은 선택한 폴더나 저장소에 남아요. spsuwi8은 필요할 때만 호출하고 평소에는 다른 도구나 AI로 자유롭게 개발할 수 있어요.</p>
   </section>
 
   <section id="choose" aria-labelledby="choose-title">
     <h2 id="choose-title">개발 환경</h2>
     <div class="grid">
       <div class="card">
-        <h3>AI 채팅: ChatGPT, Claude, Gemini</h3>
+        <h3>AI 채팅: ChatGPT, Claude</h3>
         <p>AI와 기획하고 설계한 뒤, 코딩 에이전트에서 개발을 이어가요.</p>
         <p><a href="#plan">아이디어부터 기획하기 →</a></p>
       </div>
@@ -118,9 +118,9 @@
 
   <section id="plan" aria-labelledby="plan-title">
     <h2 id="plan-title">아이디어부터 기획하기</h2>
-    <p class="intro">ChatGPT, Claude, Gemini에서 시작하세요.</p>
+    <p class="intro">ChatGPT 또는 Claude에서 시작하세요.</p>
     <ol class="steps">
-      <li><h3>기획 파일 내려받기</h3><p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning.txt">기획 파일(TXT) 내려받기 · 0.1.0-beta.6</a></p></li>
+      <li><h3>기획 파일 내려받기</h3><p><a class="action" href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.7/spsuwi8-0.1.0-beta.7-planning.txt">기획 파일(TXT) 내려받기 · 0.1.0-beta.7</a></p></li>
       <li><h3>기획 파일 첨부하기</h3><p>파일을 첨부한 후 아래 요청문을 그대로 보내세요. AI가 준비됐다고 하면 만들고 싶은 것을 편하게 설명하세요. 막연해도 괜찮아요.</p>
         <div class="codebox"><pre class="short" id="ko-plan">첨부한 spsuwi8 기획 자료를 사용해 프로젝트를 함께 기획해 줘. 해당 릴리스의 Getting started 기획 안내, Operating Model, 현재 작업에 적용되는 워크플로 전체를 따라 줘. 먼저 첨부 자료의 릴리스와 필요한 원문에 실제로 접근할 수 있는지 확인해 줘. 새 프로젝트라면 https://github.com/404autumn/spsuwi8/releases 에 접근할 수 있을 때 프리릴리스를 포함한 최신 공개판을 확인해 줘. 첨부 자료가 이전 버전임을 확인했다면 새 설계를 확정하기 전에 최신 자료로 교체하도록 안내해 줘. 최신성을 확인할 수 없다면 그 사실을 알리고 최신판이라고 주장하지 않으면서 같은 릴리스의 완전한 첨부 자료로 진행해 줘. 접근할 수 없는 필수 원문이 있다면 어떤 문서인지, 무엇이 필요한지 알려 줘. 이어서 내가 다음 메시지에서 내 말로 아이디어를 설명하도록 요청해 줘. 내가 아이디어를 말하기 전에는 임의로 가정하지 마. 나와 논의하며 아이디어를 구체화하고, 필요하면 관련 조사와 사례를 활용해 설계를 함께 검토한 뒤 적절한 단계에서 개발 환경으로 옮기는 것을 추천해 줘. 내 언어로 답해 줘. 이 채팅에서는 기획만 진행하고 프로젝트 파일에 저장하거나 Core를 실행했다고 주장하지 마.</pre><button hidden data-copy="ko-plan">복사</button></div></li>
       <li><h3>AI와 다듬기</h3><p>필요한 기능, 누가 어떻게 사용할지, 디자인을 AI와 이야기하세요. 참고할 프로그램이나 웹, 서비스 또는 디자인·기술 사례를 찾아 달라고 해도 좋아요. 여러 제안을 비교하고 마음에 들지 않는 부분은 수정해 달라고 하세요. 방향이 정해지면 설계 문서를 함께 만들고 검토합니다.</p>
@@ -138,11 +138,12 @@
           <div class="prompt-selection" data-prompt-selection hidden><p class="note" data-prompt-count aria-live="polite"></p><div class="prompt-text prompt-combined" id="ko-selected-requests" hidden></div><button type="button" hidden disabled data-copy="ko-selected-requests">선택한 요청 한 번에 복사</button></div>
         </details>
       </li>
-      <li><h3>개발 준비하기 (코딩 에이전트로 이동)</h3><p>설계를 검토한 뒤 개발을 시작하기로 했다면 AI에게 기획 자료 파일 생성과 코딩 에이전트에 보낼 첫 요청문을 정리해 달라고 하세요. 파일을 저장하고 <a href="#build">개발 시작하기</a> 안내에 따라 Codex나 Claude Code에 전달하세요.</p></li>
+      <li><h3>새 대화에서 기획 이어가기</h3><p>기획이 끝나지 않았더라도 메시지를 30회 정도 보냈다면, 기획 자료를 정리하고 새 대화에서 이어가는 것을 권장해요. 횟수는 참고 기준이며 반드시 지켜야 하는 제한은 아니에요.</p><div class="prompt-example"><p class="prompt-text" id="ko-plan-resume">지금까지 기획한 내용을 파일로 정리하고 새 대화에서 이어갈 수 있도록 첫 요청문을 만들어 줘.</p><button type="button" hidden data-copy="ko-plan-resume">요청문 복사</button></div><p>새 대화에 같은 버전의 기획 TXT와 전달받은 자료를 첨부하고 첫 요청문을 보내세요.</p></li>
+      <li><h3>개발 준비하기 (코딩 에이전트로 이동)</h3><p>설계를 검토한 뒤 개발을 시작하기로 했다면 아래처럼 요청하세요.</p><div class="prompt-example"><p class="prompt-text" id="ko-plan-build">이제 개발을 시작하고 싶어. 코딩 에이전트에서 이어갈 수 있도록 필요한 파일과 첫 요청문을 만들어 줘.</p><button type="button" hidden data-copy="ko-plan-build">요청문 복사</button></div><p>자료를 저장하고 <a href="#build">개발 시작하기</a> 안내에 따라 Codex나 Claude Code에 전달하세요. 검토가 끝나지 않았다면 아직 남은 기획 작업도 함께 전달해요.</p></li>
     </ol>
     <details>
       <summary>AI가 파일 일부를 읽지 못한다고 할 때<span class="meta">원본 파일 묶음(ZIP) 사용</span></summary>
-      <p>채팅 앱에 따라 큰 파일을 전부 읽지 못할 수 있습니다. 이때는 같은 버전의 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6-planning-materials.zip">원본 파일 ZIP</a>을 내려받아 압축을 풀고, AI가 요청한 원본 파일을 첨부하세요. 파일 첨부만으로 전체 내용을 읽었다고 볼 수 없습니다. 내려받은 파일은 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/SHA256SUMS.txt">SHA256SUMS</a>로 확인할 수 있어요.</p>
+      <p>채팅 앱에 따라 큰 파일을 전부 읽지 못할 수 있습니다. 이때는 같은 버전의 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.7/spsuwi8-0.1.0-beta.7-planning-materials.zip">원본 파일 ZIP</a>을 내려받아 압축을 풀고, AI가 요청한 원본 파일을 첨부하세요. 파일 첨부만으로 전체 내용을 읽었다고 볼 수 없습니다. 내려받은 파일은 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.7/SHA256SUMS.txt">SHA256SUMS</a>로 확인할 수 있어요.</p>
     </details>
   </section>
 
@@ -165,7 +166,7 @@
       <div class="codebox"><strong>Codex</strong> <code id="ko-invoke-codex">$spsuwi8</code> <button type="button" hidden data-copy="ko-invoke-codex">복사<span class="sr-only"> Codex 호출 명령</span></button></div>
       <div class="codebox"><strong>Claude Code</strong> <code id="ko-invoke-claude">/spsuwi8:spsuwi8</code> <button type="button" hidden data-copy="ko-invoke-claude">복사<span class="sr-only"> Claude Code 호출 명령</span></button></div>
       <p>처음 사용한다면 <a href="#first-use">연결 확인 안내</a>에 따라 실제 연결을 확인하세요.</p>
-      <p>호출한 뒤에는 일반 AI 채팅처럼 원하는 작업을 이야기하세요. 같은 대화에서 spsuwi8이 활성화되어 있다면 매번 호출할 필요가 없어요. 새 대화를 시작하거나 spsuwi8의 안내가 더 이상 적용되지 않을 때 다시 호출하세요.</p>
+      <p>spsuwi8으로 진행 중인 작업은 매번 다시 호출하지 않아도 돼요. 일반적인 개발이나 작은 수정은 평소처럼 코딩 에이전트에게 바로 요청하세요. spsuwi8의 도움이 필요할 때 다시 호출하면 됩니다.</p>
       <div class="grid">
         <div class="card">
           <h4>기획을 마쳤다면 (권장)</h4>
@@ -213,14 +214,14 @@
     </details>
     <details class="install-stage" id="install">
       <summary><h3>spsuwi8 설치</h3></summary>
-    <p class="note">빠른 설치 명령은 어느 폴더에서나 실행할 수 있어요. 성공하면 내 사용자 폴더에 <code>spsuwi8-0.1.0-beta.6</code>이 생성됩니다. 출처와 작동 방식을 확인한 명령만 실행하세요.</p>
+    <p class="note">빠른 설치 명령은 어느 폴더에서나 실행할 수 있어요. 성공하면 내 사용자 폴더에 <code>spsuwi8-0.1.0-beta.7</code>이 생성됩니다. 출처와 작동 방식을 확인한 명령만 실행하세요.</p>
     <p>선택한 앱과 운영체제에 맞는 빠른 설치 명령 <strong>하나만</strong> 열어 전체를 복사하고, 터미널(Windows는 PowerShell)에 붙여넣은 뒤 Enter를 누르세요. 앱 이름이 설정되어 있으니 그대로 실행하세요.</p>
-    <p class="note">같은 PC에 다른 코딩 에이전트를 추가한다면 먼저 설치한 앱의 같은 버전의 검증된 <code>package</code> 폴더를 그대로 두세요. <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md#3-register-in-your-selected-client">두 번째 앱 등록 안내</a>에서 기존 등록을 확인하고 그 폴더를 선택하세요.</p>
+    <p class="note">같은 PC에 다른 코딩 에이전트를 추가한다면 먼저 설치한 앱의 같은 버전의 검증된 <code>package</code> 폴더를 그대로 두세요. <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md#3-register-in-your-selected-client">두 번째 앱 등록 안내</a>에서 기존 등록을 확인하고 그 폴더를 선택하세요.</p>
     <div class="grid">
       <div class="card">
         <h4>Codex를 쓴다면</h4>
         <details><summary>Windows (PowerShell)</summary><div class="codebox"><pre id="ko-q-win-codex">&amp; { $client = 'codex'
-  $version = '0.1.0-beta.6'
+  $version = '0.1.0-beta.7'
   $base = &quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -291,7 +292,7 @@
   Write-Host &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
   Write-Host &quot;Release $($doctor.releaseId); offline doctor verified 21 sources. Next: restart the desktop app and follow 'First use'.&quot; }</pre><button hidden data-copy="ko-q-win-codex">설치 명령 복사</button></div></details>
         <details><summary>macOS / Linux (터미널)</summary><div class="codebox"><pre id="ko-q-unix-codex">( client=codex
-version='0.1.0-beta.6'
+version='0.1.0-beta.7'
 base=&quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
 set -eu
 stop() { printf 'spsuwi8 install stopped: %s\n' &quot;$*&quot; &gt;&amp;2; exit 1; }
@@ -352,7 +353,7 @@ rm -rf &quot;$work&quot; )</pre><button hidden data-copy="ko-q-unix-codex">설�
       <div class="card">
         <h4>Claude Code를 쓴다면</h4>
         <details><summary>Windows (PowerShell)</summary><div class="codebox"><pre id="ko-q-win-claude">&amp; { $client = 'claude'
-  $version = '0.1.0-beta.6'
+  $version = '0.1.0-beta.7'
   $base = &quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -423,7 +424,7 @@ rm -rf &quot;$work&quot; )</pre><button hidden data-copy="ko-q-unix-codex">설�
   Write-Host &quot;Installed spsuwi8@spsuwi8 $version for $client from $pkg&quot;
   Write-Host &quot;Release $($doctor.releaseId); offline doctor verified 21 sources. Next: restart the desktop app and follow 'First use'.&quot; }</pre><button hidden data-copy="ko-q-win-claude">설치 명령 복사</button></div></details>
         <details><summary>macOS / Linux (터미널)</summary><div class="codebox"><pre id="ko-q-unix-claude">( client=claude
-version='0.1.0-beta.6'
+version='0.1.0-beta.7'
 base=&quot;https://github.com/404autumn/spsuwi8/releases/download/v$version&quot;
 set -eu
 stop() { printf 'spsuwi8 install stopped: %s\n' &quot;$*&quot; &gt;&amp;2; exit 1; }
@@ -483,16 +484,16 @@ rm -rf &quot;$work&quot; )</pre><button hidden data-copy="ko-q-unix-claude">설�
       </div>
     </div>
     <div class="grid" style="margin-top:12px">
-      <details class="guide-detail"><summary>설치 명령의 작동 방식</summary><ol class="check"><li>Node.js, CLI, 압축 도구의 설치 여부를 검사합니다.</li><li>기존 설치나 같은 이름의 등록이 있으면 변경 없이 중단합니다.</li><li>공식 파일을 내려받아 SHA-256(파일 확인값)이 릴리스의 값과 일치할 때만 압축을 풉니다.</li><li>내 사용자 폴더의 <code>spsuwi8-0.1.0-beta.6</code>에 설치하고 원본 21개를 검사합니다.</li><li>앱의 공식 명령으로 spsuwi8을 등록한 뒤 등록 결과를 다시 확인합니다.</li></ol></details>
-      <div class="card"><h4>설치 결과 확인하기</h4><ul class="check"><li>다른 프로그램 설치, 로그인, 관리자 권한 사용, 기존 등록 삭제는 하지 않습니다.</li><li>성공하면 마지막에 <code>Installed spsuwi8@spsuwi8 0.1.0-beta.6 …</code>가 표시돼요.</li><li><code>spsuwi8 install stopped: …</code>가 나오면 설치가 멈춘 거예요. 이미 내려받거나 압축을 푼 파일이 남아 있을 수 있어요. 메시지를 <a href="#help">문제 해결</a>에서 찾거나 AI에게 보여 주세요.</li><li>설치한 <code>spsuwi8-0.1.0-beta.6</code> 폴더는 앱에서 계속 사용하니 지우거나 옮기지 마세요. 앞으로 개발할 프로젝트 폴더와는 달라요.</li></ul></div>
+      <details class="guide-detail"><summary>설치 명령의 작동 방식</summary><ol class="check"><li>Node.js, CLI, 압축 도구의 설치 여부를 검사합니다.</li><li>기존 설치나 같은 이름의 등록이 있으면 변경 없이 중단합니다.</li><li>공식 파일을 내려받아 SHA-256(파일 확인값)이 릴리스의 값과 일치할 때만 압축을 풉니다.</li><li>내 사용자 폴더의 <code>spsuwi8-0.1.0-beta.7</code>에 설치하고 원본 21개를 검사합니다.</li><li>앱의 공식 명령으로 spsuwi8을 등록한 뒤 등록 결과를 다시 확인합니다.</li></ol></details>
+      <div class="card"><h4>설치 결과 확인하기</h4><ul class="check"><li>다른 프로그램 설치, 로그인, 관리자 권한 사용, 기존 등록 삭제는 하지 않습니다.</li><li>성공하면 마지막에 <code>Installed spsuwi8@spsuwi8 0.1.0-beta.7 …</code>가 표시돼요.</li><li><code>spsuwi8 install stopped: …</code>가 나오면 설치가 멈춘 거예요. 이미 내려받거나 압축을 푼 파일이 남아 있을 수 있어요. 메시지를 <a href="#help">문제 해결</a>에서 찾거나 AI에게 보여 주세요.</li><li>설치한 <code>spsuwi8-0.1.0-beta.7</code> 폴더는 앱에서 계속 사용하니 지우거나 옮기지 마세요. 앞으로 개발할 프로젝트 폴더와는 달라요.</li></ul></div>
     </div>
     <details>
       <summary>고급 수동 설치<span class="meta">한 번에 설치하는 명령을 쓸 수 없을 때</span></summary>
-      <p>다음은 파일을 직접 내려받아 검증하고 등록하는 방법입니다. <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/spsuwi8-0.1.0-beta.6.tgz">개발 패키지(TGZ)</a>와 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.6/SHA256SUMS.txt">SHA256SUMS</a>를 같은 폴더에 내려받고, 그 폴더에서 아래 순서대로 실행하세요. 폴더를 어떻게 열어야 할지 모르겠다면 AI에게 실제 다운로드 위치에 맞춰 안내해 달라고 하세요. 파일 확인값이 다르면 설치하지 마세요.</p>
+      <p>다음은 파일을 직접 내려받아 검증하고 등록하는 방법입니다. <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.7/spsuwi8-0.1.0-beta.7.tgz">개발 패키지(TGZ)</a>와 <a href="https://github.com/404autumn/spsuwi8/releases/download/v0.1.0-beta.7/SHA256SUMS.txt">SHA256SUMS</a>를 같은 폴더에 내려받고, 그 폴더에서 아래 순서대로 실행하세요. 폴더를 어떻게 열어야 할지 모르겠다면 AI에게 실제 다운로드 위치에 맞춰 안내해 달라고 하세요. 파일 확인값이 다르면 설치하지 마세요.</p>
       <p>1. 다운로드한 파일의 SHA-256 확인값 비교 — Windows PowerShell / macOS·Linux:</p>
-      <div class="codebox"><pre class="short" id="ko-win-hash">$archive = 'spsuwi8-0.1.0-beta.6.tgz'
+      <div class="codebox"><pre class="short" id="ko-win-hash">$archive = 'spsuwi8-0.1.0-beta.7.tgz'
 Get-FileHash -Algorithm SHA256 -LiteralPath $archive</pre><button hidden data-copy="ko-win-hash"></button></div>
-      <div class="codebox"><pre class="short" id="ko-unix-hash">archive='spsuwi8-0.1.0-beta.6.tgz'
+      <div class="codebox"><pre class="short" id="ko-unix-hash">archive='spsuwi8-0.1.0-beta.7.tgz'
 if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then
   sha256sum &quot;$archive&quot;
 else
@@ -500,22 +501,22 @@ else
 fi</pre><button hidden data-copy="ko-unix-hash"></button></div>
       <p>2. 새 폴더에 압축 풀기 — Windows PowerShell / macOS·Linux:</p>
       <div class="codebox"><pre class="short" id="ko-win-extract">&amp; {
-    $archive = 'spsuwi8-0.1.0-beta.6.tgz'
-    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.6'
+    $archive = 'spsuwi8-0.1.0-beta.7.tgz'
+    $dest = Join-Path $HOME 'spsuwi8-0.1.0-beta.7'
     Get-Command tar -ErrorAction Stop | Out-Null
     New-Item -ItemType Directory -Path $dest -ErrorAction Stop | Out-Null
     tar -xzf $archive -C $dest
     if ($LASTEXITCODE -ne 0) { throw 'Archive extraction failed' }
     Set-Location -LiteralPath $dest
 }</pre><button hidden data-copy="ko-win-extract"></button></div>
-      <div class="codebox"><pre class="short" id="ko-unix-extract">archive='spsuwi8-0.1.0-beta.6.tgz'
-dest=&quot;$HOME/spsuwi8-0.1.0-beta.6&quot;
+      <div class="codebox"><pre class="short" id="ko-unix-extract">archive='spsuwi8-0.1.0-beta.7.tgz'
+dest=&quot;$HOME/spsuwi8-0.1.0-beta.7&quot;
 mkdir &quot;$dest&quot; &amp;&amp; tar -xzf &quot;$archive&quot; -C &quot;$dest&quot; &amp;&amp; cd &quot;$dest&quot;</pre><button hidden data-copy="ko-unix-extract"></button></div>
       <p>3. 점검 (마지막 줄에 표시되는 패키지 경로를 다음 단계에 사용):</p>
       <div class="codebox"><pre class="short" id="ko-doctor">node package/cli.mjs --version
 node package/cli.mjs doctor
 node -p &quot;require('node:path').resolve('package')&quot;</pre><button hidden data-copy="ko-doctor"></button></div>
-      <div class="callout warn"><strong>등록하기 전에 기존 설치를 확인하세요.</strong> 선택한 앱에 맞는 확인 명령 두 개를 하나씩 실행하세요. Claude: <code>claude plugin marketplace list --json</code>, <code>claude plugin list --json</code>. Codex: <code>codex plugin marketplace list --json</code>, <code>codex plugin list --json</code>. <code>spsuwi8</code>, <code>spsuwi8@…</code>, <code>spsuwi8-local</code>, <code>spsuwi8-dev-local</code> 같은 등록이 있거나 조회가 실패했거나 결과를 이해하기 어렵다면 아래 등록 명령을 실행하지 마세요. 특히 Claude는 같은 이름의 마켓플레이스(플러그인 목록)가 있으면 등록된 경로를 바꿀 수 있어요. 기존 등록이 어디에서 왔고 어디에 적용되는지 확인한 뒤 <a href="#ai-help">AI에게 설치 도움 받기</a> 또는 <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md#5-update-and-remove">업데이트·제거 안내</a>를 이용하세요. 기존 등록이나 폴더를 임의로 삭제하지 마세요.</div>
+      <div class="callout warn"><strong>등록하기 전에 기존 설치를 확인하세요.</strong> 선택한 앱에 맞는 확인 명령 두 개를 하나씩 실행하세요. Claude: <code>claude plugin marketplace list --json</code>, <code>claude plugin list --json</code>. Codex: <code>codex plugin marketplace list --json</code>, <code>codex plugin list --json</code>. <code>spsuwi8</code>, <code>spsuwi8@…</code>, <code>spsuwi8-local</code>, <code>spsuwi8-dev-local</code> 같은 등록이 있거나 조회가 실패했거나 결과를 이해하기 어렵다면 아래 등록 명령을 실행하지 마세요. 특히 Claude는 같은 이름의 마켓플레이스(플러그인 목록)가 있으면 등록된 경로를 바꿀 수 있어요. 기존 등록이 어디에서 왔고 어디에 적용되는지 확인한 뒤 <a href="#ai-help">AI에게 설치 도움 받기</a> 또는 <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md#5-update-and-remove">업데이트·제거 안내</a>를 이용하세요. 기존 등록이나 폴더를 임의로 삭제하지 마세요.</div>
       <p>4. 앱에 등록 — 예시 경로 <code>/absolute/path/to/package</code>를 3단계에서 확인한 실제 폴더 경로로 바꾸세요. Claude Code / Codex:</p>
       <div class="codebox"><pre class="short" id="ko-claude-register">claude --version
 claude plugin marketplace add &quot;/absolute/path/to/package&quot;
@@ -528,7 +529,7 @@ codex plugin marketplace list</pre><button hidden data-copy="ko-codex-register">
       <div class="codebox"><pre class="short" id="ko-codex-add">codex plugin list --available --json
 codex plugin add spsuwi8@spsuwi8 --json
 codex plugin list --json</pre><button hidden data-copy="ko-codex-add"></button></div>
-      <p class="note">자세한 설명(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md#2-verify-and-extract-once">설치 가이드</a>. GitHub의 "Source code" ZIP은 설치용 파일이 아니에요.</p>
+      <p class="note">자세한 설명(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md#2-verify-and-extract-once">설치 가이드</a>. GitHub의 "Source code" ZIP은 설치용 파일이 아니에요.</p>
     </details>
 
     </details>
@@ -537,10 +538,10 @@ codex plugin list --json</pre><button hidden data-copy="ko-codex-add"></button><
     <ol class="steps">
       <li><h4>앱 종료 후 다시 실행</h4><p>앱을 완전히 종료한 뒤 다시 실행하세요. Windows에서는 시스템 트레이도 확인하세요. Claude 데스크톱 앱에서는 <strong>Code</strong> 탭에서 내 컴퓨터(로컬)를 선택하고 새 작업을 시작하세요.</p></li>
       <li><h4>설치 상태 확인</h4><p>Codex: 앱의 <strong>Plugins</strong> 화면. Claude Code 탭: <strong>+ → Plugins</strong>(또는 Manage plugins). spsuwi8이 하나만 활성화돼 있는지 확인하세요.</p></li>
-      <li><h4>작업 폴더 열기</h4><p>프로젝트를 저장할 작업 폴더를 준비하세요. 위치를 모르거나 아직 폴더를 만들지 않았다면 사용 중인 AI에게 "개발이 처음이야. 내 컴퓨터와 코딩 에이전트에 맞는 작업 폴더를 추천하고, 폴더를 만들고 여는 것까지 도와줘."라고 요청하세요. 예를 들어 문서(Documents) 안에 <code>ai-projects</code> 같은 빈 폴더를 만들 수 있어요. 기존 프로젝트가 있다면 해당 폴더를 선택하세요. 코딩 에이전트에서 선택한 폴더를 열고 새 대화를 시작하세요. 설치 폴더 <code>spsuwi8-0.1.0-beta.6</code>는 작업 폴더로 사용하지 마세요.</p></li>
+      <li><h4>작업 폴더 열기</h4><p>프로젝트를 저장할 작업 폴더를 준비하세요. 위치를 모르거나 아직 폴더를 만들지 않았다면 사용 중인 AI에게 "개발이 처음이야. 내 컴퓨터와 코딩 에이전트에 맞는 작업 폴더를 추천하고, 폴더를 만들고 여는 것까지 도와줘."라고 요청하세요. 예를 들어 문서(Documents) 안에 <code>ai-projects</code> 같은 빈 폴더를 만들 수 있어요. 기존 프로젝트가 있다면 해당 폴더를 선택하세요. 코딩 에이전트에서 선택한 폴더를 열고 새 대화를 시작하세요. 설치 폴더 <code>spsuwi8-0.1.0-beta.7</code>는 작업 폴더로 사용하지 마세요.</p></li>
       <li><h4>spsuwi8 연결 확인</h4><p>Codex는 새 대화에서 <code>$spsuwi8</code>, Claude Code는 새 세션에서 <code>/spsuwi8:spsuwi8</code>을 입력한 뒤 아래 요청문을 보내세요.</p>
         <div class="codebox"><pre class="short" id="ko-ready">파일은 바꾸지 말고, 앱에 연결된 source_doctor를 호출해서 응답에 나온 플러그인 버전, Release ID, 원본 점검 결과를 알려줘. 작업 폴더는 앱에서 실제로 열린 경로를 확인해 줘.</pre><button hidden data-copy="ko-ready">복사</button></div>
-        <p>연결 상태, 설치한 버전의 공식 릴리스 정보와 원본 검증 결과, 작업 폴더가 올바른지 확인하세요. <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">이 페이지의 릴리스</a>는 원본 21개를 확인해요. 문제가 있거나 결과를 이해하기 어렵다면 개발을 시작하기 전에 <a href="#help">문제 해결</a>을 참고하거나 코딩 에이전트의 응답을 캡처해 AI에게 도움을 요청하세요. 민감한 정보는 가리고 첨부하세요. 기존 확인 결과가 여전히 유효하다면 반복 확인하지 않아도 돼요.</p></li>
+        <p>연결 상태, 설치한 버전의 공식 릴리스 정보와 원본 검증 결과, 작업 폴더가 올바른지 확인하세요. <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.7">이 페이지의 릴리스</a>는 원본 21개를 확인해요. 문제가 있거나 결과를 이해하기 어렵다면 개발을 시작하기 전에 <a href="#help">문제 해결</a>을 참고하거나 코딩 에이전트의 응답을 캡처해 AI에게 도움을 요청하세요. 민감한 정보는 가리고 첨부하세요. 기존 확인 결과가 여전히 유효하다면 반복 확인하지 않아도 돼요.</p></li>
     </ol>
 
 <p class="note">설치하거나 호출하는 것만으로 개발이 자동으로 시작되거나 권한이 생기지는 않아요.</p>
@@ -568,11 +569,12 @@ codex plugin list --json</pre><button hidden data-copy="ko-codex-add"></button><
     <details class="guide-detail"><summary>점검 (Audit)</summary><p>점검은 문제를 찾아 보고하는 단계이며 바로 수정하지는 않아요.</p><div class="prompt-example"><p class="prompt-text" id="ko-feature-audit">지금까지 개발한 내용을 Audit으로 점검해 줘. 설계와 다른 부분이나 누락된 작업이 있는지 확인해 줘.</p><button type="button" hidden data-copy="ko-feature-audit">요청문 복사</button></div></details>
     <details class="guide-detail"><summary>레퍼런스 완전 분해 (Teardown)</summary><p>분석할 URL이나 파일을 제공하세요. 확인할 수 없는 내부 구조는 확인된 사실과 구분해 보고서에 기록합니다.</p><div class="prompt-example"><p class="prompt-text" id="ko-feature-teardown">이 레퍼런스의 Full Architecture Teardown 3단계를 진행해줘. 결과를 재활용할 수 있는 보고서로 정리해줘.</p><button type="button" hidden data-copy="ko-feature-teardown">요청문 복사</button></div></details>
     <details class="guide-detail"><summary>이어서 개발 (Handoff)</summary><p>작업을 마칠 때 아래 요청문을 보내세요. 새 대화에서 보낼 첫 요청문도 안내해요.</p><div class="prompt-example"><p class="prompt-text" id="ko-feature-handoff">오늘 작업 저장하고 마무리해줘.</p><button type="button" hidden data-copy="ko-feature-handoff">요청문 복사</button></div><p>같은 프로젝트 폴더에서 새 대화를 열고 spsuwi8을 호출한 뒤 아래 요청문을 보내세요. 진행 상황을 검토해 보고한 뒤 멈춥니다. 보고를 읽고 "이어서 진행해줘"라고 하면 개발을 계속할 수 있어요.</p><div class="prompt-example"><p class="prompt-text" id="ko-feature-resume">이전 작업을 이어서 하려고 해. 지금까지 진행한 내용과 다음 할 일을 알려줘.</p><button type="button" hidden data-copy="ko-feature-resume">요청문 복사</button></div></details>
-    <details class="guide-detail"><summary>매번 spsuwi8을 호출해야 하나요?</summary><p>처음에는 spsuwi8을 명시적으로 호출하세요. 같은 대화에서는 "다음 작업 진행해 줘"처럼 요청하면 됩니다. 다른 작업에서 돌아왔거나 AI가 지침을 따르지 않는다면 다시 호출하고 적용할 지침을 확인해 달라고 하세요.</p><p>새 대화에서는 위의 Handoff 안내를 따라 주세요. 앱이 관련 Skill을 자동 선택하더라도 항상 적용된다고 가정하지 마세요.</p></details>
+    <details class="guide-detail"><summary>개발 중 기획을 바꾸고 싶어요</summary><p>개발을 시작한 뒤에도 언제든 기획을 바꿀 수 있어요. 기존 프로젝트를 수정할지, 일부를 다시 만들지, 처음부터 새롭게 개발할지도 AI와 함께 결정할 수 있어요. 앞으로의 비용, 시간, 결과를 비교하고 중요한 변경은 먼저 상의하세요.</p><div class="prompt-example"><p class="prompt-text" id="ko-feature-replan">기획을 바꾸고 싶어. 지금까지의 기획과 실제 구현 내용을 파일로 정리하고, ChatGPT나 Claude에서 다시 기획할 수 있도록 첫 요청문을 만들어 줘.</p><button type="button" hidden data-copy="ko-feature-replan">요청문 복사</button></div><p>기획 TXT와 필요한 프로젝트 자료를 새 채팅에 전달하세요. GitHub 자료는 받는 AI가 정확한 원문에 접근할 수 있을 때만 링크로 대신할 수 있어요. 비공개 자료와 로컬 변경 사항을 안전하게 다루세요. 개발로 돌아올 때 실제 프로젝트 상태를 확인하고 바뀐 설계를 검토한 뒤 적용해요.</p></details>
+    <details class="guide-detail"><summary>매번 spsuwi8을 호출해야 하나요?</summary><p>아니요. spsuwi8을 사용하기로 한 작업은 같은 대화에서 이어갈 수 있어요. 그 밖의 개발에는 프로젝트의 자체 설계와 지침을 따르면 됩니다. 다른 작업에서 돌아와 spsuwi8을 쓰고 싶다면 다시 호출하세요.</p><p>새 대화에서 이어가려면 위의 Handoff 안내를 활용하세요. 설치나 자동 Skill 선택이 모든 작업에 spsuwi8을 적용한다는 뜻은 아니에요.</p></details>
     <details>
       <summary>그 밖의 요청 예시</summary>
       <ul class="check"><li><strong>프로젝트 시작</strong> — 새 프로젝트를 기획하고 시작해요.</li><li><strong>테스트 전 점검</strong> — 테스트 전에 위험 요소를 점검해요.</li><li><strong>방향 다시 정하기</strong> — 설계를 다시 검토하고 변경해요.</li><li><strong>테스트</strong> — 주요 기능의 작동을 테스트해요.</li></ul>
-      <p class="note">자세한 설명(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/user-guide.md">사용자 가이드</a></p>
+      <p class="note">자세한 설명(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/user-guide.md">사용자 가이드</a></p>
     </details>
     <p class="note">프로젝트를 인터넷에 공개하고 싶다면 AI에게 비용과 공개 범위를 먼저 설명해 달라고 하세요.</p>
   </section>
@@ -582,7 +584,7 @@ codex plugin list --json</pre><button hidden data-copy="ko-codex-add"></button><
     <p class="intro">설치나 개발이 멈췄다면 명령을 반복하거나 파일을 지우기 전에 화면에 나온 메시지부터 확인하세요.</p>
     <details class="guide-detail"><summary><code>node</code>, <code>codex</code>, <code>claude</code>를 찾을 수 없음 (<span lang="en">not recognized / command not found / required command</span>)</summary><p><a href="#prepare">필요한 프로그램 준비</a>에서 해당 프로그램을 설치한 뒤 <strong>터미널을 닫고 새로 열어</strong> 다시 실행하세요.</p></details>
     <details class="guide-detail"><summary><span lang="en">Node.js 22 or later is required</span> / <span lang="en">Claude Code 2.1.295 or later is required</span></summary><p>Node.js 또는 Claude Code CLI를 공식 방법으로 최신 버전으로 업데이트한 뒤 다시 실행하세요.</p></details>
-    <details class="guide-detail"><summary><span lang="en">existing spsuwi8 registration found</span> (예전 이름 <code>spsuwi8-local</code>, <code>spsuwi8-dev-local</code> 포함)</summary><p>기존 설치 또는 같은 이름의 등록이 발견된 상태입니다. 설치 명령은 기존 등록을 변경하지 않고 중단합니다. 등록 출처부터 확인하세요. 업데이트나 이전 방법은 <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md#5-update-and-remove">업데이트·제거 안내(영문)</a>를 따르거나 AI 도움 요청문을 이용하세요.</p></details>
+    <details class="guide-detail"><summary><span lang="en">existing spsuwi8 registration found</span> (예전 이름 <code>spsuwi8-local</code>, <code>spsuwi8-dev-local</code> 포함)</summary><p>기존 설치 또는 같은 이름의 등록이 발견된 상태입니다. 설치 명령은 기존 등록을 변경하지 않고 중단합니다. 등록 출처부터 확인하세요. 업데이트나 이전 방법은 <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md#5-update-and-remove">업데이트·제거 안내(영문)</a>를 따르거나 AI 도움 요청문을 이용하세요.</p></details>
     <details class="guide-detail"><summary><span lang="en">already exists</span> (설치 폴더가 이미 있음)</summary><p>같은 버전의 설치 폴더가 존재합니다. 앱에서 사용 중일 수도 있으니 확인하기 전에는 지우지 마세요.</p></details>
     <details class="guide-detail"><summary><span lang="en">SHA-256 mismatch</span> / 다운로드 실패</summary><p>다운로드 또는 무결성 검사에 실패한 상태입니다. 이 단계에서는 압축을 풀거나 등록하지 않습니다. 릴리스와 파일 이름, 인터넷 연결을 확인하세요. 확인값이 다르면 설치하지 말고 AI에게 메시지를 보여 주세요.</p></details>
     <details class="guide-detail"><summary><span lang="en">extraction failed / package doctor failed / registration readback</span></summary><p>표시된 폴더를 지우기 전에 메시지를 AI에게 보여 주고 다음 단계를 물어보세요. 두 번째 복사본을 설치하지 마세요.</p></details>
@@ -590,32 +592,32 @@ codex plugin list --json</pre><button hidden data-copy="ko-codex-add"></button><
     <details class="guide-detail"><summary>설치 버전과 연결된 버전이 다르거나 원본 검증에 실패함</summary><p>개발을 시작하지 마세요. 이전 버전의 등록이 남아 있을 수 있어요. 앱의 Plugins 화면에서 spsuwi8이 하나만 켜져 있는지 확인하세요.</p></details>
     <details class="guide-detail"><summary>다른 작업 폴더가 열린 경우</summary><p>파일을 바꾸기 전에 멈추고, 원하는 작업 폴더를 다시 열어 새 세션을 시작하세요.</p></details>
     <details class="guide-detail"><summary>작업 승인을 거절한 경우</summary><p>거절한 작업은 진행해서는 안 됩니다. 작업이 필요한 이유나 다른 방법이 있는지 물어보세요. 보호 기능을 끄거나 권한을 넓히라는 안내는 따르지 마세요.</p></details>
-    <p class="note">더 자세한 기술 안내(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/troubleshooting.md">문제 해결</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md">설치</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/getting-started.md">시작하기</a>. 질문이나 의견은 <a href="https://github.com/404autumn/spsuwi8/issues">GitHub Issues</a>로 보내 주세요. 비밀번호, 개인 파일, 민감한 기록은 올리지 마세요.</p>
+    <p class="note">더 자세한 기술 안내(영문): <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/troubleshooting.md">문제 해결</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md">설치</a> · <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/getting-started.md">시작하기</a>. 질문이나 의견은 <a href="https://github.com/404autumn/spsuwi8/issues">GitHub Issues</a>로 보내 주세요. 비밀번호, 개인 파일, 민감한 기록은 올리지 마세요.</p>
   </section>
 
   <section id="limits" aria-labelledby="limits-title">
     <h2 id="limits-title">이용 안내</h2>
-    <p class="intro">spsuwi8은 무료 오픈소스(MIT 라이선스) 도구입니다. 별도 가입이나 사용 기록 수집은 없습니다. AI 서비스 이용료와 사용량은 <a href="#choose">각 서비스의 이용 조건</a>을 따릅니다. 이 페이지의 파일은 <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">공식 릴리스</a>와 같은 버전이에요. 진행 중인 기획은 기존 자료와 결정 사항을 보존하고 새 버전의 변경 사항만 필요한 범위에서 확인하세요.</p>
+    <p class="intro">spsuwi8은 무료 오픈소스(MIT 라이선스) 도구입니다. 별도 가입이나 사용 기록 수집은 없습니다. AI 서비스 이용료와 사용량은 <a href="#choose">각 서비스의 이용 조건</a>을 따릅니다. 이 페이지의 파일은 <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.7">공식 릴리스</a>와 같은 버전이에요. 진행 중인 기획은 기존 자료와 결정 사항을 보존하고 새 버전의 변경 사항만 필요한 범위에서 확인하세요.</p>
     <ul class="check">
-      <li>현재 <strong>베타(시험 공개)</strong> 버전입니다. 버전 0.1.0-beta.6의 검증 결과와 제한 사항은 <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">릴리스 페이지</a>에서 확인할 수 있어요.</li>
+      <li>현재 <strong>베타(시험 공개)</strong> 버전입니다. 버전 0.1.0-beta.7의 검증 결과와 제한 사항은 <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.7">릴리스 페이지</a>에서 확인할 수 있어요.</li>
       <li>이 버전의 Codex 앱 및 Claude Code 탭에서 첫 사용 전 과정 검증과 macOS·Linux 실설치 검증은 아직 완료되지 않았습니다. 문제가 있다면 알려 주세요.</li>
       <li>결과는 AI 모델, 요금제, 사용량 한도와 컴퓨터 환경에 따라 달라지며 작업의 성공을 보장하지 않습니다.</li>
       <li>Cursor와 Antigravity용 구성은 beta.4까지만 제공돼요. 이전 버전은 복구나 호환성 확인을 위해 <a href="https://github.com/404autumn/spsuwi8/releases">GitHub 릴리스</a>에 보존되어 있지만, 새 사용을 권장하거나 추가 수정·검증하지 않아요. 개발 도구를 바꾸고 싶다면 기존 프로젝트와 설치 상태를 확인한 뒤 Codex나 Claude Code에서 spsuwi8을 설치하세요. 이전 플러그인을 제거할 때는 해당 앱의 공식 제거 방법을 이용하고 프로젝트 파일은 보존하세요.</li>
     </ul>
-    <details class="guide-detail"><summary>GitHub에서 직접 내려받기</summary><p class="note"> <a href="https://github.com/404autumn/spsuwi8">공개 저장소</a> → Releases → <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">현재 안내 버전</a> → Assets에서 기획용 TXT(또는 ZIP), 개발용 TGZ와 SHA256SUMS.txt를 받으세요.</p></details>
+    <details class="guide-detail"><summary>GitHub에서 직접 내려받기</summary><p class="note"> <a href="https://github.com/404autumn/spsuwi8">공개 저장소</a> → Releases → <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.7">현재 안내 버전</a> → Assets에서 기획용 TXT(또는 ZIP), 개발용 TGZ와 SHA256SUMS.txt를 받으세요.</p></details>
   </section>
 </main>
 <footer>
   <nav aria-label="참고 링크">
-    <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.6">릴리스 정보</a>
+    <a href="https://github.com/404autumn/spsuwi8/releases/tag/v0.1.0-beta.7">릴리스 정보</a>
     <a href="https://github.com/404autumn/spsuwi8">GitHub</a>
-    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/docs/installation.md">기술 문서(영문)</a>
-    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/LICENSE">MIT 라이선스</a>
-    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.6/THIRD_PARTY_NOTICES.md">오픈소스 및 저작권 안내</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/docs/installation.md">기술 문서(영문)</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/LICENSE">MIT 라이선스</a>
+    <a href="https://github.com/404autumn/spsuwi8/blob/v0.1.0-beta.7/THIRD_PARTY_NOTICES.md">오픈소스 및 저작권 안내</a>
     <a href="https://github.com/404autumn/spsuwi8/issues">의견 보내기 (공개)</a>
     <a href="https://github.com/404autumn/spsuwi8/security/advisories/new">보안 문제 비공개 제보</a>
   </nav>
-  <p>Codex, ChatGPT, Claude, Gemini는 각 서비스를 제공하는 회사의 제품이며 spsuwi8과는 별개예요.</p>
+  <p>Codex, ChatGPT, Claude는 각 서비스를 제공하는 회사의 제품이며 spsuwi8과는 별개예요.</p>
 </footer>
 <script src="assets/site.js" defer></script>
 </body>

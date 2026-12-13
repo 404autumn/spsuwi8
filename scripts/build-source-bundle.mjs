@@ -393,12 +393,12 @@ await copyFile(join(root, 'src/core/installed-hook.mjs'),
   join(claudeRuntime, 'hook.mjs'));
 // Claude Code owns hook registration for an enabled Plugin. The hook can only
 // deny or defer; it never auto-approves, so native permission rules still apply.
-// Every protected checkpoint command names spsuwi8, so the client-side `if`
-// filter runs the hook only for such commands (and for commands Claude Code
-// cannot parse). For those, `onFailure: "block"` (Claude Code >= 2.1.295)
-// turns a hook that cannot start, crashes, times out or prints invalid output
-// into a block instead of a fail-open. Ordinary Bash/PowerShell calls never
-// start this hook, so a broken hook cannot block unrelated native execution.
+// Every protected checkpoint command names spsuwi8. The conservative client
+// `if` filter also selects ordinary mentions and commands Claude Code cannot
+// parse. For selected calls, `onFailure: "block"` (Claude Code >= 2.1.295)
+// prevents a hook that cannot start, crashes, times out or prints invalid
+// output from failing open. The running hook defers ordinary commands. A
+// failure before classification may still block a selected ordinary call.
 const protectedHook = tool => ({
   type: 'command',
   if: tool + '(*spsuwi8*)',

@@ -6,13 +6,13 @@
 >
 > Authoring workflow: `workflows/project-start/02-architecture-authoring-review.md`
 >
-> Later authoritative updates should follow: `workflows/authoritative-document-update.md`
+> This preamble and the template use rules are authoring guidance only; omit them from the resulting project Architecture. The project owns its own change procedure. When the user explicitly selects spsuwi8 for an authoritative update, use that operation's applicable `workflows/authoritative-document-update.md`.
 
 ## Template use rules
 
 - Start from this structure for a new project Architecture, then delete, merge, rename, or extend sections to match actual project needs.
 - Delete sections that do not apply. Do not fill sections for completeness.
-- Keep one authoritative owner for each semantic contract. Reference rather than duplicate.
+- Keep one authoritative owner for each semantic contract. Reference rather than duplicate. For projects using spsuwi8 as a development aid, the resulting Architecture must stand independently of that aid, its source repository and its workflows; include only actual project-owned requirements and independently selected product/runtime dependencies. Preserve spsuwi8's own active product contracts and project-owned development rules when it is itself the development target.
 - Keep stable architectural constraints here; keep current factual state in current repository/runtime/external evidence, unresolved durable work in the project-local issue owner, session continuity in Handoff, reusable verified knowledge/rationale in project-local Long-term Memory, and implementation progress outside Architecture.
 - Do not promote implementation choices, internal-only values, source-specific parameters, debug identifiers, libraries, vendors, or products into Architecture invariants without demonstrated need.
 - Reuse existing project structures and owners before introducing new state, schema, abstraction, policy, workflow, document, or management layer.
@@ -67,7 +67,7 @@ This Architecture does not own:
 | [example: schema] | `[path]` | [constraint / reference / not owned] |
 | [example: tests] | `[path]` | [verification evidence] |
 
-When this product's project-continuity workflows apply, keep the following roles separate and adapt them to existing project-local owners rather than creating parallel state documents:
+Where the project has or actually needs continuity records, keep the following roles separate and adapt them to existing project-local owners rather than creating parallel state documents:
 
 - Architecture / project-local authoritative source → stable current system/product contract and canonical meaning.
 - Current repository/runtime/external evidence → current factual state.
@@ -75,7 +75,7 @@ When this product's project-continuity workflows apply, keep the following roles
 - Handoff → session-to-session continuity transfer/archive; it records the verified state and continuation entry relevant at handoff time but does not replace newer current evidence or Architecture.
 - Project-local Long-term Memory → reusable verified project knowledge/rationale; not current state, unresolved work, or a copy of Architecture.
 
-Do not store `Verified Frontier / Blocker / Next Action` as Architecture live state or create `CURRENT_STATE.md`, `Current Position`, or an equivalent parallel current-state owner merely for continuity. Do not copy detailed Session Start / Handoff procedures into Architecture; use the applicable current canonical workflow and existing project-local convention. Do not hard-code a global Handoff/Memory/issue path when the project already has a valid owner.
+Do not store `Verified Frontier / Blocker / Next Action` as Architecture live state or create `CURRENT_STATE.md`, `Current Position`, or an equivalent parallel current-state owner merely for continuity. Do not copy external development-tool procedures into Architecture or require their continuing use; follow the project's own conventions. Do not hard-code a global Handoff/Memory/issue path when the project already has a valid owner.
 
 ### 0.5 Conflict and precedence
 
@@ -255,11 +255,11 @@ Use only when runtime/deployment constraints materially affect the Architecture.
 
 ### 10.1 Runtime boundary
 
-[Supported runtime environments and architectural assumptions. Do not duplicate the user-facing delivery surface contract from §2.6. Record the principal programming language and major stack constraints when architecturally binding, consistently with the informed technical direction under PS02. Reference the existing PS02 decision evidence and rationale; do not claim an unconfirmed choice as settled. Keep replaceable library/tool versions in the actual manifests/config owners; do not freeze an entire dependency list.]
+[Supported runtime environments and architectural assumptions. Do not duplicate the user-facing delivery surface contract from §2.6. Record the principal programming language and major stack constraints when architecturally binding, consistently with the user's informed technical direction. Reference the actual project-local decision evidence and rationale; do not claim an unconfirmed choice as settled. Keep replaceable library/tool versions in the actual manifests/config owners; do not freeze an entire dependency list.]
 
 ### 10.2 Deployment model
 
-[Stable deployment topology and required local/hosted services, ownership and lifecycle constraints; material confirmed development/deployment/operating cost boundaries, including payer and required versus optional services where they bind design. Refer to PS02 for cost estimates, assumptions and decisions; keep volatile prices and exact versions with their actual owners.]
+[Stable deployment topology and required local/hosted services, ownership and lifecycle constraints; material confirmed development/deployment/operating cost boundaries, including payer and required versus optional services where they bind design. Refer to the actual project-local cost and decision evidence; keep volatile prices and exact versions with their actual owners.]
 
 ### 10.3 Environment/config ownership
 

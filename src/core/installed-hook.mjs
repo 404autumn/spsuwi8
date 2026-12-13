@@ -2,7 +2,8 @@
 //
 // Claude Code runs this BEFORE its own permission flow for Bash/PowerShell
 // calls that name spsuwi8 (hooks.json `if` filter) or that it cannot parse.
-// A command that names an spsuwi8 checkpoint is a protected Core effect: it
+// A command carrying checkpoint identity or a potentially protected ref update
+// is treated as a protected Core effect: it
 // must be the exact native compare-and-swap checkpoint command for a currently
 // admissible prepared effect, or it is blocked before dispatch. An admitted
 // command returns NO decision, so the client's own allow/deny/ask rules and
@@ -16,8 +17,11 @@
 import { isAbsolute } from 'node:path';
 
 const MAX_INPUT = 1024 * 1024;
+// The generated command carries a reserved mission identity and update-ref.
+// A plain mention of a checkpoint in a commit message or search is not that
+// effect. Keep the conservative ref-update check for malformed commands.
 const protectedCommand = command =>
-  /spsuwi8[\s_-]*checkpoint/i.test(command) ||
+  /spsuwi8[\s_-]*checkpoint[\s_-]+mission\s*=/i.test(command) ||
   (/update-ref/i.test(command) && /spsuwi8/i.test(command));
 
 async function readInput() {

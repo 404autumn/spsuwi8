@@ -130,7 +130,7 @@ test('mismatched installed Claude Plugin version refuses Doctor and Core Mission
       } });
       assert.equal(result.isError, true);
       assert.equal(payload(result).status, 'REFUSED');
-      assert.equal(payload(result).reason, 'CORE_MISSION_SOURCE_UNVERIFIED');
+      assert.equal(payload(result).reason, 'CORE_MISSION_PLUGIN_IDENTITY_UNVERIFIED');
     });
   });
 });
@@ -179,7 +179,69 @@ test('unchanged Skill header with modified body refuses installed Doctor and Cor
       } });
       assert.equal(attempt.isError, true);
       assert.equal(payload(attempt).status, 'REFUSED');
-      assert.equal(payload(attempt).reason, 'CORE_MISSION_SOURCE_UNVERIFIED');
+      assert.equal(payload(attempt).reason, 'CORE_MISSION_PLUGIN_IDENTITY_UNVERIFIED');
+    });
+  });
+});
+
+test('Mission initialization failure is distinct from a verified source refusal', async () => {
+  await fixture(async ({ plugin, entry }) => {
+    const manifestPath = join(plugin, 'runtime/source-bundle/manifest.json');
+    const original = await readFile(manifestPath, 'utf8');
+    await writeFile(manifestPath, '{}');
+    await connected(entry, async client => {
+      const arguments_ = {
+        missionId: 'initialization-refusal', trigger: 'RUN_MISSION',
+        objective: 'Check initialization and source refusal boundaries',
+        target: { provider: 'new-project', intent: 'disposable test' },
+        workflowPath: 'workflows/next-task.md', caller: { kind: 'USER' },
+      };
+      const invoke = () => client.callTool({ name: 'core_mission_invoke', arguments: arguments_ });
+      const failed = await invoke();
+      assert.equal(failed.isError, true);
+      assert.deepEqual(payload(failed), {
+        status: 'REFUSED', reason: 'CORE_MISSION_INITIALIZATION_FAILED',
+      });
+      await writeFile(manifestPath, original);
+      await writeFile(join(plugin, 'runtime/source-bundle/sources/workflows/next-task.md'), 'tampered\n');
+      const refused = await invoke();
+      assert.equal(refused.isError, true);
+      assert.deepEqual(payload(refused), {
+        status: 'REFUSED', reason: 'WORKFLOW_SOURCE_UNVERIFIED',
+      });
+    });
+  });
+});
+
+test('unexpected Mission invocation and return exceptions are not classified as source failures', async () => {
+  await fixture(async ({ plugin, entry }) => {
+    // Inject an unexpected processing failure only in a disposable runtime
+    // fixture; retain real Plugin identity and the source/loop initialization.
+    const runtime = join(plugin, 'runtime/installed-core.mjs');
+    const original = await readFile(runtime, 'utf8');
+    const statement = 'return createCoreMissionLoop({ source, context, sameTarget, observeSelectedRepository });';
+    assert.equal(original.split(statement).length, 2);
+    await writeFile(runtime, original.replace(statement,
+      'const active = createCoreMissionLoop({ source, context, sameTarget, observeSelectedRepository });\n' +
+      'return { ...active, invoke: async () => { throw new Error("fixture processing failure"); }, ' +
+      'return: async () => { throw new Error("fixture return failure"); } };'));
+    await connected(entry, async client => {
+      const invoke = await client.callTool({ name: 'core_mission_invoke', arguments: {
+        missionId: 'processing-refusal', trigger: 'RUN_MISSION',
+        objective: 'Check processing exception classification',
+        target: { provider: 'new-project', intent: 'disposable test' },
+        workflowPath: 'workflows/next-task.md', caller: { kind: 'USER' },
+      } });
+      const returned = await client.callTool({ name: 'core_mission_return', arguments: {
+        missionId: 'processing-refusal', invocationId: 'processing-refusal#1',
+        completedScope: 'fixture', evidenceRefs: [], requiredActions: [], outcome: 'BLOCKED',
+      } });
+      for (const result of [invoke, returned]) {
+        assert.equal(result.isError, true);
+        assert.deepEqual(payload(result), {
+          status: 'REFUSED', reason: 'CORE_MISSION_PROCESSING_FAILED',
+        });
+      }
     });
   });
 });
